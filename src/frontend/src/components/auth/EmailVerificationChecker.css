@@ -1,0 +1,82 @@
+.email-verification-banner {
+  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+  border-left: 4px solid #f39c12;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.verification-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.verification-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.verification-message {
+  flex: 1;
+}
+
+.verification-message h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.verification-message p {
+  margin: 0 0 0.75rem 0;
+  color: #34495e;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.verification-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.verification-actions button {
+  min-width: 120px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .verification-content {
+    flex-direction: column;
+  }
+
+  .verification-icon {
+    font-size: 1.5rem;
+  }
+
+  .verification-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .verification-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .email-verification-banner {
+    padding: 1rem;
+  }
+
+  .verification-message h4 {
+    font-size: 1rem;
+  }
+
+  .verification-message p {
+    font-size: 0.85rem;
+  }
+}

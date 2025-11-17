@@ -1,0 +1,265 @@
+.date-range-picker {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.mode-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #333;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover:not(:disabled) {
+  border-color: #1976d2;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.mode-btn.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.mode-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quick-select {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.quick-btn {
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #333;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quick-btn:hover:not(:disabled) {
+  border-color: #1976d2;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.quick-btn.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.quick-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.custom-hours-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.custom-hours-form label {
+  font-weight: 500;
+  color: #333;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.hours-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.hours-input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.hours-input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.date-range-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.date-input-group label {
+  font-weight: 500;
+  color: #333;
+}
+
+.date-input-group input[type="date"] {
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.date-input-group input[type="date"]:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.date-input-group input[type="date"]:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.apply-btn {
+  padding: 0.75rem 1.5rem;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.apply-btn:hover:not(:disabled) {
+  background: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.3);
+}
+
+.apply-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .date-range-picker {
+    padding: 1rem;
+  }
+
+  .mode-selector {
+    flex-direction: column;
+  }
+
+  .quick-select {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .date-range-form {
+    flex-direction: column;
+  }
+
+  .date-input-group {
+    min-width: 100%;
+  }
+
+  .apply-btn {
+    width: 100%;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .hours-input {
+    width: 100%;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .date-range-picker {
+    background: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .mode-btn,
+  .quick-btn,
+  .hours-input,
+  .date-input-group input[type="date"] {
+    background: #2a2a2a;
+    color: #f0f0f0;
+    border-color: #333;
+  }
+
+  .mode-btn:hover:not(:disabled),
+  .quick-btn:hover:not(:disabled) {
+    background: #1a237e;
+    border-color: #1976d2;
+    color: #90caf9;
+  }
+
+  .mode-btn.active,
+  .quick-btn.active {
+    background: #1976d2;
+    color: white;
+  }
+
+  .custom-hours-form label,
+  .date-input-group label {
+    color: #f0f0f0;
+  }
+
+  .hours-input:disabled,
+  .date-input-group input[type="date"]:disabled {
+    background: #1a1a1a;
+  }
+
+  .error-message {
+    background: #4a1f1f;
+    color: #ff8a80;
+  }
+}

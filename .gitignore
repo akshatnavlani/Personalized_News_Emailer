@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+src/*/node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+src/*/.env
+src/*/.env.local
+
+# SSL/TLS Certificates (local development only)
+certs/
+*.pem
+*.key
+*.crt
+*.cert
+
+# Build outputs
+dist/
+build/
+src/*/dist/
+src/*/build/
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+.playwright/
+
+# Misc
+.cache/
+temp/
+tmp/
+
+# Lock files (optional - uncomment if not tracking)
+# package-lock.json
+# yarn.lock
+
+# Production environment files
+.env.production
+.env.production.local
+
+# Error tracking
+.sentryclirc
+
+.config/

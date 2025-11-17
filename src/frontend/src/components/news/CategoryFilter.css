@@ -1,0 +1,99 @@
+.category-filter {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 2rem;
+}
+
+.category-btn {
+  padding: 0.625rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #333;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.category-btn:hover:not(:disabled) {
+  border-color: #1976d2;
+  background: #e3f2fd;
+  color: #1976d2;
+  transform: translateY(-2px);
+}
+
+.category-btn.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.category-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.category-btn:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .category-filter {
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #1976d2 #e0e0e0;
+  }
+
+  .category-filter::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .category-filter::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 3px;
+  }
+
+  .category-filter::-webkit-scrollbar-thumb {
+    background: #1976d2;
+    border-radius: 3px;
+  }
+
+  .category-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .category-filter {
+    border-bottom-color: #333;
+  }
+
+  .category-btn {
+    background: #1e1e1e;
+    color: #f0f0f0;
+    border-color: #333;
+  }
+
+  .category-btn:hover:not(:disabled) {
+    background: #1a237e;
+    border-color: #1976d2;
+    color: #90caf9;
+  }
+
+  .category-btn.active {
+    background: #1976d2;
+    color: white;
+  }
+}

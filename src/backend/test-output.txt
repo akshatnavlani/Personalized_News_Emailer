@@ -1,0 +1,2564 @@
+
+> backend@1.0.0 test:unit
+> cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --testPathPatterns=tests/backend/unit --coverage
+
+(node:36704) TimeoutNaNWarning: NaN is not a number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS ../../tests/backend/unit/services/firestoreQueryValidator.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/xssSanitizationService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/articleFilterService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/security.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/emailService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.error
+      ❌ Failed to initialize email service: Connection failed
+
+    [0m [90m 61 |[39m       console[33m.[39mlog([32m'✅ Email service initialized successfully'[39m)[33m;[39m
+     [90m 62 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 63 |[39m       console[33m.[39merror([32m'❌ Failed to initialize email service:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 64 |[39m       console[33m.[39merror([32m'Full error:'[39m[33m,[39m error)[33m;[39m
+     [90m 65 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Failed to initialize email service: '[39m [33m+[39m error[33m.[39mmessage)[33m;[39m
+     [90m 66 |[39m     }[0m
+
+      at EmailService.error [as initialize] (src/backend/src/services/emailService.js:63:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:75:7)
+
+    console.error
+      Full error: Error: Connection failed
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\services\emailService.test.js:73:48)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 62 |[39m     } [36mcatch[39m (error) {
+     [90m 63 |[39m       console[33m.[39merror([32m'❌ Failed to initialize email service:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+    [31m[1m>[22m[39m[90m 64 |[39m       console[33m.[39merror([32m'Full error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 65 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Failed to initialize email service: '[39m [33m+[39m error[33m.[39mmessage)[33m;[39m
+     [90m 66 |[39m     }
+     [90m 67 |[39m   }[0m
+
+      at EmailService.error [as initialize] (src/backend/src/services/emailService.js:64:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:75:7)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to recipient@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.error
+      ❌ Failed to send email to bad@example.com: Error: Send failed
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\services\emailService.test.js:99:50)
+
+    [0m [90m 138 |[39m       }[33m;[39m
+     [90m 139 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 140 |[39m       console[33m.[39merror([32m`❌ Failed to send email to ${to}:`[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 141 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m`Failed to send email: ${error.message}`[39m)[33m;[39m
+     [90m 142 |[39m     }
+     [90m 143 |[39m   }[0m
+
+      at EmailService.error [as sendEmail] (src/backend/src/services/emailService.js:140:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:101:7)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to user@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to user@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to user@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to user@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      ✅ Email sent to test@example.com: test-message-id
+
+      at EmailService.log [as sendEmail] (src/backend/src/services/emailService.js:132:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.log
+      ✅ Email service initialized successfully
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:61:15)
+
+    console.log
+      🔍 Email Configuration Debug:
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:29:15)
+
+    console.log
+      EMAIL_SERVICE: gmail
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:30:15)
+
+    console.log
+      EMAIL_USER: test@example.com
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:31:15)
+
+    console.log
+      EMAIL_PASSWORD exists: true
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:32:15)
+
+    console.log
+      EMAIL_PASSWORD length: 12
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:33:15)
+
+    console.log
+      EMAIL_PASSWORD (first 4 chars): test...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:34:15)
+
+    console.log
+      📧 Creating transporter with config: {
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false,
+        user: 'test@example.com'
+      }
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:49:15)
+
+    console.log
+      🔄 Verifying SMTP connection...
+
+      at EmailService.log [as initialize] (src/backend/src/services/emailService.js:59:15)
+
+    console.error
+      ❌ Failed to initialize email service: Verification failed
+
+    [0m [90m 61 |[39m       console[33m.[39mlog([32m'✅ Email service initialized successfully'[39m)[33m;[39m
+     [90m 62 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 63 |[39m       console[33m.[39merror([32m'❌ Failed to initialize email service:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 64 |[39m       console[33m.[39merror([32m'Full error:'[39m[33m,[39m error)[33m;[39m
+     [90m 65 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Failed to initialize email service: '[39m [33m+[39m error[33m.[39mmessage)[33m;[39m
+     [90m 66 |[39m     }[0m
+
+      at EmailService.error [as initialize] (src/backend/src/services/emailService.js:63:15)
+      at EmailService.verifyConnection (src/backend/src/services/emailService.js:293:7)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:247:22)
+
+    console.error
+      Full error: Error: Verification failed
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\services\emailService.test.js:242:48)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 62 |[39m     } [36mcatch[39m (error) {
+     [90m 63 |[39m       console[33m.[39merror([32m'❌ Failed to initialize email service:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+    [31m[1m>[22m[39m[90m 64 |[39m       console[33m.[39merror([32m'Full error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 65 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Failed to initialize email service: '[39m [33m+[39m error[33m.[39mmessage)[33m;[39m
+     [90m 66 |[39m     }
+     [90m 67 |[39m   }[0m
+
+      at EmailService.error [as initialize] (src/backend/src/services/emailService.js:64:15)
+      at EmailService.verifyConnection (src/backend/src/services/emailService.js:293:7)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:247:22)
+
+    console.error
+      Email service verification failed: Error: Failed to initialize email service: Verification failed
+          at EmailService.initialize (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\src\backend\src\services\emailService.js:65:13)
+          at EmailService.verifyConnection (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\src\backend\src\services\emailService.js:293:7)
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\services\emailService.test.js:247:22)
+
+    [0m [90m 294 |[39m       [36mreturn[39m [36mtrue[39m[33m;[39m
+     [90m 295 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 296 |[39m       console[33m.[39merror([32m'Email service verification failed:'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 297 |[39m       [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 298 |[39m     }
+     [90m 299 |[39m   }[0m
+
+      at EmailService.error [as verifyConnection] (src/backend/src/services/emailService.js:296:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailService.test.js:247:22)
+
+PASS ../../tests/backend/unit/services/newsAggregatorService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      📰 Fetching articles for categories: [ 'technology', 'business' ]
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:32:15)
+
+    console.log
+      📡 Found 2 enabled news sources
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:41:15)
+
+    console.log
+      📊 Total articles fetched: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:64:15)
+
+    console.log
+      🔄 Articles after deduplication: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:74:15)
+
+    console.log
+      ✅ Final articles for email: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:85:15)
+
+    console.error
+      ❌ Error in fetchArticlesForUser: User preferences must include at least one category
+
+    [0m [90m 88 |[39m
+     [90m 89 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 90 |[39m       console[33m.[39merror([32m'❌ Error in fetchArticlesForUser:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 91 |[39m       [36mthrow[39m error[33m;[39m
+     [90m 92 |[39m     }
+     [90m 93 |[39m   }[0m
+
+      at NewsAggregatorService.error [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:90:15)
+      at Object.fetchArticlesForUser (tests/backend/unit/services/newsAggregatorService.test.js:89:27)
+
+    console.log
+      📰 Fetching articles for categories: [ 'technology' ]
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:32:15)
+
+    console.log
+      📡 Found 2 enabled news sources
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:41:15)
+
+    console.log
+      📊 Total articles fetched: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:64:15)
+
+    console.log
+      🔄 Articles after deduplication: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:74:15)
+
+    console.log
+      ✅ Final articles for email: 2
+
+      at NewsAggregatorService.log [as fetchArticlesForUser] (src/backend/src/services/newsAggregatorService.js:85:15)
+
+    console.log
+      🔍 Filtering by keywords: [ 'ai' ]
+
+      at NewsAggregatorService.log [as filterByKeywordsArray] (src/backend/src/services/newsAggregatorService.js:113:13)
+
+    console.log
+      🔍 Filtering by keywords: [ 'ai', 'machine' ]
+
+      at NewsAggregatorService.log [as filterByKeywordsArray] (src/backend/src/services/newsAggregatorService.js:113:13)
+
+    console.log
+      🔍 Filtering by keywords: [ 'ai' ]
+
+      at NewsAggregatorService.log [as filterByKeywordsArray] (src/backend/src/services/newsAggregatorService.js:113:13)
+
+PASS ../../tests/backend/unit/https-config.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/envValidator.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      🔍 Validating environment variables...
+
+      at log (src/backend/src/config/envValidator.js:277:11)
+
+    console.log
+      
+      ⚠️  WARNINGS:
+         - ENV_FILE: No .env file found. Using default values and system environment variables.
+         - EMAIL: Email service not configured. Email features will not work.
+      
+      📝 INFO:
+         - PORT: Using default value: 3000
+         - USE_HTTPS: Using default value: false
+         - HTTPS_PORT: Using default value: 3443
+         - EMAIL_SERVICE: Using default value: gmail
+         - ALLOWED_ORIGINS: Using default value: http://localhost:5173,https://localhost:5173
+         - FRONTEND_URL: Using default value: http://localhost:5173
+         - FIREBASE: Running in RSS-only mode (no database)
+
+      at log (src/backend/src/config/envValidator.js:285:13)
+
+    console.log
+      ✅ Environment validation passed
+
+      at log (src/backend/src/config/envValidator.js:288:11)
+
+    console.log
+      🔍 Validating environment variables...
+
+      at log (src/backend/src/config/envValidator.js:277:11)
+
+    console.error
+      
+      ❌ VALIDATION ERRORS:
+         - PORT: Must be a number, got: invalid
+      
+      ⚠️  WARNINGS:
+         - ENV_FILE: No .env file found. Using default values and system environment variables.
+         - EMAIL: Email service not configured. Email features will not work.
+      
+      📝 INFO:
+         - USE_HTTPS: Using default value: false
+         - HTTPS_PORT: Using default value: 3443
+         - EMAIL_SERVICE: Using default value: gmail
+         - ALLOWED_ORIGINS: Using default value: http://localhost:5173,https://localhost:5173
+         - FRONTEND_URL: Using default value: http://localhost:5173
+         - FIREBASE: Running in RSS-only mode (no database)
+
+    [0m [90m 278 |[39m   
+     [90m 279 |[39m   [36mif[39m ([33m![39mresult[33m.[39misValid()) {
+    [31m[1m>[22m[39m[90m 280 |[39m     console[33m.[39merror(result[33m.[39mtoString())[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 281 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'Environment validation failed. Please check your .env file.'[39m)[33m;[39m
+     [90m 282 |[39m   }
+     [90m 283 |[39m[0m
+
+      at error (src/backend/src/config/envValidator.js:280:13)
+      at validateOrThrow (tests/backend/unit/envValidator.test.js:218:20)
+      at Object.<anonymous> (tests/node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (tests/node_modules/expect/build/index.js:2235:93)
+      at Object.toThrow (tests/backend/unit/envValidator.test.js:218:39)
+
+PASS ../../tests/backend/unit/services/rssService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.error
+      Error parsing feed https://example.com/rss: Network error
+
+    [0m [90m 33 |[39m       }[33m;[39m
+     [90m 34 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 35 |[39m       console[33m.[39merror([32m`Error parsing feed ${url}:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 36 |[39m       [36mreturn[39m {
+     [90m 37 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 38 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at RSSService.error [as parseFeed] (src/backend/src/services/rssService.js:35:15)
+      at Object.<anonymous> (tests/backend/unit/services/rssService.test.js:76:22)
+
+    console.error
+      Error parsing feed https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml: Parse error
+
+    [0m [90m 33 |[39m       }[33m;[39m
+     [90m 34 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 35 |[39m       console[33m.[39merror([32m`Error parsing feed ${url}:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 36 |[39m       [36mreturn[39m {
+     [90m 37 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 38 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at RSSService.error [as parseFeed] (src/backend/src/services/rssService.js:35:15)
+      at RSSService.getFeedMetadata (src/backend/src/services/rssService.js:374:20)
+      at Object.<anonymous> (tests/backend/unit/services/rssService.test.js:263:22)
+
+PASS ../../tests/backend/unit/validation.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/preferencesService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/middleware/enhancedCSP.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/example.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/config/rssFeeds.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/preferenceSummaryService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/cspConfig.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.warn
+      Missing required CSP directives: default-src
+
+    [0m [90m 281 |[39m   
+     [90m 282 |[39m   [36mif[39m (missingDirectives[33m.[39mlength [33m>[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 283 |[39m     console[33m.[39mwarn([32m`Missing required CSP directives: ${missingDirectives.join(', ')}`[39m)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 284 |[39m     [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 285 |[39m   }
+     [90m 286 |[39m   [0m
+
+      at warn (src/backend/src/config/cspConfig.js:283:13)
+      at Object.validateCSPConfig (tests/backend/unit/cspConfig.test.js:298:23)
+
+    console.warn
+      Missing required CSP directives: script-src
+
+    [0m [90m 281 |[39m   
+     [90m 282 |[39m   [36mif[39m (missingDirectives[33m.[39mlength [33m>[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 283 |[39m     console[33m.[39mwarn([32m`Missing required CSP directives: ${missingDirectives.join(', ')}`[39m)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 284 |[39m     [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 285 |[39m   }
+     [90m 286 |[39m   [0m
+
+      at warn (src/backend/src/config/cspConfig.js:283:13)
+      at Object.validateCSPConfig (tests/backend/unit/cspConfig.test.js:307:23)
+
+    console.warn
+      Missing required CSP directives: object-src
+
+    [0m [90m 281 |[39m   
+     [90m 282 |[39m   [36mif[39m (missingDirectives[33m.[39mlength [33m>[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 283 |[39m     console[33m.[39mwarn([32m`Missing required CSP directives: ${missingDirectives.join(', ')}`[39m)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 284 |[39m     [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 285 |[39m   }
+     [90m 286 |[39m   [0m
+
+      at warn (src/backend/src/config/cspConfig.js:283:13)
+      at Object.validateCSPConfig (tests/backend/unit/cspConfig.test.js:316:23)
+
+    console.error
+      Unsafe CSP directives in production: script-src
+
+    [0m [90m 294 |[39m     
+     [90m 295 |[39m     [36mif[39m (unsafeDirectives[33m.[39mlength [33m>[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 296 |[39m       console[33m.[39merror([32m`Unsafe CSP directives in production: ${unsafeDirectives.join(', ')}`[39m)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 297 |[39m       [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 298 |[39m     }
+     [90m 299 |[39m   }[0m
+
+      at error (src/backend/src/config/cspConfig.js:296:15)
+      at Object.validateCSPConfig (tests/backend/unit/cspConfig.test.js:330:23)
+
+    console.error
+      Unsafe CSP directives in production: script-src
+
+    [0m [90m 294 |[39m     
+     [90m 295 |[39m     [36mif[39m (unsafeDirectives[33m.[39mlength [33m>[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 296 |[39m       console[33m.[39merror([32m`Unsafe CSP directives in production: ${unsafeDirectives.join(', ')}`[39m)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 297 |[39m       [36mreturn[39m [36mfalse[39m[33m;[39m
+     [90m 298 |[39m     }
+     [90m 299 |[39m   }[0m
+
+      at error (src/backend/src/config/cspConfig.js:296:15)
+      at Object.validateCSPConfig (tests/backend/unit/cspConfig.test.js:346:23)
+
+PASS ../../tests/backend/unit/services/availabilityService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+PASS ../../tests/backend/unit/routes/unsubscribeRoute.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.error
+      Error in GET /api/user/unsubscribe/:uid: Error: Database error
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\routes\unsubscribeRoute.test.js:127:60)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 232 |[39m     res[33m.[39mredirect([32m`${process.env.FRONTEND_URL}/unsubscribe?status=success&email=${encodeURIComponent(preferences.email || '')}`[39m)[33m;[39m
+     [90m 233 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 234 |[39m     console[33m.[39merror([32m'Error in GET /api/user/unsubscribe/:uid:'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 235 |[39m     
+     [90m 236 |[39m     [90m// Redirect to frontend with error[39m
+     [90m 237 |[39m     res[33m.[39mredirect([32m`${process.env.FRONTEND_URL}/unsubscribe?status=error&message=Failed+to+unsubscribe`[39m)[33m;[39m[0m
+
+      at error (src/backend/src/routes/userRoutes.js:234:13)
+
+    console.error
+      Failed to send unsubscribe confirmation email: Error: Email failed
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\routes\unsubscribeRoute.test.js:149:66)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 227 |[39m       email[33m:[39m preferences[33m.[39memail [33m||[39m [32m'user@example.com'[39m[33m,[39m
+     [90m 228 |[39m       displayName[33m:[39m preferences[33m.[39mdisplayName [33m||[39m [32m'User'[39m
+    [31m[1m>[22m[39m[90m 229 |[39m     })[33m.[39m[36mcatch[39m(err [33m=>[39m console[33m.[39merror([32m'Failed to send unsubscribe confirmation email:'[39m[33m,[39m err))[33m;[39m
+     [90m     |[39m                             [31m[1m^[22m[39m
+     [90m 230 |[39m     
+     [90m 231 |[39m     [90m// Redirect to frontend with success[39m
+     [90m 232 |[39m     res[33m.[39mredirect([32m`${process.env.FRONTEND_URL}/unsubscribe?status=success&email=${encodeURIComponent(preferences.email || '')}`[39m)[33m;[39m[0m
+
+      at error (src/backend/src/routes/userRoutes.js:229:29)
+
+    console.error
+      Error in DELETE /api/user/unsubscribe/:uid: Error: User preferences not found
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\routes\unsubscribeRoute.test.js:190:60)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 262 |[39m     })[33m;[39m
+     [90m 263 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 264 |[39m     console[33m.[39merror([32m'Error in DELETE /api/user/unsubscribe/:uid:'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 265 |[39m     
+     [90m 266 |[39m     [90m// Return 404 if user preferences not found[39m
+     [90m 267 |[39m     [36mif[39m (error[33m.[39mmessage[33m.[39mincludes([32m'not found'[39m)) {[0m
+
+      at error (src/backend/src/routes/userRoutes.js:264:13)
+
+    console.error
+      Error in DELETE /api/user/unsubscribe/:uid: Error: Database error
+          at Object.<anonymous> (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\backend\unit\routes\unsubscribeRoute.test.js:203:60)
+          at Promise.finally.completed (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\tests\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 262 |[39m     })[33m;[39m
+     [90m 263 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 264 |[39m     console[33m.[39merror([32m'Error in DELETE /api/user/unsubscribe/:uid:'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 265 |[39m     
+     [90m 266 |[39m     [90m// Return 404 if user preferences not found[39m
+     [90m 267 |[39m     [36mif[39m (error[33m.[39mmessage[33m.[39mincludes([32m'not found'[39m)) {[0m
+
+      at error (src/backend/src/routes/userRoutes.js:264:13)
+
+PASS ../../tests/backend/unit/services/monitoringService.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      ⚠️  Monitoring service already running
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:39:15)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      📊 Monitoring service started
+
+      at MonitoringService.log [as start] (src/backend/src/services/monitoringService.js:45:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+    console.log
+      🛑 Monitoring service stopped
+
+      at MonitoringService.log [as stop] (src/backend/src/services/monitoringService.js:64:13)
+
+PASS ../../tests/backend/unit/services/emailScheduler.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      ⚠️  Email scheduler is already running
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:27:15)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      🛑 Email scheduler stopped
+
+      at EmailScheduler.log [as stop] (src/backend/src/services/emailScheduler.js:48:15)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      🛑 Email scheduler stopped
+
+      at EmailScheduler.log [as stop] (src/backend/src/services/emailScheduler.js:48:15)
+
+    console.log
+      ✅ Email scheduler started (runs hourly)
+
+      at EmailScheduler.log [as start] (src/backend/src/services/emailScheduler.js:38:13)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 1 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      📧 Sending email to user1@example.com...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:86:21)
+
+    console.log
+      ✅ Successfully sent email to user1@example.com (1 articles)
+
+      at EmailScheduler.log [as sendEmailToUser] (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      ✅ Email processing complete: 1 sent, 0 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 0 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      ℹ️  No subscribed users found
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:66:17)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 1 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      ✅ Email processing complete: 0 sent, 0 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 2 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      📧 Sending email to user1@example.com...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:86:21)
+
+    console.error
+      ❌ Failed to send email to user1@example.com: Email failed
+
+    [0m [90m 89 |[39m           }
+     [90m 90 |[39m         } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 91 |[39m           console[33m.[39merror([32m`❌ Failed to send email to ${userData.email}:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 92 |[39m           emailsFailed[33m++[39m[33m;[39m
+     [90m 93 |[39m         }
+     [90m 94 |[39m       }[0m
+
+      at EmailScheduler.error [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:91:19)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:419:7)
+
+    console.log
+      📧 Sending email to user2@example.com...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:86:21)
+
+    console.log
+      ✅ Email processing complete: 1 sent, 1 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.error
+      ❌ Error in processScheduledEmails: Database error
+
+    [0m [90m  96 |[39m       console[33m.[39mlog([32m`✅ Email processing complete: ${emailsSent} sent, ${emailsFailed} failed\n`[39m)[33m;[39m
+     [90m  97 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m  98 |[39m       console[33m.[39merror([32m'❌ Error in processScheduledEmails:'[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m  99 |[39m     }
+     [90m 100 |[39m   }
+     [90m 101 |[39m[0m
+
+      at EmailScheduler.error [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:98:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:427:7)
+
+    console.log
+      ✅ Successfully sent email to user@example.com (1 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      ℹ️  No articles found for user@example.com, skipping email
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:175:17)
+
+    console.log
+      ✅ Successfully sent email to testuser@example.com (1 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.error
+      ❌ Failed to send email to user@example.com: SMTP error
+
+    [0m [90m 192 |[39m         [90m// await this.preferencesService.updateLastSent(userData.uid);[39m
+     [90m 193 |[39m       } [36melse[39m {
+    [31m[1m>[22m[39m[90m 194 |[39m         console[33m.[39merror([32m`❌ Failed to send email to ${email}:`[39m[33m,[39m result[33m.[39merror)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 195 |[39m       }
+     [90m 196 |[39m     } [36mcatch[39m (error) {
+     [90m 197 |[39m       console[33m.[39merror([32m`❌ Error sending email to ${userData.email}:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m[0m
+
+      at EmailScheduler.error (src/backend/src/services/emailScheduler.js:194:17)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:520:7)
+
+    console.error
+      ❌ Error sending email to user@example.com: Fetch failed
+
+    [0m [90m 195 |[39m       }
+     [90m 196 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 197 |[39m       console[33m.[39merror([32m`❌ Error sending email to ${userData.email}:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 198 |[39m       [36mthrow[39m error[33m;[39m
+     [90m 199 |[39m     }
+     [90m 200 |[39m   }[0m
+
+      at EmailScheduler.error (src/backend/src/services/emailScheduler.js:197:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:538:7)
+
+    console.log
+      🚀 Manual email trigger initiated...
+
+      at EmailScheduler.log [as triggerManualSend] (src/backend/src/services/emailScheduler.js:207:13)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 0 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      ℹ️  No subscribed users found
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:66:17)
+
+    console.log
+      🚀 Manual email trigger initiated...
+
+      at EmailScheduler.log [as triggerManualSend] (src/backend/src/services/emailScheduler.js:207:13)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 0 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      ℹ️  No subscribed users found
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:66:17)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.log
+      ✅ Successfully sent email to user@example.com (1 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.error
+      ❌ Error in sendToUser: User preferences not found
+
+    [0m [90m 257 |[39m       }[33m;[39m
+     [90m 258 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 259 |[39m       console[33m.[39merror([32m`❌ Error in sendToUser:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 260 |[39m       [36mreturn[39m {
+     [90m 261 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 262 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at EmailScheduler.error [as sendToUser] (src/backend/src/services/emailScheduler.js:259:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:591:22)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.error
+      ❌ Error in sendToUser: User is not subscribed to emails
+
+    [0m [90m 257 |[39m       }[33m;[39m
+     [90m 258 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 259 |[39m       console[33m.[39merror([32m`❌ Error in sendToUser:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 260 |[39m       [36mreturn[39m {
+     [90m 261 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 262 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at EmailScheduler.error [as sendToUser] (src/backend/src/services/emailScheduler.js:259:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:608:22)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.error
+      ❌ Error in sendToUser: User preferences not found
+
+    [0m [90m 257 |[39m       }[33m;[39m
+     [90m 258 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 259 |[39m       console[33m.[39merror([32m`❌ Error in sendToUser:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 260 |[39m       [36mreturn[39m {
+     [90m 261 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 262 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at EmailScheduler.error [as sendToUser] (src/backend/src/services/emailScheduler.js:259:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:621:22)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 1 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      📧 Sending email to active@example.com...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:86:21)
+
+    console.log
+      ✅ Successfully sent email to active@example.com (2 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      ✅ Email processing complete: 1 sent, 0 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 1 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      ⏸️  Skipping paused user: paused@example.com
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:79:21)
+
+    console.log
+      ✅ Email processing complete: 0 sent, 0 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📊 Checking for scheduled emails...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:59:15)
+
+    console.log
+      👥 Found 2 active subscribed users (paused users excluded)
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:63:15)
+
+    console.log
+      📧 Sending email to active@example.com...
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:86:21)
+
+    console.log
+      ✅ Successfully sent email to active@example.com (2 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      ⏸️  Skipping paused user: paused@example.com
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:79:21)
+
+    console.log
+      ✅ Email processing complete: 1 sent, 0 failed
+
+      at EmailScheduler.log [as processScheduledEmails] (src/backend/src/services/emailScheduler.js:96:15)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.error
+      ❌ Error in sendToUser: User subscription is paused. Please resume subscription to receive emails.
+
+    [0m [90m 257 |[39m       }[33m;[39m
+     [90m 258 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 259 |[39m       console[33m.[39merror([32m`❌ Error in sendToUser:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 260 |[39m       [36mreturn[39m {
+     [90m 261 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 262 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at EmailScheduler.error [as sendToUser] (src/backend/src/services/emailScheduler.js:259:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:731:24)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.log
+      ✅ Successfully sent email to active@example.com (2 articles)
+
+      at EmailScheduler.log (src/backend/src/services/emailScheduler.js:189:17)
+
+    console.log
+      📧 Sending email to user user123...
+
+      at EmailScheduler.log [as sendToUser] (src/backend/src/services/emailScheduler.js:227:15)
+
+    console.error
+      ❌ Error in sendToUser: User subscription is paused. Please resume subscription to receive emails.
+
+    [0m [90m 257 |[39m       }[33m;[39m
+     [90m 258 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 259 |[39m       console[33m.[39merror([32m`❌ Error in sendToUser:`[39m[33m,[39m error[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 260 |[39m       [36mreturn[39m {
+     [90m 261 |[39m         success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 262 |[39m         error[33m:[39m error[33m.[39mmessage[0m
+
+      at EmailScheduler.error [as sendToUser] (src/backend/src/services/emailScheduler.js:259:15)
+      at Object.<anonymous> (tests/backend/unit/services/emailScheduler.test.js:770:24)
+
+PASS ../../tests/backend/unit/server.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      Loading .env from: C:\Users\aksha\OneDrive\Desktop\PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain\src\backend\.env
+
+      at Object.log (src/backend/src/server.js:9:9)
+
+    console.log
+      [dotenv@17.2.3] injecting env (13) from .env -- tip: 🔑 add access controls to secrets: https://dotenvx.com/ops
+
+      at _log (src/backend/node_modules/dotenv/lib/main.js:142:11)
+
+    console.log
+      ✅ Loaded 14 environment variables
+
+      at Object.log (src/backend/src/server.js:14:11)
+
+PASS ../../tests/backend/unit/rateLimiter.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/retryHandler.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.warn
+      ⚠️  test failed (attempt 1/4): fail 1
+
+    [0m [90m 181 |[39m       [36mconst[39m delay [33m=[39m calculateBackoffDelay(attempt[33m,[39m retryConfig)[33m;[39m
+     [90m 182 |[39m       
+    [31m[1m>[22m[39m[90m 183 |[39m       console[33m.[39mwarn(
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 184 |[39m         [32m`⚠️  ${operationName} failed (attempt ${attempt + 1}/${maxRetries + 1}): ${error.message}`[39m
+     [90m 185 |[39m       )[33m;[39m
+     [90m 186 |[39m       console[33m.[39mlog([32m`⏳ Retrying in ${delay}ms...`[39m)[33m;[39m[0m
+
+      at warn (src/backend/src/utils/retryHandler.js:183:15)
+      at Object.<anonymous> (tests/backend/unit/retryHandler.test.js:168:22)
+
+    console.log
+      ⏳ Retrying in NaNms...
+
+      at log (src/backend/src/utils/retryHandler.js:186:15)
+
+    console.warn
+      ⚠️  test failed (attempt 2/4): fail 2
+
+    [0m [90m 181 |[39m       [36mconst[39m delay [33m=[39m calculateBackoffDelay(attempt[33m,[39m retryConfig)[33m;[39m
+     [90m 182 |[39m       
+    [31m[1m>[22m[39m[90m 183 |[39m       console[33m.[39mwarn(
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 184 |[39m         [32m`⚠️  ${operationName} failed (attempt ${attempt + 1}/${maxRetries + 1}): ${error.message}`[39m
+     [90m 185 |[39m       )[33m;[39m
+     [90m 186 |[39m       console[33m.[39mlog([32m`⏳ Retrying in ${delay}ms...`[39m)[33m;[39m[0m
+
+      at warn (src/backend/src/utils/retryHandler.js:183:15)
+      at Object.<anonymous> (tests/backend/unit/retryHandler.test.js:168:22)
+
+    console.log
+      ⏳ Retrying in NaNms...
+
+      at log (src/backend/src/utils/retryHandler.js:186:15)
+
+    console.log
+      ✅ test succeeded after 2 retries
+
+      at log (src/backend/src/utils/retryHandler.js:164:17)
+
+    console.warn
+      ⚠️  test failed (attempt 1/3): persistent failure
+
+    [0m [90m 181 |[39m       [36mconst[39m delay [33m=[39m calculateBackoffDelay(attempt[33m,[39m retryConfig)[33m;[39m
+     [90m 182 |[39m       
+    [31m[1m>[22m[39m[90m 183 |[39m       console[33m.[39mwarn(
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 184 |[39m         [32m`⚠️  ${operationName} failed (attempt ${attempt + 1}/${maxRetries + 1}): ${error.message}`[39m
+     [90m 185 |[39m       )[33m;[39m
+     [90m 186 |[39m       console[33m.[39mlog([32m`⏳ Retrying in ${delay}ms...`[39m)[33m;[39m[0m
+
+      at warn (src/backend/src/utils/retryHandler.js:183:15)
+      at Object.<anonymous> (tests/backend/unit/retryHandler.test.js:180:7)
+
+    console.log
+      ⏳ Retrying in NaNms...
+
+      at log (src/backend/src/utils/retryHandler.js:186:15)
+
+    console.warn
+      ⚠️  test failed (attempt 2/3): persistent failure
+
+    [0m [90m 181 |[39m       [36mconst[39m delay [33m=[39m calculateBackoffDelay(attempt[33m,[39m retryConfig)[33m;[39m
+     [90m 182 |[39m       
+    [31m[1m>[22m[39m[90m 183 |[39m       console[33m.[39mwarn(
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 184 |[39m         [32m`⚠️  ${operationName} failed (attempt ${attempt + 1}/${maxRetries + 1}): ${error.message}`[39m
+     [90m 185 |[39m       )[33m;[39m
+     [90m 186 |[39m       console[33m.[39mlog([32m`⏳ Retrying in ${delay}ms...`[39m)[33m;[39m[0m
+
+      at warn (src/backend/src/utils/retryHandler.js:183:15)
+      at Object.<anonymous> (tests/backend/unit/retryHandler.test.js:180:7)
+
+    console.log
+      ⏳ Retrying in NaNms...
+
+      at log (src/backend/src/utils/retryHandler.js:186:15)
+
+    console.warn
+      ⚠️  test failed (attempt 1/3): fail
+
+    [0m [90m 181 |[39m       [36mconst[39m delay [33m=[39m calculateBackoffDelay(attempt[33m,[39m retryConfig)[33m;[39m
+     [90m 182 |[39m       
+    [31m[1m>[22m[39m[90m 183 |[39m       console[33m.[39mwarn(
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 184 |[39m         [32m`⚠️  ${operationName} failed (attempt ${attempt + 1}/${maxRetries + 1}): ${error.message}`[39m
+     [90m 185 |[39m       )[33m;[39m
+     [90m 186 |[39m       console[33m.[39mlog([32m`⏳ Retrying in ${delay}ms...`[39m)[33m;[39m[0m
+
+      at warn (src/backend/src/utils/retryHandler.js:183:15)
+      at Object.<anonymous> (tests/backend/unit/retryHandler.test.js:211:7)
+
+    console.log
+      ⏳ Retrying in NaNms...
+
+      at log (src/backend/src/utils/retryHandler.js:186:15)
+
+    console.log
+      ✅ test succeeded after 1 retries
+
+      at log (src/backend/src/utils/retryHandler.js:164:17)
+
+PASS ../../tests/backend/unit/services/articleCache.test.js
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+PASS ../../tests/backend/unit/services/vulnerabilityScanService.test.js (12.579 s)
+  ● Console
+
+    console.log
+      ✅ Jest setup complete - Firebase Admin mocked globally
+
+      at Object.<anonymous> (tests/backend/jest.setup.js:132:9)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 1370ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 750ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 491ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 478ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 488ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 498ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 485ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 478ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 475ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 470ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 492ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 476ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 476ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 507ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 490ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 502ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 476ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 485ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+    console.log
+      🔍 Starting vulnerability scan...
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:40:15)
+
+    console.log
+      ✅ Scan completed in 483ms
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:93:15)
+
+    console.log
+      📊 Found: 0 critical, 0 high, 2 medium
+
+      at VulnerabilityScanService.log [as runFullScan] (src/backend/src/services/vulnerabilityScanService.js:94:15)
+
+-----------------------------|---------|----------|---------|---------|----------------------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                  
+-----------------------------|---------|----------|---------|---------|----------------------------------------------------
+All files                    |   81.37 |    72.69 |      84 |   81.65 |                                                    
+ articleCache.js             |     100 |      100 |     100 |     100 |                                                    
+ emailScheduler.js           |      97 |    97.82 |      90 |      97 | 33-34,157                                          
+ emailService.js             |   90.76 |    66.66 |      80 |   90.76 | 90-91,224-259                                      
+ newsAggregatorService.js    |   79.54 |    77.55 |   83.33 |   79.06 | 38,52,68-69,103,110,202,249-283                    
+ preferenceSummaryService.js |   88.15 |    78.16 |     100 |    87.5 | 161-168,180-181,191,202,211                        
+ rssService.js               |   52.33 |    51.11 |      60 |   53.84 | 50-109,141,164-175,217,230-250,279-291,309,314-316 
+-----------------------------|---------|----------|---------|---------|----------------------------------------------------
+
+Test Suites: 6 skipped, 25 passed, 25 of 31 total
+Tests:       169 skipped, 693 passed, 862 total
+Snapshots:   0 total
+Time:        13.372 s
+Ran all test suites matching tests/backend/unit.

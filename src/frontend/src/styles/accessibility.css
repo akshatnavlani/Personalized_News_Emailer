@@ -1,0 +1,230 @@
+/* ===== Accessibility Utilities ===== */
+
+/* Screen Reader Only - Hide visually but keep accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Make SR-only elements focusable when navigated to via keyboard */
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Skip to Content Link - Appears on focus for keyboard navigation */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: var(--z-index-toast, 9999);
+  padding: var(--spacing-3, 0.75rem) var(--spacing-4, 1rem);
+  background-color: var(--color-primary-600, #2563eb);
+  color: var(--color-neutral-0, #ffffff);
+  font-size: var(--font-size-base, 1rem);
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  border-radius: var(--border-radius-md, 0.5rem);
+  transition: top var(--transition-fast, 150ms) var(--easing-out, ease-out);
+  outline: none;
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+}
+
+.skip-to-content:focus {
+  top: var(--spacing-4, 1rem);
+  outline: 2px solid var(--color-neutral-0, #ffffff);
+  outline-offset: 2px;
+}
+
+/* Focus Visible Styling - Enhanced keyboard focus indicator */
+.focus-visible-ring:focus-visible {
+  outline: 2px solid var(--color-primary-500, #3b82f6);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm, 0.25rem);
+}
+
+/* Remove default focus outline when focus-visible is supported */
+.focus-visible-ring:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ===== Landmark Regions ===== */
+
+/* Main Content */
+main {
+  min-height: 50vh;
+}
+
+/* ===== Keyboard Navigation Utilities ===== */
+
+/* Focus Trap Container - For modals, dialogs, dropdowns */
+.focus-trap {
+  position: relative;
+}
+
+/* Visually indicate interactive elements on keyboard navigation */
+.keyboard-interactive:focus-visible {
+  outline: 2px solid var(--color-primary-500, #3b82f6);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-focus, 0 0 0 3px rgba(59, 130, 246, 0.1));
+}
+
+/* ===== ARIA Live Regions ===== */
+
+/* Announcer for dynamic content updates */
+.aria-live-polite {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.aria-live-assertive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===== Touch Target Size (WCAG 2.5.5) ===== */
+
+/* Ensure minimum 44x44px touch target for mobile */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .touch-target-mobile {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ===== Focus Management ===== */
+
+/* Disable pointer events when element should only be keyboard-accessible */
+.keyboard-only {
+  pointer-events: none;
+}
+
+.keyboard-only:focus {
+  pointer-events: auto;
+}
+
+/* ===== High Contrast Mode Support ===== */
+
+@media (prefers-contrast: high) {
+  .skip-to-content:focus {
+    outline-width: 3px;
+  }
+
+  .focus-visible-ring:focus-visible,
+  .keyboard-interactive:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ===== Dark Mode Support ===== */
+
+@media (prefers-color-scheme: dark) {
+  .skip-to-content {
+    background-color: var(--color-primary-500, #3b82f6);
+  }
+}
+
+[data-theme="dark"] .skip-to-content {
+  background-color: var(--color-primary-500, #3b82f6);
+}
+
+/* ===== Reduced Motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-to-content {
+    transition: none;
+  }
+}
+
+/* ===== Text Spacing (WCAG 1.4.12) ===== */
+
+/* Allow users to override text spacing */
+.text-spacing-override {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+.text-spacing-override p {
+  margin-bottom: 2em !important;
+}
+
+/* ===== Color Contrast Utilities ===== */
+
+/* High contrast text for accessibility */
+.text-high-contrast {
+  color: var(--color-neutral-900, #111827);
+  background-color: var(--color-neutral-0, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+  .text-high-contrast {
+    color: var(--color-neutral-0, #ffffff);
+    background-color: var(--color-neutral-900, #111827);
+  }
+}
+
+/* ===== Disable Animations for Accessibility ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Print Accessibility ===== */
+
+@media print {
+  /* Ensure skip links are hidden in print */
+  .skip-to-content,
+  .sr-only:not(.sr-only-focusable) {
+    display: none;
+  }
+
+  /* Ensure focus indicators don't print */
+  .focus-visible-ring:focus-visible,
+  .keyboard-interactive:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}

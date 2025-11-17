@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // =====================================================
+    // HELPER FUNCTIONS - Security Validators
+    // =====================================================
+    
+    // Authentication checks
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isEmailVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    
+    // Data validation helpers
+    function hasValidTimestamp(data) {
+      return data.keys().hasAny(['createdAt', 'updatedAt']);
+    }
+    
+    function isWithinSizeLimit(data, maxSize) {
+      // Check if data size is within limit (approximate)
+      return request.resource.size() < maxSize;
+    }
+    
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+    
+    function isValidEmail(email) {
+      return email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+    
+    function isValidURL(url) {
+      return url.matches('^https?://.*');
+    }
+    
+    // Rate limiting helper (based on recent documents)
+    function hasNotExceededRateLimit(userId, collection, maxPerHour) {
+      return request.time < resource.data.lastActionTime + duration.value(1, 'h') ||
+             resource.data.actionCount < maxPerHour;
+    }
+    
+    // XSS protection - check for malicious patterns
+    function isSafeString(str) {
+      return !str.matches('.*<script.*') && 
+             !str.matches('.*javascript:.*') &&
+             !str.matches('.*onerror=.*') &&
+             !str.matches('.*onclick=.*');
+    }
+    
+    // =====================================================
+    // USERS COLLECTION - User Profile Data
+    // =====================================================
+    match /users/{userId} {
+      // Allow users to read their own profile
+      allow read: if isOwner(userId);
+      
+      // Allow users to create their profile on first login
+      allow create: if isAuthenticated() && 
+                      isOwner(userId) &&
+                      hasRequiredFields(request.resource.data, ['email', 'createdAt']) &&
+                      isValidEmail(request.resource.data.email) &&
+                      isWithinSizeLimit(request.resource.data, 10000); // 10KB limit
+      
+      // Allow users to update their own profile with validation
+      allow update: if isOwner(userId) && 
+                      // Prevent changing critical fields
+                      !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'email', 'createdAt']) &&
+                      // Validate data size
+                      isWithinSizeLimit(request.resource.data, 10000) &&
+                      // Ensure displayName is safe if present
+                      (!request.resource.data.keys().hasAny(['displayName']) || 
+                       isSafeString(request.resource.data.displayName));
+      
+      // Prevent deletion (implement soft delete in backend if needed)
+      allow delete: if false;
+      
+      // User preferences sub-collection
+      match /preferences/{preferenceName} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId) && 
+                       isWithinSizeLimit(request.resource.data, 5000); // 5KB limit per preference
+      }
+    }
+    
+    // =====================================================
+    // NEWS PREFERENCES - User News Settings
+    // =====================================================
+    match /newsPreferences/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      hasRequiredFields(request.resource.data, ['categories']) &&
+                      isWithinSizeLimit(request.resource.data, 20000); // 20KB limit
+      allow update: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      isWithinSizeLimit(request.resource.data, 20000);
+      allow delete: if isOwner(userId);
+    }
+    
+    // =====================================================
+    // SAVED ARTICLES - User's Bookmarked Content
+    // =====================================================
+    match /savedArticles/{userId}/articles/{articleId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      hasRequiredFields(request.resource.data, ['title', 'url', 'savedAt']) &&
+                      isValidURL(request.resource.data.url) &&
+                      isSafeString(request.resource.data.title) &&
+                      isWithinSizeLimit(request.resource.data, 15000); // 15KB per article
+      allow update: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      // Prevent changing URL and savedAt
+                      !request.resource.data.diff(resource.data).affectedKeys().hasAny(['url', 'savedAt']) &&
+                      isWithinSizeLimit(request.resource.data, 15000);
+      allow delete: if isOwner(userId);
+    }
+    
+    // =====================================================
+    // EMAIL LOGS - Email Activity Tracking (Read-Only for Users)
+    // =====================================================
+    match /emailLogs/{logId} {
+      // Users can only read their own email logs
+      allow read: if isAuthenticated() && isOwner(resource.data.userId);
+      // Only backend service account can write
+      allow write: if false;
+    }
+    
+    // =====================================================
+    // RSS FEEDS - User's Custom RSS Sources
+    // =====================================================
+    match /rssFeeds/{userId}/feeds/{feedId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      hasRequiredFields(request.resource.data, ['url', 'title']) &&
+                      isValidURL(request.resource.data.url) &&
+                      isSafeString(request.resource.data.title) &&
+                      // Prevent SSRF - only allow public URLs
+                      !request.resource.data.url.matches('.*localhost.*') &&
+                      !request.resource.data.url.matches('.*127\\.0\\.0\\.1.*') &&
+                      !request.resource.data.url.matches('.*192\\.168\\..*') &&
+                      !request.resource.data.url.matches('.*10\\..*') &&
+                      isWithinSizeLimit(request.resource.data, 5000);
+      allow update: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      isWithinSizeLimit(request.resource.data, 5000);
+      allow delete: if isOwner(userId);
+    }
+    
+    // =====================================================
+    // ANALYTICS/METRICS - User Activity Data (Read-Only for Users)
+    // =====================================================
+    match /analytics/{userId} {
+      allow read: if isOwner(userId);
+      // Only backend can write analytics
+      allow write: if false;
+    }
+    
+    // =====================================================
+    // EMAIL SCHEDULES - User's Email Delivery Preferences
+    // =====================================================
+    match /emailSchedules/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      hasRequiredFields(request.resource.data, ['frequency', 'time']) &&
+                      request.resource.data.frequency in ['daily', 'weekly', 'custom'] &&
+                      isWithinSizeLimit(request.resource.data, 5000);
+      allow update: if isOwner(userId) && 
+                      isEmailVerified() &&
+                      isWithinSizeLimit(request.resource.data, 5000);
+      allow delete: if isOwner(userId);
+    }
+    
+    // =====================================================
+    // PUBLIC COLLECTIONS - Shared Resources
+    // =====================================================
+    
+    // News categories (public read-only)
+    match /newsCategories/{category} {
+      allow read: if true; // Public read access
+      allow write: if false; // Only admin/backend can write
+    }
+    
+    // RSS feed metadata (public read-only)
+    match /feedMetadata/{feedId} {
+      allow read: if true; // Public read access
+      allow write: if false; // Only backend can write
+    }
+    
+    // =====================================================
+    // ADMIN AUDIT LOGS - Admin Read, Backend Write
+    // =====================================================
+    match /adminAuditLogs/{logId} {
+      // Admins can read audit logs for transparency
+      allow read: if isAuthenticated() && 
+                    (request.auth.token.isAdmin == true || 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true);
+      allow write: if false; // Only backend can write
+    }
+    
+    // =====================================================
+    // SECURITY AUDIT LOGS - System-Level Tracking
+    // =====================================================
+    match /securityAuditLogs/{logId} {
+      // No user access - backend only
+      allow read, write: if false;
+    }
+    
+    // =====================================================
+    // DEFAULT DENY - Block All Other Access
+    // =====================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

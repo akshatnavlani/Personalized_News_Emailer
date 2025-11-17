@@ -1,0 +1,76 @@
+/* ===== Container Base ===== */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-4, 1rem);
+  padding-right: var(--spacing-4, 1rem);
+}
+
+/* ===== Container Sizes ===== */
+
+/* Small: max-width 640px */
+.container-sm {
+  max-width: var(--breakpoint-sm, 640px);
+}
+
+/* Default: max-width 1024px */
+.container-default {
+  max-width: var(--breakpoint-lg, 1024px);
+}
+
+/* Large: max-width 1280px */
+.container-lg {
+  max-width: var(--breakpoint-xl, 1280px);
+}
+
+/* Extra Large: max-width 1536px */
+.container-xl {
+  max-width: var(--breakpoint-2xl, 1536px);
+}
+
+/* Fluid: 100% width */
+.container-fluid {
+  max-width: 100%;
+}
+
+/* No padding variant */
+.container-no-padding {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ===== Responsive Padding ===== */
+
+/* Mobile: Base padding */
+@media (max-width: 640px) {
+  .container {
+    padding-left: var(--spacing-4, 1rem);
+    padding-right: var(--spacing-4, 1rem);
+  }
+}
+
+/* Tablet and up: Increased padding */
+@media (min-width: 641px) {
+  .container {
+    padding-left: var(--spacing-6, 1.5rem);
+    padding-right: var(--spacing-6, 1.5rem);
+  }
+}
+
+/* Desktop: Maximum padding */
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--spacing-8, 2rem);
+    padding-right: var(--spacing-8, 2rem);
+  }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  .container {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

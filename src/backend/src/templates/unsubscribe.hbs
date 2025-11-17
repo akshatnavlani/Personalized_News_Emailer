@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribed</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f5f5;">
+    <tr>
+      <td style="padding: 40px 20px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); padding: 40px 30px; text-align: center; border-radius: 8px 8px 0 0;">
+              <div style="font-size: 48px; margin-bottom: 10px;">😢</div>
+              <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700;">
+                You've Been Unsubscribed
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td style="padding: 40px 30px;">
+              <p style="margin: 0 0 20px; color: #333333; font-size: 16px; line-height: 1.6;">
+                Hi <strong>{{userName}}</strong>,
+              </p>
+              
+              <p style="margin: 0 0 25px; color: #333333; font-size: 16px; line-height: 1.6;">
+                We're sorry to see you go. You have been successfully unsubscribed from News Emailer, and you won't receive any more news digests from us.
+              </p>
+
+              <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; border-radius: 4px; margin: 30px 0;">
+                <p style="margin: 0; color: #991b1b; font-size: 15px; line-height: 1.6;">
+                  <strong>Unsubscribed:</strong> {{userEmail}}<br>
+                  <strong>Date:</strong> {{unsubscribeDate}}
+                </p>
+              </div>
+
+              <div style="background-color: #f8f9fa; padding: 25px; border-radius: 6px; margin: 30px 0;">
+                <h2 style="margin: 0 0 15px; color: #667eea; font-size: 20px; font-weight: 600; text-align: center;">
+                  We'd Love Your Feedback
+                </h2>
+                <p style="margin: 0 0 20px; color: #555555; font-size: 14px; line-height: 1.6; text-align: center;">
+                  Help us improve! Let us know why you're leaving:
+                </p>
+                <ul style="margin: 0; padding-left: 20px; color: #555555; font-size: 14px; line-height: 1.8;">
+                  <li>Too many emails</li>
+                  <li>Content not relevant</li>
+                  <li>Found a better alternative</li>
+                  <li>No longer need the service</li>
+                  <li>Other reasons</li>
+                </ul>
+                <div style="text-align: center; margin-top: 20px;">
+                  <a href="{{feedbackUrl}}" style="display: inline-block; background-color: #667eea; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 6px; font-weight: 600; font-size: 14px;">
+                    Share Feedback
+                  </a>
+                </div>
+              </div>
+
+              <p style="margin: 25px 0; color: #666666; font-size: 15px; line-height: 1.6; text-align: center;">
+                Changed your mind? You can resubscribe anytime!
+              </p>
+
+              <div style="text-align: center; margin: 30px 0;">
+                <a href="{{resubscribeUrl}}" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 6px; font-weight: 600; font-size: 16px;">
+                  Resubscribe
+                </a>
+              </div>
+
+              <p style="margin: 25px 0 0; color: #999999; font-size: 13px; line-height: 1.6; text-align: center;">
+                Note: It may take up to 24 hours to process your unsubscribe request.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8f9fa; padding: 30px; text-align: center; border-radius: 0 0 8px 8px; border-top: 1px solid #e9ecef;">
+              <p style="margin: 0 0 10px; color: #666666; font-size: 13px;">
+                Questions? <a href="mailto:support@newsemailer.com" style="color: #667eea; text-decoration: none;">Contact Support</a>
+              </p>
+              <p style="margin: 0; color: #999999; font-size: 12px;">
+                © {{currentYear}} News Emailer. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

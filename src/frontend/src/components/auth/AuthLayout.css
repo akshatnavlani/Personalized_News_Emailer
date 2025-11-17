@@ -1,0 +1,188 @@
+/* AuthLayout Styles */
+/* Reusable layout for all authentication pages */
+
+/* Main Container - Full viewport gradient background */
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-6) var(--spacing-4);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-600) 0%,
+    var(--color-primary-700) 50%,
+    var(--color-primary-800) 100%
+  );
+}
+
+.auth-layout-wrapper {
+  width: 100%;
+}
+
+.auth-layout-card {
+  width: 100%;
+}
+
+/* Header Section */
+.auth-layout-header {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.auth-layout-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+  margin: 0 0 var(--spacing-2) 0;
+  line-height: var(--line-height-tight);
+}
+
+.auth-layout-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer Section */
+.auth-layout-footer {
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--color-gray-200);
+  text-align: center;
+}
+
+/* Responsive Design - Mobile First */
+
+/* Small devices (phones, less than 640px) */
+@media (max-width: 640px) {
+  .auth-layout {
+    padding: var(--spacing-4) var(--spacing-3);
+  }
+
+  .auth-layout-header {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .auth-layout-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .auth-layout-subtitle {
+    font-size: var(--font-size-xs);
+  }
+
+  .auth-layout-footer {
+    margin-top: var(--spacing-5);
+    padding-top: var(--spacing-5);
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .auth-layout {
+    padding: var(--spacing-8) var(--spacing-6);
+  }
+
+  .auth-layout-header {
+    margin-bottom: var(--spacing-10);
+  }
+
+  .auth-layout-title {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  .auth-layout {
+    padding: var(--spacing-12) var(--spacing-8);
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .auth-layout {
+    background: linear-gradient(
+      135deg,
+      var(--color-gray-900) 0%,
+      var(--color-gray-950) 50%,
+      #000000 100%
+    );
+  }
+
+  .auth-layout-title {
+    color: var(--color-gray-50);
+  }
+
+  .auth-layout-subtitle {
+    color: var(--color-gray-400);
+  }
+
+  .auth-layout-footer {
+    border-top-color: var(--color-gray-700);
+  }
+}
+
+/* Explicit dark mode via data attribute */
+[data-theme="dark"] .auth-layout {
+  background: linear-gradient(
+    135deg,
+    var(--color-gray-900) 0%,
+    var(--color-gray-950) 50%,
+    #000000 100%
+  );
+}
+
+[data-theme="dark"] .auth-layout-title {
+  color: var(--color-gray-50);
+}
+
+[data-theme="dark"] .auth-layout-subtitle {
+  color: var(--color-gray-400);
+}
+
+[data-theme="dark"] .auth-layout-footer {
+  border-top-color: var(--color-gray-700);
+}
+
+/* Accessibility - High Contrast Mode */
+@media (prefers-contrast: high) {
+  .auth-layout-title {
+    font-weight: var(--font-weight-extrabold);
+  }
+
+  .auth-layout-subtitle {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .auth-layout-footer {
+    border-top-width: 2px;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .auth-layout {
+    min-height: auto;
+    padding: 0;
+    background: white;
+  }
+
+  .auth-layout-card {
+    box-shadow: none;
+    border: 1px solid var(--color-gray-300);
+  }
+}

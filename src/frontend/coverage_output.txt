@@ -1,0 +1,118 @@
+
+> frontend@0.0.0 test:coverage
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.0.8 [39m[90mC:/Users/aksha/OneDrive/Desktop/PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain/src/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m ../../tests/frontend/unit/hooks/useRegister.test.js [2m([22m[2m6 tests[22m[2m)[22m[33m 433[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/hooks/useLogin.test.js [2m([22m[2m8 tests[22m[2m)[22m[33m 445[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ui/Skeleton.test.jsx [2m([22m[2m28 tests[22m[2m)[22m[33m 618[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ui/Card.test.jsx [2m([22m[2m29 tests[22m[2m)[22m[33m 595[2mms[22m[39m
+       [33m[2m✓[22m[39m handles click events when clickable [33m 358[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ui/Toast.test.jsx [2m([22m[2m17 tests[22m[2m)[22m[33m 680[2mms[22m[39m
+     [33m[2m✓[22m[39m displays close button [33m 336[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/Input.test.jsx [2m([22m[2m30 tests[22m[2m)[22m[33m 1144[2mms[22m[39m
+     [33m[2m✓[22m[39m handles user input [33m 576[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/Button.test.jsx [2m([22m[2m30 tests[22m[2m)[22m[33m 1397[2mms[22m[39m
+     [33m[2m✓[22m[39m handles click events [33m 369[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/KeywordManager.test.jsx [2m([22m[2m31 tests[22m[2m)[22m[33m 1606[2mms[22m[39m
+       [33m[2m✓[22m[39m should remove keyword when X button is clicked [33m 530[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ChangePassword.test.jsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1514[2mms[22m[39m
+     [33m[2m✓[22m[39m toggles password visibility for all fields [33m 528[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/EmailVerificationChecker.test.jsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1741[2mms[22m[39m
+     [33m[2m✓[22m[39m shows resend button [33m 353[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/services/preferencesService.test.js [2m([22m[2m30 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ui/LoadingSpinner.test.jsx [2m([22m[2m13 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/contexts/ToastContext.test.jsx [2m([22m[2m11 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+ [31m❯[39m ../../tests/frontend/unit/components/LoginForm.test.jsx [2m([22m[2m21 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3061[2mms[22m[39m
+       [33m[2m✓[22m[39m should render login form with all elements [33m 779[2mms[22m[39m
+       [32m✓[39m should render forgot password link[32m 22[2mms[22m[39m
+       [32m✓[39m should render sign up link[32m 29[2mms[22m[39m
+       [32m✓[39m should have remember me checked by default[32m 104[2mms[22m[39m
+       [32m✓[39m should update email field on change[32m 53[2mms[22m[39m
+       [32m✓[39m should update password field on change[32m 46[2mms[22m[39m
+       [32m✓[39m should toggle remember me checkbox[32m 157[2mms[22m[39m
+       [32m✓[39m should toggle password visibility[32m 46[2mms[22m[39m
+       [32m✓[39m should show error when email is empty[32m 136[2mms[22m[39m
+       [32m✓[39m should show error when password is empty[32m 159[2mms[22m[39m
+       [32m✓[39m should show error for invalid email format[32m 196[2mms[22m[39m
+       [32m✓[39m should clear field error when user starts typing[32m 161[2mms[22m[39m
+       [32m✓[39m should call login function with correct credentials[32m 172[2mms[22m[39m
+       [32m✓[39m should navigate to home on successful login[32m 171[2mms[22m[39m
+       [32m✓[39m should not submit form if validation fails[32m 109[2mms[22m[39m
+       [32m✓[39m should include rememberMe value in login call[32m 229[2mms[22m[39m
+       [32m✓[39m should call loginWithGoogle when Google button is clicked[32m 118[2mms[22m[39m
+       [32m✓[39m should navigate to home on successful Google login[32m 169[2mms[22m[39m
+       [32m✓[39m should pass rememberMe value to Google login[32m 164[2mms[22m[39m
+[31m       [31m×[31m should disable inputs when loading[39m[32m 7[2mms[22m[39m
+       [32m✓[39m should display error message from useLogin hook[32m 32[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/Alert.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 379[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/pages/VerificationSuccess.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 532[2mms[22m[39m
+     [33m[2m✓[22m[39m shows "Go to Login Now" button [33m 321[2mms[22m[39m
+ [31m❯[39m ../../tests/frontend/unit/components/Navigation.test.jsx [2m([22m[2m33 tests[22m[2m | [22m[31m3 failed[39m[2m | [22m[33m6 skipped[39m[2m)[22m[33m 3292[2mms[22m[39m
+       [33m[2m✓[22m[39m should render navigation bar [33m 362[2mms[22m[39m
+       [33m[2m✓[22m[39m should render brand/logo link [32m 300[2mms[22m[39m
+       [33m[2m✓[22m[39m should render all navigation links when user is logged in [33m 312[2mms[22m[39m
+       [32m✓[39m should render mobile menu toggle button[32m 20[2mms[22m[39m
+       [32m✓[39m should render logout button[32m 116[2mms[22m[39m
+       [32m✓[39m should toggle mobile menu when hamburger is clicked[32m 62[2mms[22m[39m
+       [32m✓[39m should close mobile menu when clicking a navigation link[32m 183[2mms[22m[39m
+       [32m✓[39m should close mobile menu when clicking brand logo[32m 197[2mms[22m[39m
+       [32m✓[39m should highlight active home link[32m 140[2mms[22m[39m
+       [2m[90m↓[39m[22m should highlight active preferences link
+       [2m[90m↓[39m[22m should not highlight inactive links
+       [32m✓[39m should call logout when logout button is clicked[32m 94[2mms[22m[39m
+       [32m✓[39m should navigate to login page after successful logout[32m 189[2mms[22m[39m
+       [32m✓[39m should close mobile menu after logout[32m 107[2mms[22m[39m
+       [32m✓[39m should handle logout error gracefully[32m 154[2mms[22m[39m
+[31m       [31m×[31m should display user email when logged in[39m[32m 19[2mms[22m[39m
+       [32m✓[39m should handle user without email[32m 22[2mms[22m[39m
+       [32m✓[39m should handle null user[32m 23[2mms[22m[39m
+[31m       [31m×[31m should have correct href for home link[39m[33m 482[2mms[22m[39m
+[31m       [31m×[31m should have correct href for news link[39m[32m 132[2mms[22m[39m
+       [2m[90m↓[39m[22m should have correct href for preferences link
+       [2m[90m↓[39m[22m should have correct href for profile link
+       [32m✓[39m should have correct href for brand logo[32m 158[2mms[22m[39m
+       [32m✓[39m should have proper ARIA labels[32m 24[2mms[22m[39m
+       [32m✓[39m should update aria-expanded when menu opens[32m 11[2mms[22m[39m
+       [32m✓[39m should have aria-controls attribute[32m 8[2mms[22m[39m
+       [32m✓[39m should render hamburger icon when menu is closed[32m 16[2mms[22m[39m
+       [32m✓[39m should render close icon when menu is open[32m 20[2mms[22m[39m
+       [32m✓[39m should show overlay when mobile menu is open[32m 13[2mms[22m[39m
+       [32m✓[39m should close menu when overlay is clicked[32m 14[2mms[22m[39m
+       [2m[90m↓[39m[22m should render login link when user is not logged in
+       [2m[90m↓[39m[22m should not render profile link when user is not logged in
+       [32m✓[39m should always render news link regardless of login status[32m 106[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/PasswordStrengthIndicator.test.jsx [2m([22m[2m11 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+[90mstdout[2m | ../../tests/frontend/unit/config/envValidator.test.js[2m > [22m[2mFrontend Environment Validator[2m > [22m[2mvalidateAndReport[2m > [22m[2mshould log errors for invalid environment
+[22m[39m🔍 Validating frontend environment variables...
+📝 ENVIRONMENT INFO:
+   - MODE: Development
+
+ [32m✓[39m ../../tests/frontend/unit/config/envValidator.test.js [2m([22m[2m26 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/NewsCard.test.jsx [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/integration/api.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/services/authService.test.js [2m([22m[2m18 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/Preferences.test.jsx [2m([22m[2m24 tests[22m[2m)[22m[33m 3630[2mms[22m[39m
+       [33m[2m✓[22m[39m should have default values when no saved preferences [33m 533[2mms[22m[39m
+       [33m[2m✓[22m[39m should populate form with saved preferences [33m 797[2mms[22m[39m
+       [33m[2m✓[22m[39m should select all categories when "Select All" is clicked [33m 641[2mms[22m[39m
+ [32m✓[39m ../../tests/frontend/unit/components/ForgotPasswordForm.test.jsx [2m([22m[2m11 tests[22m[2m)[22m[33m 4828[2mms[22m[39m
+     [33m[2m✓[22m[39m renders the form correctly [33m 576[2mms[22m[39m
+     [33m[2m✓[22m[39m validates email is required [33m 315[2mms[22m[39m
+     [33m[2m✓[22m[39m validates email format [33m 585[2mms[22m[39m
+     [33m[2m✓[22m[39m submits form with valid email [33m 667[2mms[22m[39m
+     [33m[2m✓[22m[39m shows success message after successful submission [33m 634[2mms[22m[39m
+     [33m[2m✓[22m[39m shows loading state during submission [33m 514[2mms[22m[39m
+     [33m[2m✓[22m[39m handles user not found error [33m 483[2mms[22m[39m
+     [33m[2m✓[22m[39m handles too many requests error [33m 309[2mms[22m[39m
+     [33m[2m✓[22m[39m handles generic error [33m 333[2mms[22m[39m
+     [33m[2m✓[22m[39m clears form after successful submission [33m 336[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m22 passed[39m[22m[90m (25)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m408 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (418)[39m
+[2m   Start at [22m 03:45:41
+[2m   Duration [22m 7.85s[2m (transform 3.60s, setup 9.77s, collect 6.28s, tests 26.65s, environment 36.84s, prepare 2.11s)[22m
+

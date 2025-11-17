@@ -1,0 +1,21 @@
+# <type>: <subject>
+#
+# <body>
+#
+# <footer>
+#
+# ─────────────────────────────────────────────────────────
+# Type: feat|fix|docs|style|refactor|test|chore|perf
+# ─────────────────────────────────────────────────────────
+#
+# Examples:
+#   feat: add user authentication endpoint
+#   fix: resolve null pointer in news fetcher
+#   docs: update API documentation
+#   test: add integration tests for email service
+#
+# Guidelines:
+# - Subject: imperative mood, no period, ≤50 chars
+# - Body: explain WHAT and WHY (not HOW), wrap at 72 chars
+# - Footer: reference issues (Closes #123) or breaking changes
+#

@@ -1,0 +1,17 @@
+# CODEOWNERS file for repository access control
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Global owners - these users are requested for review when anyone opens a pull request
+* @akshatnavlani @tanisha0804 @eesha21 @himank14 @ApekshaMathapati @swathanthrashree @Neha20704 @atulpatra28 @arpitguptaitis
+
+# Specific file/folder ownership
+# Documentation
+docs/ @akshatnavlani @tanisha0804 @eesha21 @himank14 @ApekshaMathapati @swathanthrashree @Neha20704 @atulpatra28 @arpitguptaitis
+
+# Configuration files
+*.json @akshatnavlani @tanisha0804 @eesha21 @himank14 @ApekshaMathapati @swathanthrashree @Neha20704 @atulpatra28 @arpitguptaitis
+*.yml @akshatnavlani @tanisha0804 @eesha21 @himank14 @ApekshaMathapati @swathanthrashree @Neha20704 @atulpatra28 @arpitguptaitis
+*.yaml @akshatnavlani @tanisha0804 @eesha21 @himank14 @ApekshaMathapati @swathanthrashree @Neha20704 @atulpatra28 @arpitguptaitis
+
+# Student IDs for reference:
+# akshatnavlani, tanisha0804, eesha21, himank14

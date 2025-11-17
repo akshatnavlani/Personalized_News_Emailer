@@ -1,0 +1,420 @@
+/**
+ * Button Component Styles
+ * 
+ * Responsive, accessible button styles with multiple variants and sizes.
+ * Cross-browser compatible (Chrome, Firefox, Safari, Edge).
+ * WCAG 2.1 AA compliant.
+ */
+
+/* ========================================
+   BASE BUTTON STYLES
+   ======================================== */
+
+.btn {
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  
+  /* Typography */
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-none);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  
+  /* Appearance */
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  
+  /* Transitions */
+  transition: 
+    background-color var(--duration-200) var(--ease-in-out),
+    border-color var(--duration-200) var(--ease-in-out),
+    color var(--duration-200) var(--ease-in-out),
+    box-shadow var(--duration-200) var(--ease-in-out),
+    transform var(--duration-100) var(--ease-in-out);
+  
+  /* Remove default button styles */
+  outline: none;
+  position: relative;
+  
+  /* Prevent text selection */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Active state */
+.btn:active:not(:disabled):not(.btn-loading) {
+  transform: scale(0.98);
+}
+
+/* Disabled state */
+.btn:disabled,
+.btn.btn-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Full width */
+.btn-full-width {
+  width: 100%;
+  display: flex;
+}
+
+/* ========================================
+   BUTTON SIZES
+   ======================================== */
+
+/* Small */
+.btn-sm {
+  height: var(--button-height-sm);
+  padding: 0 var(--button-padding-x-sm);
+  font-size: var(--font-size-sm);
+  gap: var(--spacing-1);
+}
+
+/* Base (default) */
+.btn-base {
+  height: var(--button-height-base);
+  padding: 0 var(--button-padding-x-base);
+  font-size: var(--font-size-base);
+}
+
+/* Large */
+.btn-lg {
+  height: var(--button-height-lg);
+  padding: 0 var(--button-padding-x-lg);
+  font-size: var(--font-size-lg);
+}
+
+/* ========================================
+   BUTTON VARIANTS
+   ======================================== */
+
+/* Primary */
+.btn-primary {
+  background-color: var(--color-primary-600);
+  color: var(--color-neutral-0);
+  border-color: var(--color-primary-600);
+}
+
+.btn-primary:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--color-primary-700);
+  border-color: var(--color-primary-700);
+}
+
+.btn-primary:focus-visible {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Secondary */
+.btn-secondary {
+  background-color: var(--color-secondary-600);
+  color: var(--color-neutral-0);
+  border-color: var(--color-secondary-600);
+}
+
+.btn-secondary:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--color-secondary-700);
+  border-color: var(--color-secondary-700);
+}
+
+.btn-secondary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.5);
+}
+
+/* Outline */
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+  border-width: var(--border-width-2);
+}
+
+.btn-outline:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.btn-outline:focus-visible {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Ghost */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--bg-secondary);
+}
+
+.btn-ghost:focus-visible {
+  box-shadow: 0 0 0 3px var(--border-primary);
+}
+
+/* Danger */
+.btn-danger {
+  background-color: var(--color-error);
+  color: var(--color-neutral-0);
+  border-color: var(--color-error);
+}
+
+.btn-danger:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--color-error-dark);
+  border-color: var(--color-error-dark);
+}
+
+.btn-danger:focus-visible {
+  box-shadow: var(--shadow-focus-error);
+}
+
+/* Google variant (for OAuth) */
+.btn-google {
+  background-color: var(--color-neutral-0);
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+  border-width: var(--border-width-1);
+}
+
+.btn-google:hover:not(:disabled):not(.btn-loading) {
+  background-color: var(--bg-secondary);
+}
+
+.btn-google:focus-visible {
+  box-shadow: 0 0 0 3px var(--border-primary);
+}
+
+/* ========================================
+   LOADING STATE
+   ======================================== */
+
+.btn-loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.btn-content-loading {
+  opacity: 0.7;
+}
+
+/* Spinner container */
+.btn-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinner icon */
+.btn-spinner-icon {
+  width: 1rem;
+  height: 1rem;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn-sm .btn-spinner-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.btn-lg .btn-spinner-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.btn-spinner-circle {
+  opacity: 0.25;
+}
+
+.btn-spinner-path {
+  opacity: 0.75;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   ICON SUPPORT
+   ======================================== */
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon-left {
+  margin-right: var(--spacing-1);
+}
+
+.btn-icon-right {
+  margin-left: var(--spacing-1);
+}
+
+.btn-sm .btn-icon svg,
+.btn-sm .btn-icon img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.btn-base .btn-icon svg,
+.btn-base .btn-icon img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.btn-lg .btn-icon svg,
+.btn-lg .btn-icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Mobile: Stack buttons, full width by default */
+@media (max-width: 640px) {
+  .btn {
+    min-height: var(--touch-target-min); /* WCAG 2.5.5 */
+  }
+  
+  /* Make buttons easier to tap on mobile */
+  .btn-sm {
+    height: auto;
+    min-height: 40px;
+    padding: var(--spacing-2) var(--spacing-4);
+  }
+  
+  .btn-base {
+    height: auto;
+    min-height: var(--touch-target-min);
+  }
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  /* Restore normal button heights */
+  .btn-sm {
+    height: var(--button-height-sm);
+  }
+  
+  .btn-base {
+    height: var(--button-height-base);
+  }
+  
+  .btn-lg {
+    height: var(--button-height-lg);
+  }
+}
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  .btn-outline {
+    color: var(--color-primary-400);
+    border-color: var(--color-primary-400);
+  }
+
+  .btn-outline:hover:not(:disabled):not(.btn-loading) {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--color-primary-300);
+  }
+
+  .btn-google {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-primary);
+  }
+
+  .btn-google:hover:not(:disabled):not(.btn-loading) {
+    background-color: var(--bg-secondary);
+  }
+}
+
+[data-theme="dark"] {
+  .btn-outline {
+    color: var(--color-primary-400);
+    border-color: var(--color-primary-400);
+  }
+
+  .btn-outline:hover:not(:disabled):not(.btn-loading) {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--color-primary-300);
+  }
+
+  .btn-google {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-primary);
+  }
+
+  .btn-google:hover:not(:disabled):not(.btn-loading) {
+    background-color: var(--bg-secondary);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: var(--border-width-2);
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    border-color: currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  
+  .btn:active {
+    transform: none;
+  }
+  
+  .btn-spinner-icon {
+    animation: none;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.btn:focus-visible {
+  outline: var(--focus-outline-width) solid transparent;
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Print styles */
+@media print {
+  .btn {
+    border: var(--border-width-1) solid var(--border-primary);
+  }
+  
+  .btn-spinner {
+    display: none;
+  }
+}
+

@@ -1,0 +1,85 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "dev:e2e": "cross-env E2E_TEST=true nodemon src/server.js",
+    "test": "cd ../../tests && npm run test:backend:unit",
+    "test:unit": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --testPathPatterns=tests/backend/unit --coverage",
+    "test:integration": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --config=jest.integration.config.js --coverage",
+    "test:coverage": "npm run test:unit",
+    "test:e2e": "cd ../../tests && npm run test:backend:e2e",
+    "test:watch": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --watch",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "express-validator": "^7.3.0",
+    "firebase-admin": "^13.6.0",
+    "handlebars": "^4.7.8",
+    "helmet": "^8.1.0",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.10",
+    "rss-parser": "^3.13.0",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "nodemon": "^3.1.10"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/backend/jest.setup.js"
+    ],
+    "rootDir": "../..",
+    "roots": [
+      "<rootDir>/tests/backend",
+      "<rootDir>/src/backend"
+    ],
+    "moduleDirectories": [
+      "node_modules",
+      "<rootDir>/src/backend/node_modules",
+      "<rootDir>/tests/node_modules"
+    ],
+    "moduleNameMapper": {
+      "^@backend/(.*)$": "<rootDir>/src/backend/src/$1"
+    },
+    "coverageDirectory": "<rootDir>/coverage/backend",
+    "testMatch": [
+      "<rootDir>/tests/backend/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "<rootDir>/src/backend/src/services/rssService.js",
+      "<rootDir>/src/backend/src/services/newsAggregatorService.js",
+      "<rootDir>/src/backend/src/services/articleCache.js",
+      "<rootDir>/src/backend/src/services/emailService.js",
+      "<rootDir>/src/backend/src/services/emailScheduler.js",
+      "<rootDir>/src/backend/src/services/preferenceSummaryService.js"
+    ],
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/tests/",
+      "<rootDir>/src/backend/src/server.js",
+      "<rootDir>/src/backend/src/config/firebase.js"
+    ]
+  }
+}
