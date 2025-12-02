@@ -9,7 +9,7 @@ const envPath = path.join(__dirname, '..', '.env');
 console.log('Loading .env from:', envPath);
 const result = require('dotenv').config({ path: envPath });
 if (result.error) {
-  console.error('Error loading .env file:', result.error);
+  console.warn(`⚠️  No .env file at ${envPath}; using defaults and process environment`);
 } else {
   console.log('✅ Loaded', Object.keys(result.parsed || {}).length, 'environment variables');
 }
@@ -26,7 +26,7 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 // Initialize Firebase Admin SDK
-const { initializeFirebase } = require('./config/firebase');
+const { initializeFirebase, isFirebaseConfigured } = require('./config/firebase');
 if (process.env.NODE_ENV !== 'test') {
   initializeFirebase();
 }
@@ -179,7 +179,7 @@ if (require.main === module) {
     const server = app.listen(PORT, () => {
       console.log(`✅ HTTP Server running on port ${PORT}`);
       console.log(`   Access at: http://localhost:${PORT}`);
-      console.log(`✅ Running in RSS-only mode (no database)`);
+      if (!isFirebaseConfigured()) console.log('ℹ️  RSS-only mode: no Firestore configured');
       
       // Auto-start email scheduler
       const emailScheduler = require('./services/emailScheduler');
@@ -207,7 +207,7 @@ if (require.main === module) {
         console.log(`✅ HTTPS Server running on port ${HTTPS_PORT}`);
         console.log(`   Access at: https://localhost:${HTTPS_PORT}`);
         console.log(`🔐 TLS/SSL encryption enabled`);
-        console.log(`✅ Running in RSS-only mode (no database)`);
+        if (!isFirebaseConfigured()) console.log('ℹ️  RSS-only mode: no Firestore configured');
         
         // Auto-start email scheduler
         const emailScheduler = require('./services/emailScheduler');

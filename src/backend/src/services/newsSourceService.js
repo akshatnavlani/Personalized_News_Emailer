@@ -1,4 +1,16 @@
 const { getFirestore } = require('firebase-admin/firestore');
+const { isFirebaseConfigured } = require('../config/firebase');
+const { getDefaultSources } = require('../config/rssFeeds');
+
+/**
+ * Apply getAllSources-style filters to the built-in default catalogue.
+ */
+function filterDefaultSources(options = {}) {
+  return getDefaultSources().filter(s =>
+    (!options.category || s.category === options.category) &&
+    (!options.source || s.source === options.source)
+  );
+}
 
 /**
  * News Source Service
@@ -31,6 +43,11 @@ class NewsSourceService {
    * @returns {Promise<Array>} Array of news sources
    */
   async getAllSources(options = {}) {
+    // No Firestore (no credentials, no emulator): serve the built-in catalogue
+    if (!isFirebaseConfigured()) {
+      return filterDefaultSources(options);
+    }
+
     try {
       const db = this.getDb();
       let query = db.collection(this.collection);
@@ -50,9 +67,10 @@ class NewsSourceService {
       query = query.orderBy('category').orderBy('name');
 
       const snapshot = await query.get();
-      
+
+      // Collection not seeded yet: fall back to the default catalogue
       if (snapshot.empty) {
-        return [];
+        return filterDefaultSources(options);
       }
 
       return snapshot.docs.map(doc => ({

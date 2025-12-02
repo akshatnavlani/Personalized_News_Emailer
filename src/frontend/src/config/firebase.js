@@ -29,10 +29,22 @@ if (!isTest) {
     const firestoreModule = await import('firebase/firestore');
     const analyticsModule = await import('firebase/analytics');
 
+    const useEmulator = import.meta.env.VITE_USE_FIREBASE_EMULATOR === 'true';
+
     app = initializeApp(firebaseConfig);
     auth = authModule.getAuth(app);
     db = firestoreModule.getFirestore(app);
-    analytics = typeof window !== 'undefined' ? analyticsModule.getAnalytics(app) : null;
+
+    if (useEmulator) {
+      // Local development without real keys: talk to `firebase emulators:start`
+      authModule.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      firestoreModule.connectFirestoreEmulator(db, '127.0.0.1', 8080);
+    }
+
+    // Analytics only makes sense against a real project with a measurement id
+    analytics = typeof window !== 'undefined' && !useEmulator && firebaseConfig.measurementId
+      ? analyticsModule.getAnalytics(app)
+      : null;
 
     // Set persistence to local (survives browser restarts)
     authModule.setPersistence(auth, authModule.browserLocalPersistence).catch((error) => {

@@ -1,5 +1,5 @@
 const Parser = require('rss-parser');
-const { getFeedUrl, isValidCategory, getAllFeeds } = require('../config/rssFeeds');
+const { getFeed, isValidCategory, getAllFeeds } = require('../config/rssFeeds');
 
 /**
  * RSS Service for fetching news articles from multiple RSS sources
@@ -134,8 +134,8 @@ class RSSService {
         };
       }
 
-      const feedUrl = getFeedUrl(category);
-      const result = await this.parseFeed(feedUrl);
+      const feed = getFeed(category);
+      const result = await this.parseFeed(feed.url);
 
       if (!result.success) {
         return result;
@@ -144,8 +144,8 @@ class RSSService {
       const articles = this.processArticles(
         result.data.items, 
         category, 
-        'hindustan_times',
-        'Hindustan Times',
+        feed.source,
+        feed.sourceName,
         limit
       );
 

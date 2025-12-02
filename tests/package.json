@@ -5,6 +5,7 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-news-emailer --config ../firebase.json",
     "test:frontend:unit": "vitest run --no-watch",
     "test:frontend:unit:watch": "vitest",
     "test:frontend:unit:ui": "vitest --ui",
@@ -35,6 +36,7 @@
     "@vitest/coverage-v8": "^4.0.7",
     "cross-env": "^10.1.0",
     "firebase-admin": "^13.6.0",
+    "firebase-tools": "^15.40.0",
     "jest": "^30.2.0",
     "jsdom": "^27.1.0",
     "k6": "^0.0.0",

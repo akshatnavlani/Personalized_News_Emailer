@@ -19,6 +19,21 @@ if (process.env.NODE_ENV === 'test') {
 }
 
 /**
+ * True when a Firestore backend is reachable in principle: real service-account
+ * credentials, or the local Firebase emulator (FIRESTORE_EMULATOR_HOST).
+ * In tests firebase-admin is mocked, so it counts as configured.
+ */
+function isFirebaseConfigured() {
+  if (process.env.NODE_ENV === 'test') return true;
+  if (process.env.FIRESTORE_EMULATOR_HOST) return true;
+  return Boolean(
+    process.env.FIREBASE_PROJECT_ID &&
+    process.env.FIREBASE_PRIVATE_KEY &&
+    process.env.FIREBASE_CLIENT_EMAIL
+  );
+}
+
+/**
  * Initialize Firebase Admin SDK
  * Uses environment variables for credentials
  */
@@ -33,6 +48,15 @@ function initializeFirebase() {
     return admin.app();
   }
 
+  // Local emulator: firebase-admin reads FIRESTORE_EMULATOR_HOST and
+  // FIREBASE_AUTH_EMULATOR_HOST itself, so it only needs a project id.
+  if (process.env.FIRESTORE_EMULATOR_HOST) {
+    const projectId = process.env.FIREBASE_PROJECT_ID || 'demo-news-emailer';
+    const app = admin.initializeApp({ projectId });
+    console.log(`✅ Firebase Admin using local emulators (project ${projectId})`);
+    return app;
+  }
+
   // Check for environment variables
   const hasFirebaseConfig = 
     process.env.FIREBASE_PROJECT_ID &&
@@ -41,7 +65,8 @@ function initializeFirebase() {
 
   if (!hasFirebaseConfig) {
     console.warn('⚠️  No Firebase credentials found in .env file');
-    console.warn('⚠️  Running with mock Firestore (RSS-only mode)');
+    console.warn('⚠️  Running in RSS-only mode: news works from the built-in feed list,');
+    console.warn('   user/admin features need Firestore (credentials or emulator).');
     console.warn('📝 To enable database features, add Firebase credentials to .env:');
     console.warn('   - FIREBASE_PROJECT_ID');
     console.warn('   - FIREBASE_PRIVATE_KEY');
@@ -85,4 +110,4 @@ function initializeFirebase() {
 initializeFirebase();
 
 // Export both the initialization function and admin instance
-module.exports = { admin, initializeFirebase };
+module.exports = { admin, initializeFirebase, isFirebaseConfigured };

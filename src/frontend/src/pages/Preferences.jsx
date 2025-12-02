@@ -43,11 +43,9 @@ const Preferences = () => {
     isSubscribed: true
   });
   
-  // Available news sources
+  // Providers in the default feed catalogue (src/backend/src/config/rssFeeds.js)
   const availableSources = [
     { id: 'hindustan_times', name: 'Hindustan Times' },
-    { id: 'indian_express', name: 'Indian Express' },
-    { id: 'dainik_bhaskar', name: 'Dainik Bhaskar' },
     { id: 'the_hindu', name: 'The Hindu' }
   ];
   const [message, setMessage] = useState({ type: '', text: '' });

@@ -5,6 +5,7 @@ import { adminUserAPI } from '../../services/adminAPI';
 import StatisticsCard from '../../components/admin/StatisticsCard';
 import Button from '../../components/ui/Button';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
+import { API_ORIGIN } from '../../config/api';
 
 /**
  * AdminDashboard Component
@@ -63,7 +64,7 @@ const AdminDashboard = () => {
     try {
       setLoadingUsers(true);
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/users?limit=1000`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/users?limit=1000`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -85,7 +86,7 @@ const AdminDashboard = () => {
     try {
       setLoadingSources(true);
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/sources`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/sources`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -103,7 +104,7 @@ const AdminDashboard = () => {
     try {
       setLoadingAudit(true);
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/audit/logs?limit=100`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/audit/logs?limit=100`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -125,7 +126,7 @@ const AdminDashboard = () => {
 
     try {
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/sources/${sourceId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/sources/${sourceId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -152,7 +153,7 @@ const AdminDashboard = () => {
 
     try {
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/users/${uid}/status`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/users/${uid}/status`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -179,7 +180,7 @@ const AdminDashboard = () => {
 
     try {
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/users/${uid}/promote`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/users/${uid}/promote`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -203,7 +204,7 @@ const AdminDashboard = () => {
 
     try {
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/users/${uid}/demote`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/users/${uid}/demote`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -233,7 +234,7 @@ const AdminDashboard = () => {
 
     try {
       const token = await getAdminToken();
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/admin/users/${uid}`, {
+      const response = await fetch(`${API_ORIGIN}/api/admin/users/${uid}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

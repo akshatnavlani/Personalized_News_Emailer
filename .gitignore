@@ -73,3 +73,6 @@ tmp/
 .sentryclirc
 
 .config/
+
+# Firebase emulator logs
+*-debug.log

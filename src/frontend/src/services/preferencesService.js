@@ -60,7 +60,7 @@ const cachePreferences = (uid, preferences) => {
  * Clear cached preferences
  * @param {string} uid - User ID
  */
-const clearCachedPreferences = (uid) => {
+export const clearCachedPreferences = (uid) => {
   try {
     localStorage.removeItem(`${CACHE_PREFIX}${uid}`);
   } catch (error) {

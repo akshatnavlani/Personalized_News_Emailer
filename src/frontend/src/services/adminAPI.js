@@ -4,7 +4,7 @@
  * Handles all API calls to admin endpoints with authentication
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_ORIGIN as API_BASE_URL } from '../config/api';
 
 /**
  * Get admin token from auth context
