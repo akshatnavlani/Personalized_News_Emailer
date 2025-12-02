@@ -8,9 +8,21 @@
  */
 
 // Use separate base URL for preferences API (not the news API)
-const API_BASE_URL = import.meta.env.VITE_PREFERENCES_API_BASE_URL || 
-                     import.meta.env.VITE_API_BASE_URL?.replace('/api/news', '') || 
-                     'http://localhost:3000';
+import { API_ORIGIN as API_BASE_URL } from '../config/api';
+import { auth } from '../config/firebase';
+
+/**
+ * JSON headers plus the signed-in user's Firebase ID token. The backend
+ * verifies the token and only lets users touch their own /api/user/:uid data.
+ */
+const authHeaders = async () => {
+  const headers = { 'Content-Type': 'application/json' };
+  const user = auth?.currentUser;
+  if (user && typeof user.getIdToken === 'function') {
+    headers.Authorization = `Bearer ${await user.getIdToken()}`;
+  }
+  return headers;
+};
 
 // LocalStorage cache configuration
 const CACHE_PREFIX = 'newsPrefs_';
@@ -76,9 +88,7 @@ export const getCategories = async () => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/categories`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();
@@ -114,9 +124,7 @@ export const getUserPreferences = async (uid, forceRefresh = false) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/preferences/${uid}`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();
@@ -158,9 +166,7 @@ export const saveUserPreferences = async (uid, preferences) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/preferences/${uid}`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
       body: JSON.stringify(preferences),
     });
 
@@ -199,9 +205,7 @@ export const updateUserPreferences = async (uid, updates) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/preferences/${uid}`, {
       method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
       body: JSON.stringify(updates),
     });
 
@@ -231,9 +235,7 @@ export const subscribeUser = async (uid) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/subscribe/${uid}`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();
@@ -262,9 +264,7 @@ export const unsubscribeUser = async (uid) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/unsubscribe/${uid}`, {
       method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();
@@ -293,9 +293,7 @@ export const pauseSubscription = async (uid) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/preferences/${uid}/pause`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();
@@ -328,9 +326,7 @@ export const resumeSubscription = async (uid) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/user/preferences/${uid}/resume`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
     });
 
     const data = await response.json();

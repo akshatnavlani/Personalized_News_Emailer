@@ -3,8 +3,23 @@ const express = require('express');
 const userRoutes = require('../../../src/backend/src/routes/userRoutes');
 const preferencesService = require('../../../src/backend/src/services/preferencesService');
 
+// The middleware resolves firebase-admin from src/backend/node_modules, which the
+// global mock in jest.setup.js (tests/node_modules) does not cover.
+const mockVerifyIdToken = jest.fn();
+jest.mock('../../../src/backend/node_modules/firebase-admin', () => ({
+  auth: () => ({ verifyIdToken: mockVerifyIdToken })
+}));
+
 // Mock the preferences service
 jest.mock('../../../src/backend/src/services/preferencesService');
+
+// verifyIdToken is mocked in jest.setup.js; map fake tokens to identities
+const TOKENS = {
+  'owner-token': { uid: 'test-uid' },
+  'other-token': { uid: 'someone-else' },
+  'admin-token': { uid: 'admin-uid', isAdmin: true }
+};
+const AUTH = { Authorization: 'Bearer owner-token' };
 
 describe('User Routes - Pause/Resume Integration Tests', () => {
   let app;
@@ -17,6 +32,10 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockVerifyIdToken.mockImplementation(async (token) => {
+      if (TOKENS[token]) return TOKENS[token];
+      throw new Error('invalid token');
+    });
   });
 
   describe('POST /api/user/preferences/:uid/pause', () => {
@@ -35,6 +54,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/pause')
+        .set(AUTH)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -59,6 +79,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/nonexistent-uid/pause')
+        .set({ Authorization: 'Bearer admin-token' })
         .expect(404);
 
       expect(response.body.success).toBe(false);
@@ -72,6 +93,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/pause')
+        .set(AUTH)
         .expect(500);
 
       expect(response.body.success).toBe(false);
@@ -91,6 +113,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/pause')
+        .set(AUTH)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -114,6 +137,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/resume')
+        .set(AUTH)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -137,6 +161,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/nonexistent-uid/resume')
+        .set({ Authorization: 'Bearer admin-token' })
         .expect(404);
 
       expect(response.body.success).toBe(false);
@@ -150,6 +175,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/resume')
+        .set(AUTH)
         .expect(500);
 
       expect(response.body.success).toBe(false);
@@ -169,6 +195,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/resume')
+        .set(AUTH)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -195,6 +222,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
       preferencesService.pauseSubscription.mockResolvedValue(pausedPreferences);
       const pauseResponse = await request(app)
         .post('/api/user/preferences/test-uid/pause')
+        .set(AUTH)
         .expect(200);
 
       expect(pauseResponse.body.data.isSubscribed).toBe(false);
@@ -203,6 +231,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
       preferencesService.resumeSubscription.mockResolvedValue(resumedPreferences);
       const resumeResponse = await request(app)
         .post('/api/user/preferences/test-uid/resume')
+        .set(AUTH)
         .expect(200);
 
       expect(resumeResponse.body.data.isSubscribed).toBe(true);
@@ -230,6 +259,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/preferences/test-uid/pause')
+        .set(AUTH)
         .expect(200);
 
       // Verify all preferences are preserved except isSubscribed
@@ -254,6 +284,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       const response = await request(app)
         .post('/api/user/subscribe/test-uid')
+        .set(AUTH)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -275,6 +306,59 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
       expect(response.body.success).toBe(true);
       expect(response.body.data.isSubscribed).toBe(false);
+    });
+  });
+
+  describe('Ownership checks (requireOwner)', () => {
+    test('rejects requests without a token with 401', async () => {
+      const response = await request(app).get('/api/user/preferences/test-uid');
+      expect(response.status).toBe(401);
+      expect(preferencesService.getUserPreferences).not.toHaveBeenCalled();
+    });
+
+    test('rejects an invalid token with 401', async () => {
+      const response = await request(app)
+        .get('/api/user/preferences/test-uid')
+        .set({ Authorization: 'Bearer forged' });
+      expect(response.status).toBe(401);
+    });
+
+    test("rejects reading another user's preferences with 403", async () => {
+      const response = await request(app)
+        .get('/api/user/preferences/test-uid')
+        .set({ Authorization: 'Bearer other-token' });
+      expect(response.status).toBe(403);
+      expect(preferencesService.getUserPreferences).not.toHaveBeenCalled();
+    });
+
+    test("rejects overwriting another user's preferences with 403", async () => {
+      const response = await request(app)
+        .put('/api/user/preferences/test-uid')
+        .set({ Authorization: 'Bearer other-token' })
+        .send({ categories: ['business'] });
+      expect(response.status).toBe(403);
+      expect(preferencesService.saveUserPreferences).not.toHaveBeenCalled();
+    });
+
+    test('lets the owner read their preferences', async () => {
+      preferencesService.getUserPreferences.mockResolvedValue({ uid: 'test-uid', categories: ['world'] });
+      const response = await request(app).get('/api/user/preferences/test-uid').set(AUTH);
+      expect(response.status).toBe(200);
+      expect(response.body.data.categories).toEqual(['world']);
+    });
+
+    test('lets an admin read any user', async () => {
+      preferencesService.getUserPreferences.mockResolvedValue({ uid: 'test-uid', categories: [] });
+      const response = await request(app)
+        .get('/api/user/preferences/test-uid')
+        .set({ Authorization: 'Bearer admin-token' });
+      expect(response.status).toBe(200);
+    });
+
+    test('keeps the email unsubscribe link public', async () => {
+      preferencesService.unsubscribeUser = jest.fn().mockResolvedValue({ uid: 'test-uid', isSubscribed: false });
+      const response = await request(app).get('/api/user/unsubscribe/test-uid');
+      expect(response.status).not.toBe(401);
     });
   });
 });

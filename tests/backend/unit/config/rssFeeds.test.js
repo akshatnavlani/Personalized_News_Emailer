@@ -3,8 +3,12 @@ const {
   getCategories, 
   getFeedUrl, 
   getAllFeeds, 
-  isValidCategory 
+  isValidCategory,
+  getFeed,
+  getDefaultSources
 } = require('@backend/config/rssFeeds');
+
+const ALLOWED_HOSTS = ['www.hindustantimes.com', 'www.thehindu.com'];
 
 describe('RSS Feeds Configuration', () => {
   describe('RSS_FEEDS object', () => {
@@ -18,13 +22,27 @@ describe('RSS Feeds Configuration', () => {
         expect(feed).toHaveProperty('name');
         expect(feed).toHaveProperty('url');
         expect(feed).toHaveProperty('category');
-        expect(feed.url).toContain('hindustantimes.com');
+        expect(feed).toHaveProperty('source');
+        expect(feed).toHaveProperty('sourceName');
+        const url = new URL(feed.url);
+        expect(url.protocol).toBe('https:');
+        expect(ALLOWED_HOSTS).toContain(url.host);
       });
     });
 
-    it('should have at least 10 categories', () => {
-      const categoryCount = Object.keys(RSS_FEEDS).length;
-      expect(categoryCount).toBeGreaterThanOrEqual(10);
+    it('should have exactly 12 categories', () => {
+      expect(Object.keys(RSS_FEEDS)).toHaveLength(12);
+    });
+
+    it('should key every feed by its own category', () => {
+      Object.entries(RSS_FEEDS).forEach(([key, feed]) => {
+        expect(feed.category).toBe(key);
+      });
+    });
+
+    it('should not repeat a feed URL across categories', () => {
+      const urls = Object.values(RSS_FEEDS).map(f => f.url);
+      expect(new Set(urls).size).toBe(urls.length);
     });
   });
 
@@ -47,7 +65,6 @@ describe('RSS Feeds Configuration', () => {
     it('should return valid URL for existing category', () => {
       const url = getFeedUrl('business');
       expect(url).toBeDefined();
-      expect(url).toContain('hindustantimes.com');
       expect(url).toContain('business');
     });
 
@@ -96,6 +113,31 @@ describe('RSS Feeds Configuration', () => {
     it('should be case-sensitive', () => {
       expect(isValidCategory('Business')).toBe(false);
       expect(isValidCategory('SPORTS')).toBe(false);
+    });
+  });
+
+  describe('getFeed', () => {
+    it('should return the full config for a category', () => {
+      expect(getFeed('cricket')).toEqual(RSS_FEEDS.cricket);
+    });
+
+    it('should return null for unknown categories', () => {
+      expect(getFeed('nope')).toBeNull();
+    });
+  });
+
+  describe('getDefaultSources', () => {
+    it('should return one enabled source per category in Firestore document shape', () => {
+      const sources = getDefaultSources();
+      expect(sources).toHaveLength(12);
+      sources.forEach(s => {
+        expect(s).toEqual(expect.objectContaining({
+          id: `default_${s.category}`,
+          url: RSS_FEEDS[s.category].url,
+          source: RSS_FEEDS[s.category].source,
+          enabled: true
+        }));
+      });
     });
   });
 });

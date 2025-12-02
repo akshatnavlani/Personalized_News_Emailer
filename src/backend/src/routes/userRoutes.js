@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const preferencesService = require('../services/preferencesService');
+const { requireOwner } = require('../middleware/userAuth');
 
 /**
  * GET /api/user/categories
@@ -28,7 +29,7 @@ router.get('/categories', (req, res) => {
  * GET /api/user/preferences/:uid
  * Get user email preferences
  */
-router.get('/preferences/:uid', async (req, res) => {
+router.get('/preferences/:uid', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     
@@ -65,7 +66,7 @@ router.get('/preferences/:uid', async (req, res) => {
  * PUT /api/user/preferences/:uid
  * Create or update user email preferences
  */
-router.put('/preferences/:uid', async (req, res) => {
+router.put('/preferences/:uid', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     const preferences = req.body;
@@ -161,7 +162,7 @@ router.patch('/preferences/:uid', async (req, res) => {
  * POST /api/user/subscribe/:uid
  * Subscribe user to email service
  */
-router.post('/subscribe/:uid', async (req, res) => {
+router.post('/subscribe/:uid', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     
@@ -282,7 +283,7 @@ router.delete('/unsubscribe/:uid', async (req, res) => {
  * POST /api/user/preferences/:uid/pause
  * Pause user subscription (temporarily stop emails)
  */
-router.post('/preferences/:uid/pause', async (req, res) => {
+router.post('/preferences/:uid/pause', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     
@@ -322,7 +323,7 @@ router.post('/preferences/:uid/pause', async (req, res) => {
  * POST /api/user/preferences/:uid/resume
  * Resume user subscription (restart emails)
  */
-router.post('/preferences/:uid/resume', async (req, res) => {
+router.post('/preferences/:uid/resume', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     
@@ -362,7 +363,7 @@ router.post('/preferences/:uid/resume', async (req, res) => {
  * DELETE /api/user/preferences/:uid
  * Delete user preferences
  */
-router.delete('/preferences/:uid', async (req, res) => {
+router.delete('/preferences/:uid', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     

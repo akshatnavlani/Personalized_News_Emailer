@@ -207,10 +207,11 @@ router.put('/budgets', (req, res) => {
   try {
     const newBudgets = req.body;
 
-    if (!newBudgets || typeof newBudgets !== 'object') {
+    if (!newBudgets || typeof newBudgets !== 'object' || Array.isArray(newBudgets) ||
+        Object.keys(newBudgets).length === 0) {
       return res.status(400).json({
         success: false,
-        error: 'Invalid budgets: must be an object'
+        error: 'Invalid budgets: must be a non-empty object'
       });
     }
 
