@@ -8,11 +8,11 @@
 const PreferencesService = require('../../../../src/backend/src/services/preferencesService');
 const PreferenceSummaryService = require('../../../../src/backend/src/services/preferenceSummaryService');
 
-describe.skip('Article Count Preference Feature', () => {
+describe('Article Count Preference Feature', () => {
   let preferencesService;
 
   beforeEach(() => {
-    preferencesService = new PreferencesService();
+    preferencesService = PreferencesService; // module exports a singleton
     // Mock validCategories to avoid Firebase initialization in unit tests
     preferencesService.validCategories = ['technology', 'business', 'sports', 'politics', 'entertainment', 'world', 'health', 'science'];
   });

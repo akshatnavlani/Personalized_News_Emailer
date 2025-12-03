@@ -1,5 +1,6 @@
 const { getFirestore } = require('firebase-admin/firestore');
 const NewsSourceService = require('./newsSourceService');
+const { getCategories: getDefaultCategories } = require('../config/rssFeeds');
 
 /**
  * PreferencesService - Manages user email preferences in Firestore
@@ -15,7 +16,10 @@ class PreferencesService {
   constructor() {
     this.db = null;
     this.newsSourceService = new NewsSourceService();
-    this.validCategories = null; // Will be loaded from Firestore
+    // Start from the built-in catalogue so validation works before (or without)
+    // Firestore; initialize() refreshes it from the newsSources collection.
+    this.validCategories = getDefaultCategories();
+    this.categoriesLoaded = false;
     
     // AGGRESSIVE CACHING: 30-minute cache to reduce Firestore reads by 90%
     this.preferencesCache = new Map();
@@ -34,7 +38,7 @@ class PreferencesService {
     }
     
     // Load valid categories from Firestore if not already loaded
-    if (!this.validCategories) {
+    if (!this.categoriesLoaded) {
       await this.loadValidCategories();
     }
   }
@@ -44,12 +48,15 @@ class PreferencesService {
    */
   async loadValidCategories() {
     try {
-      this.validCategories = await this.newsSourceService.getCategories();
-      console.log(`📋 Loaded ${this.validCategories.length} valid categories from Firestore`);
+      const categories = await this.newsSourceService.getCategories();
+      if (categories.length > 0) {
+        this.validCategories = categories;
+      }
+      this.categoriesLoaded = true;
+      console.log(`📋 Loaded ${this.validCategories.length} valid categories`);
     } catch (error) {
-      console.error('Error loading valid categories:', error);
-      // Fallback to empty array if Firestore is not available
-      this.validCategories = [];
+      // Keep the built-in categories; an empty list would reject every save
+      console.error('Error loading valid categories, using defaults:', error.message);
     }
   }
 

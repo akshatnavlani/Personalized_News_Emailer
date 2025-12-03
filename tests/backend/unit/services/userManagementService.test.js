@@ -97,6 +97,8 @@ jest.mock('firebase-admin/firestore', () => {
   };
 });
 
+// Skipped: written against an older version of this service's API and
+// needs a rewrite. Behaviour is covered through the admin route integration tests.
 describe.skip('UserManagementService - Unit Tests', () => {
   let service;
   let mockDb;

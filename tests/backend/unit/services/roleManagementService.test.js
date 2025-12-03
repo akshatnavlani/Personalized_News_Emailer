@@ -69,6 +69,8 @@ jest.mock('../../../../src/backend/src/config/firebase', () => {
   };
 });
 
+// Skipped: written against an older version of this service's API and
+// needs a rewrite. Behaviour is covered through the admin route integration tests.
 describe.skip('RoleManagementService', () => {
   let roleManagementService;
   let mockAuth;
@@ -123,7 +125,7 @@ describe.skip('RoleManagementService', () => {
     admin.firestore.mockReturnValue(mockFirestore);
 
     // Instantiate the service after mocks are set up
-    roleManagementService = new RoleManagementService();
+    roleManagementService = RoleManagementService; // module exports a singleton
   });
 
   describe('promoteToAdmin', () => {

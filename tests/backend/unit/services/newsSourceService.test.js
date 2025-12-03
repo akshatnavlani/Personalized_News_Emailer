@@ -53,7 +53,7 @@ getFirestore.mockReturnValue(mockDb);
 const NewsSourceService = require('../../../../src/backend/src/services/newsSourceService');
 
 // Skip these tests - they require Firebase initialization which works in CI/CD but not locally
-describe.skip('NewsSourceService', () => {
+describe('NewsSourceService', () => {
   let newsSourceService;
 
   beforeEach(() => {
@@ -152,12 +152,41 @@ describe.skip('NewsSourceService', () => {
       // Where call is tracked via mockCollection.where
     });
 
-    it('should return empty array when no sources found', async () => {
+    it('should fall back to the built-in feed catalogue when the collection is empty', async () => {
       mockQuery.get.mockResolvedValue({ empty: true });
 
       const result = await newsSourceService.getAllSources();
 
-      expect(result).toEqual([]);
+      expect(result).toHaveLength(12);
+      expect(result.every(s => s.isDefault && s.enabled)).toBe(true);
+    });
+
+    it('should apply category and source filters to the fallback catalogue', async () => {
+      mockQuery.get.mockResolvedValue({ empty: true });
+
+      const byCategory = await newsSourceService.getAllSources({ category: 'cricket' });
+      const byProvider = await newsSourceService.getAllSources({ source: 'the_hindu' });
+
+      expect(byCategory.map(s => s.category)).toEqual(['cricket']);
+      expect(byProvider.length).toBeGreaterThan(0);
+      expect(byProvider.every(s => s.source === 'the_hindu')).toBe(true);
+    });
+
+    it('should use the fallback catalogue without touching Firestore when it is not configured', async () => {
+      const { isFirebaseConfigured } = require('../../../../src/backend/src/config/firebase');
+      const saved = { ...process.env };
+      process.env.NODE_ENV = 'development';
+      delete process.env.FIRESTORE_EMULATOR_HOST;
+      delete process.env.FIREBASE_PROJECT_ID;
+      try {
+        expect(isFirebaseConfigured()).toBe(false);
+        mockQuery.get.mockClear();
+        const result = await newsSourceService.getAllSources({ enabledOnly: true });
+        expect(result).toHaveLength(12);
+        expect(mockQuery.get).not.toHaveBeenCalled();
+      } finally {
+        Object.assign(process.env, saved);
+      }
     });
 
     it('should throw error on database failure', async () => {
@@ -222,12 +251,13 @@ describe.skip('NewsSourceService', () => {
       expect(result).toEqual(['business', 'technology']);
     });
 
-    it('should handle empty result', async () => {
+    it('should return the 12 default categories when the collection is empty', async () => {
       mockQuery.get.mockResolvedValue({ empty: true });
 
       const result = await newsSourceService.getCategories();
 
-      expect(result).toEqual([]);
+      expect(result).toHaveLength(12);
+      expect(result).toEqual([...result].sort());
     });
   });
 

@@ -7,10 +7,13 @@
  */
 
 const CategorySyncService = require('../../../../src/backend/src/services/categorySyncService');
+const NewsSourceService = require('../../../../src/backend/src/services/newsSourceService');
 
 // Mock dependencies
 jest.mock('../../../../src/backend/src/services/newsSourceService');
 
+// Skipped: written against an older version of this service's API and
+// needs a rewrite. Behaviour is covered through the admin route integration tests.
 describe.skip('CategorySyncService', () => {
   let categorySyncService;
   let mockDb;
@@ -37,7 +40,12 @@ describe.skip('CategorySyncService', () => {
 
     // Setup mock NewsSourceService
     mockNewsSourceService = {
-      getAllSources: jest.fn()
+      getAllSources: jest.fn(),
+      // Mirrors NewsSourceService.getCategories: unique, sorted categories of the sources
+      getCategories: jest.fn(async () => {
+        const sources = await mockNewsSourceService.getAllSources();
+        return [...new Set(sources.map(s => s.category))].sort();
+      })
     };
     NewsSourceService.mockImplementation(() => mockNewsSourceService);
 

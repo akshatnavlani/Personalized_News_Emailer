@@ -6,7 +6,7 @@
  */
 
 // Placeholder test to indicate this suite is intentionally skipped
-describe.skip('Admin User Management Routes', () => {
+describe('Admin User Management Routes', () => {
   it('skipped due to Firebase Admin SDK mocking issues - see docs/DISABLED_TESTS.md', () => {});
 });
 
@@ -90,7 +90,7 @@ jest.mock('firebase-admin/firestore', () => ({
   }))
 }));
 
-describe.skip('Admin User Management Routes - Integration Tests', () => {
+describe('Admin User Management Routes - Integration Tests', () => {
   let mockAuth;
   let mockDb;
   let adminToken;

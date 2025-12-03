@@ -3,12 +3,7 @@ const express = require('express');
 const userRoutes = require('../../../src/backend/src/routes/userRoutes');
 const preferencesService = require('../../../src/backend/src/services/preferencesService');
 
-// The middleware resolves firebase-admin from src/backend/node_modules, which the
-// global mock in jest.setup.js (tests/node_modules) does not cover.
-const mockVerifyIdToken = jest.fn();
-jest.mock('../../../src/backend/node_modules/firebase-admin', () => ({
-  auth: () => ({ verifyIdToken: mockVerifyIdToken })
-}));
+const admin = require('firebase-admin'); // mocked globally in jest.setup.js
 
 // Mock the preferences service
 jest.mock('../../../src/backend/src/services/preferencesService');
@@ -32,7 +27,7 @@ describe('User Routes - Pause/Resume Integration Tests', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockVerifyIdToken.mockImplementation(async (token) => {
+    admin.auth().verifyIdToken.mockImplementation(async (token) => {
       if (TOKENS[token]) return TOKENS[token];
       throw new Error('invalid token');
     });

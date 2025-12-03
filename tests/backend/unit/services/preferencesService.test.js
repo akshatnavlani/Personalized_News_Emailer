@@ -8,7 +8,7 @@
 
 const preferencesService = require('../../../../src/backend/src/services/preferencesService');
 
-describe.skip('PreferencesService - Validation', () => {
+describe('PreferencesService - Validation', () => {
   describe('validatePreferences - Categories', () => {
     test('should accept valid categories', () => {
       const preferences = {
@@ -315,7 +315,7 @@ describe.skip('PreferencesService - Validation', () => {
   });
 });
 
-describe.skip('PreferencesService - Utility Methods', () => {
+describe('PreferencesService - Utility Methods', () => {
   describe('getValidCategories', () => {
     test('should return array of valid categories', () => {
       const categories = preferencesService.getValidCategories();
@@ -356,7 +356,7 @@ describe.skip('PreferencesService - Utility Methods', () => {
   });
 });
 
-describe.skip('PreferencesService - Edge Cases', () => {
+describe('PreferencesService - Edge Cases', () => {
   test('should handle missing preferences object gracefully', () => {
     expect(() => {
       preferencesService.validatePreferences({});

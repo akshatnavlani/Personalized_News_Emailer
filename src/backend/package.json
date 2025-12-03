@@ -61,6 +61,8 @@
       "<rootDir>/tests/node_modules"
     ],
     "moduleNameMapper": {
+      "^firebase-admin$": "<rootDir>/tests/node_modules/firebase-admin",
+      "^firebase-admin/(.*)$": "<rootDir>/tests/node_modules/firebase-admin/lib/$1",
       "^@backend/(.*)$": "<rootDir>/src/backend/src/$1"
     },
     "coverageDirectory": "<rootDir>/coverage/backend",

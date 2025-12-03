@@ -12,7 +12,7 @@
  */
 
 // Placeholder test to indicate this suite is intentionally skipped
-describe.skip('Admin Role Management Routes', () => {
+describe('Admin Role Management Routes', () => {
   it('skipped due to Firebase Admin SDK mocking issues - see docs/DISABLED_TESTS.md', () => {});
 });
 
@@ -63,7 +63,7 @@ const app = express();
 app.use(express.json());
 app.use('/api/admin', adminRoutes);
 
-describe.skip('Admin Role Management Routes', () => {
+describe('Admin Role Management Routes', () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
