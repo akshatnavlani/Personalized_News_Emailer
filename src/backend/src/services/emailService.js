@@ -143,19 +143,21 @@ class EmailService {
   }
 
   /**
-   * Send news digest email
-   * @param {Object} user - User information (must include uid, email, displayName)
-   * @param {Array} articles - Articles to include
+   * Build the Handlebars context for the news digest template.
+   * Shared by sendNewsDigest and renderDigestPreview so the preview is
+   * exactly what the subscriber would receive.
+   * @param {Object} user - { uid, email, displayName }
+   * @param {Array} articles - Articles formatted by NewsAggregatorService
    * @param {Object} preferences - User preferences
-   * @returns {Promise<Object>} Email send result
+   * @returns {Object} Template data
    */
-  async sendNewsDigest(user, articles, preferences) {
+  buildDigestData(user, articles, preferences) {
     // Validate required user fields
     if (!user.uid || !user.email) {
       throw new Error('User must have uid and email for sending digest');
     }
 
-    const data = {
+    return {
       userName: user.displayName || user.email.split('@')[0],
       userEmail: user.email,
       articles: articles.slice(0, 10), // Limit to 10 articles
@@ -178,8 +180,39 @@ class EmailService {
       ),
       unsubscribeUrl: `${process.env.BACKEND_URL || 'http://localhost:3000'}/api/user/unsubscribe/${user.uid}`,
       preferencesLink: `${process.env.FRONTEND_URL}/preferences`,
+      // Names used by newsDigest.hbs
+      preferencesUrl: `${process.env.FRONTEND_URL}/preferences`,
+      viewMoreUrl: `${process.env.FRONTEND_URL}/news`,
       currentYear: new Date().getFullYear()
     };
+  }
+
+  /**
+   * Render the digest to HTML without sending it (used by the web preview).
+   * @returns {Promise<{subject: string, html: string}>}
+   */
+  async renderDigestPreview(user, articles, preferences) {
+    const data = this.buildDigestData(user, articles, preferences);
+    const template = await this.loadTemplate('newsDigest');
+    return {
+      subject: this.digestSubject(preferences),
+      html: template(data)
+    };
+  }
+
+  digestSubject(preferences) {
+    return `📰 Your ${preferences.frequency === 'weekly' ? 'Weekly' : 'Daily'} News Digest`;
+  }
+
+  /**
+   * Send news digest email
+   * @param {Object} user - User information (must include uid, email, displayName)
+   * @param {Array} articles - Articles to include
+   * @param {Object} preferences - User preferences
+   * @returns {Promise<Object>} Email send result
+   */
+  async sendNewsDigest(user, articles, preferences) {
+    const data = this.buildDigestData(user, articles, preferences);
 
     // Add RFC 2369 List-Unsubscribe header (URL and email)
     // Add RFC 8058 List-Unsubscribe-Post header (one-click unsubscribe)
@@ -191,7 +224,7 @@ class EmailService {
 
     return this.sendEmail({
       to: user.email,
-      subject: `📰 Your ${preferences.frequency === 'daily' ? 'Daily' : 'Weekly'} News Digest`,
+      subject: this.digestSubject(preferences),
       template: 'newsDigest',
       data,
       headers

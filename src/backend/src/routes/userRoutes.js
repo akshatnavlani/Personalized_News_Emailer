@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const preferencesService = require('../services/preferencesService');
 const { requireOwner } = require('../middleware/userAuth');
+const emailService = require('../services/emailService');
+const NewsAggregatorService = require('../services/newsAggregatorService');
+
+const aggregatorService = new NewsAggregatorService();
 
 /**
  * GET /api/user/categories
@@ -406,6 +410,48 @@ router.get('/statistics', async (req, res) => {
     res.status(500).json({
       success: false,
       error: error.message || 'Failed to fetch user statistics'
+    });
+  }
+});
+
+/**
+ * GET /api/user/digest-preview/:uid
+ * Render the user's next digest email (same Handlebars template and article
+ * pipeline as the scheduler) without sending it. Owner-only.
+ */
+router.get('/digest-preview/:uid', requireOwner, async (req, res) => {
+  try {
+    const { uid } = req.params;
+    const saved = await preferencesService.getUserPreferences(uid);
+    const preferences = saved && Array.isArray(saved.categories) && saved.categories.length > 0
+      ? saved
+      : { categories: ['india', 'world', 'technology'], frequency: 'daily', keywords: [] };
+
+    const limit = Math.min(Number(preferences.articleCount) || 10, 10);
+    const articles = await aggregatorService.fetchArticlesForUser(preferences, limit);
+
+    const user = {
+      uid,
+      email: req.user.email || saved?.email || 'reader@example.com',
+      displayName: req.user.name || saved?.displayName
+    };
+    const { subject, html } = await emailService.renderDigestPreview(user, articles, preferences);
+
+    res.status(200).json({
+      success: true,
+      data: {
+        subject,
+        html,
+        articleCount: articles.length,
+        categories: preferences.categories,
+        usingDefaults: !saved
+      }
+    });
+  } catch (error) {
+    console.error('Error in GET /api/user/digest-preview/:uid:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message || 'Failed to build digest preview'
     });
   }
 });
