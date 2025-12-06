@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { resendVerificationEmail } from '../../services/authService';
 import Button from '../ui/Button';
 import Alert from '../ui/Alert';
+import Icon from '../ui/Icon';
 import './EmailVerificationChecker.css';
 
 const EmailVerificationChecker = ({ user, onClose }) => {
@@ -43,7 +44,7 @@ const EmailVerificationChecker = ({ user, onClose }) => {
   return (
     <div className="email-verification-banner">
       <div className="verification-content">
-        <div className="verification-icon">⚠️</div>
+        <div className="verification-icon" aria-hidden="true"><Icon name="mail" size={20} /></div>
         <div className="verification-message">
           <h4>Email Verification Required</h4>
           <p>

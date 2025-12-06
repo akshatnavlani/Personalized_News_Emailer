@@ -1,23 +1,19 @@
 .toast-container {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 9999;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 100;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  pointer-events: none;
+  gap: var(--space-2);
 }
 
-.toast-container > * {
-  pointer-events: all;
-}
-
-/* Responsive Design */
 @media (max-width: 640px) {
   .toast-container {
-    left: 1rem;
-    right: 1rem;
-    align-items: stretch;
+    left: var(--space-4);
+  }
+  .toast {
+    min-width: 0;
+    max-width: none;
   }
 }

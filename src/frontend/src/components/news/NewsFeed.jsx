@@ -4,6 +4,7 @@ import { usePerformanceMonitor } from '../../hooks/usePerformanceMonitor';
 import ArticleCard from './ArticleCard';
 import CategoryFilter from './CategoryFilter';
 import Navigation from '../navigation/Navigation';
+import Icon from '../ui/Icon';
 import './NewsFeed.css';
 
 /**
@@ -73,120 +74,120 @@ const NewsFeed = () => {
     ? articles 
     : articles.filter(article => article.sourceProvider === selectedSource);
 
+  const updated = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
   return (
     <>
       <Navigation />
-      <div className="news-feed-container">
-        <header className="news-feed-header">
+      <main id="main-content" className="news-feed-container page">
+        <header className="news-feed-header page-header">
           <div className="header-content">
-            <h1>📰 News Feed</h1>
-            <button 
-              className="refresh-btn" 
+            <div>
+              <span className="eyebrow">Live from the feeds</span>
+              <h1>Today&apos;s News</h1>
+              <p className="header-subtitle">
+                Headlines from Hindustan Times and The Hindu, cached for 15 minutes. Updated {updated}.
+              </p>
+            </div>
+            <button
+              className="refresh-btn btn btn--ghost"
               onClick={handleRefresh}
               disabled={loading}
             >
-              {loading ? '⟳ Loading...' : '↻ Refresh'}
+              <Icon name="refresh" className={loading ? 'spin' : ''} />
+              {loading ? 'Loading...' : 'Refresh'}
             </button>
           </div>
-          <p className="header-subtitle">
-            Stay updated with the latest news from around the world
-          </p>
         </header>
 
-      <CategoryFilter
-        categories={categories}
-        selectedCategory={selectedCategory}
-        onCategoryChange={handleCategoryChange}
-        loading={loading}
-      />
+        <div className="feed-filters">
+          <CategoryFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategoryChange={handleCategoryChange}
+            loading={loading}
+          />
 
-      {availableSources.length > 0 && (
-        <div className="source-filter">
-          <h3 className="filter-title">Filter by Source</h3>
-          <div className="source-buttons">
-            <button
-              className={`source-btn ${selectedSource === 'all' ? 'active' : ''}`}
-              onClick={() => handleSourceChange('all')}
-              disabled={loading}
-            >
-              📰 All Sources
+          {availableSources.length > 1 && (
+            <div className="source-filter">
+              <h3 className="filter-title">Source</h3>
+              <div className="source-buttons" role="group" aria-label="Filter by source">
+                <button
+                  className={`source-btn ${selectedSource === 'all' ? 'active' : ''}`}
+                  aria-pressed={selectedSource === 'all'}
+                  onClick={() => handleSourceChange('all')}
+                  disabled={loading}
+                >
+                  All sources
+                </button>
+                {availableSources.map((source) => (
+                  <button
+                    key={source}
+                    className={`source-btn ${selectedSource === source ? 'active' : ''}`}
+                    aria-pressed={selectedSource === source}
+                    onClick={() => handleSourceChange(source)}
+                    disabled={loading}
+                  >
+                    {formatSourceName(source)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {error && (
+          <div className="error-banner" role="alert">
+            <Icon name="alert" className="error-icon" />
+            <span className="error-text">{error}</span>
+            <button className="error-close" onClick={clearError} aria-label="Dismiss error">
+              <Icon name="x" />
             </button>
-            {availableSources.map((source) => (
-              <button
-                key={source}
-                className={`source-btn ${selectedSource === source ? 'active' : ''}`}
-                onClick={() => handleSourceChange(source)}
-                disabled={loading}
-              >
-                {getSourceIcon(source)} {formatSourceName(source)}
-              </button>
-            ))}
           </div>
-        </div>
-      )}
+        )}
 
-      {error && (
-        <div className="error-banner">
-          <span className="error-icon">⚠️</span>
-          <span className="error-text">{error}</span>
-          <button className="error-close" onClick={clearError}>
-            ✕
-          </button>
-        </div>
-      )}
-
-      {loading ? (
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <p>Loading articles...</p>
-        </div>
-      ) : filteredArticles.length === 0 ? (
-        <div className="empty-state">
-          <div className="empty-icon">📭</div>
-          <h2>No Articles Found</h2>
-          <p>
-            {selectedCategory !== 'all' 
-              ? `No articles available for ${selectedCategory}`
-              : 'No articles available at the moment'}
-          </p>
-          <button className="reload-btn" onClick={handleRefresh}>
-            Try Again
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="articles-meta">
-            <p className="articles-count">
-              Showing <strong>{filteredArticles.length}</strong> article{filteredArticles.length !== 1 ? 's' : ''}
-              {selectedCategory !== 'all' && ` in ${selectedCategory}`}
-              {selectedSource !== 'all' && ` from ${formatSourceName(selectedSource)}`}
+        {loading ? (
+          <div className="loading-container" aria-busy="true">
+            <div className="loading-spinner"></div>
+            <p>Loading articles...</p>
+          </div>
+        ) : filteredArticles.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-icon" aria-hidden="true"><Icon name="inbox" size={40} /></div>
+            <h2>No Articles Found</h2>
+            <p>
+              {selectedCategory !== 'all'
+                ? `No articles available for ${selectedCategory}`
+                : 'No articles available at the moment'}
             </p>
+            <button className="reload-btn btn btn--ink" onClick={handleRefresh}>
+              Try Again
+            </button>
           </div>
+        ) : (
+          <>
+            <div className="articles-meta">
+              <p className="articles-count">
+                Showing <strong>{filteredArticles.length}</strong> article{filteredArticles.length !== 1 ? 's' : ''}
+                {selectedCategory !== 'all' && ` in ${selectedCategory}`}
+                {selectedSource !== 'all' && ` from ${formatSourceName(selectedSource)}`}
+              </p>
+            </div>
 
-          <div className="articles-grid">
-            {filteredArticles.map((article, index) => (
-              <ArticleCard
-                key={article.guid || article.link || index}
-                article={article}
-                showSource={true}
-              />
-            ))}
-          </div>
-        </>
-      )}
-      </div>
+            <div className="articles-grid">
+              {filteredArticles.map((article, index) => (
+                <ArticleCard
+                  key={article.guid || article.link || index}
+                  article={article}
+                  showSource={true}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </main>
     </>
   );
-};
-
-/**
- * Get icon for source provider
- */
-const getSourceIcon = (source) => {
-  if (source === 'hindustan_times') return '📰';
-  if (source === 'indian_express') return '📄';
-  if (source === 'the_hindu') return '📋';
-  return '📑';
 };
 
 /**

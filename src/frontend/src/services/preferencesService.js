@@ -478,3 +478,26 @@ export default {
   parsePreferencesTimestamps,
   clearAllCaches,
 };
+
+/**
+ * Render the user's next digest email (HTML) without sending it
+ * @param {string} uid - User ID
+ * @returns {Promise<{subject: string, html: string, articleCount: number, categories: string[], usingDefaults: boolean}>}
+ */
+export const getDigestPreview = async (uid) => {
+  if (!uid) {
+    throw new Error('User ID is required');
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/user/digest-preview/${uid}`, {
+    method: 'GET',
+    headers: await authHeaders(),
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || 'Failed to load digest preview');
+  }
+
+  return data.data;
+};

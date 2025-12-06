@@ -262,21 +262,22 @@ const Preferences = () => {
   return (
     <>
       <Navigation />
-      <div className="preferences-container">
+      <main id="main-content" className="preferences-container page page--narrow">
         <div className="preferences-content">
-          <header className="preferences-header">
-            <h1>📧 Email Preferences</h1>
-            <p>Customize your personalized news digest</p>
+          <header className="preferences-header page-header">
+            <span className="eyebrow">Your digest</span>
+            <h1 className="page-title">Email Preferences</h1>
+            <p className="page-lede">Customize your personalized news digest: what goes in, when it arrives and how long it is.</p>
           </header>
 
           {error && (
-            <div className="message error">
-              ⚠️ {error}
+            <div className="message error" role="alert">
+              {error}
             </div>
           )}
 
           <div className="preference-section">
-            <h2>Categories</h2>
+            <h2>Categories <span className="section-count">{localPreferences.categories.length}/{availableCategories.length} selected</span></h2>
             <p className="section-description">
               Select the news categories you want to receive in your email
             </p>
@@ -476,7 +477,7 @@ const Preferences = () => {
 
             <div className="subscription-controls">
               <div className={`status-badge ${localPreferences.isSubscribed ? 'active' : 'paused'}`}>
-                {localPreferences.isSubscribed ? '✓ Active' : '⏸ Paused'}
+                {localPreferences.isSubscribed ? 'Active' : 'Paused'}
               </div>
 
               {localPreferences.isSubscribed ? (
@@ -485,7 +486,7 @@ const Preferences = () => {
                   disabled={isPauseResumeLoading || saving}
                   className="pause-btn"
                 >
-                  {isPauseResumeLoading ? 'Pausing...' : '⏸ Pause Subscription'}
+                  {isPauseResumeLoading ? 'Pausing...' : 'Pause Subscription'}
                 </button>
               ) : (
                 <button
@@ -493,7 +494,7 @@ const Preferences = () => {
                   disabled={isPauseResumeLoading || saving}
                   className="resume-btn"
                 >
-                  {isPauseResumeLoading ? 'Resuming...' : '▶️ Resume Subscription'}
+                  {isPauseResumeLoading ? 'Resuming...' : 'Resume Subscription'}
                 </button>
               )}
             </div>
@@ -506,22 +507,27 @@ const Preferences = () => {
           </div>
 
           {message.text && (
-            <div className={`message ${message.type}`}>
-              {message.type === 'success' ? '✓' : '⚠️'} {message.text}
+            <div className={`message ${message.type}`} role="status">
+              {message.text}
             </div>
           )}
 
           <div className="actions">
+            <span className="actions-summary">
+              {localPreferences.categories.length === 0
+                ? 'Pick at least one category to save'
+                : `${localPreferences.categories.length} categories · ${localPreferences.frequency} at ${localPreferences.deliveryTime} · ${localPreferences.articleCount} articles`}
+            </span>
             <button 
               onClick={handleSave} 
               disabled={saving || localPreferences.categories.length === 0}
-              className="save-btn"
+              className="save-btn btn btn--primary"
             >
               {saving ? 'Saving...' : 'Save Preferences'}
             </button>
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 };

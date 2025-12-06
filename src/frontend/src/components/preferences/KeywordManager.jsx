@@ -125,6 +125,7 @@ const KeywordManager = ({
             ref={inputRef}
             type="text"
             className="keyword-input"
+            aria-label="Add keyword"
             value={inputValue}
             onChange={handleInputChange}
             onKeyDown={handleKeyDown}
@@ -161,8 +162,8 @@ const KeywordManager = ({
       </div>
 
       {error && (
-        <div className="keyword-error">
-          ⚠️ {error}
+        <div className="keyword-error" role="alert">
+          {error}
         </div>
       )}
 

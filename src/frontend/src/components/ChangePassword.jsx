@@ -170,7 +170,7 @@ const ChangePassword = () => {
             aria-label={showPasswords.current ? 'Hide password' : 'Show password'}
             disabled={loading}
           >
-            {showPasswords.current ? '👁️' : '👁️‍🗨️'}
+            {showPasswords.current ? 'Hide' : 'Show'}
           </button>
         </div>
 
@@ -193,7 +193,7 @@ const ChangePassword = () => {
             aria-label={showPasswords.new ? 'Hide password' : 'Show password'}
             disabled={loading}
           >
-            {showPasswords.new ? '👁️' : '👁️‍🗨️'}
+            {showPasswords.new ? 'Hide' : 'Show'}
           </button>
         </div>
 
@@ -220,7 +220,7 @@ const ChangePassword = () => {
             aria-label={showPasswords.confirm ? 'Hide password' : 'Show password'}
             disabled={loading}
           >
-            {showPasswords.confirm ? '👁️' : '👁️‍🗨️'}
+            {showPasswords.confirm ? 'Hide' : 'Show'}
           </button>
         </div>
 

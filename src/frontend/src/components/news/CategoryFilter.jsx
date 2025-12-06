@@ -15,23 +15,25 @@ const CategoryFilter = memo(({ categories, selectedCategory, onCategoryChange, l
   }, [loading, onCategoryChange]);
 
   return (
-    <div className="category-filter">
+    <div className="category-filter" role="group" aria-label="Filter by section">
       <button
         className={`category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
+        aria-pressed={selectedCategory === 'all'}
         onClick={() => handleCategoryClick('all')}
         disabled={loading}
       >
-        📰 All News
+        All News
       </button>
       
       {categories.map((category) => (
         <button
           key={category}
           className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
+          aria-pressed={selectedCategory === category}
           onClick={() => handleCategoryClick(category)}
           disabled={loading}
         >
-          {getCategoryIcon(category)} {formatCategoryName(category)}
+          {formatCategoryName(category)}
         </button>
       ))}
     </div>
@@ -39,32 +41,6 @@ const CategoryFilter = memo(({ categories, selectedCategory, onCategoryChange, l
 });
 
 CategoryFilter.displayName = 'CategoryFilter';
-
-/**
- * Get icon for category
- */
-const getCategoryIcon = (category) => {
-  const icons = {
-    astrology: '⭐',
-    business: '💼',
-    cities: '🏙️',
-    cricket: '🏏',
-    education: '📚',
-    entertainment: '🎬',
-    india: '🇮🇳',
-    lifestyle: '✨',
-    opinion: '💭',
-    sports: '⚽',
-    technology: '💻',
-    world: '🌍',
-    general: '🌍',
-    science: '🔬',
-    health: '🏥',
-    politics: '🏛️',
-  };
-  
-  return icons[category] || '📄';
-};
 
 /**
  * Format category name for display

@@ -1,260 +1,111 @@
-.unsubscribe-container {
+.unsubscribe-container,
+.verification-success-container {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--bg);
 }
 
-.unsubscribe-container .unsubscribe-card {
-  background: white;
-  border-radius: 12px;
-  padding: 3rem 2.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+.unsubscribe-card,
+.verification-success-card {
   width: 100%;
-  max-width: 600px;
+  max-width: 520px;
+  padding: var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   text-align: center;
-  animation: slideIn 0.5s ease-out;
+  display: grid;
+  gap: var(--space-4);
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.unsubscribe-card h1,
+.verification-success-card h1 {
+  font-size: var(--text-3xl);
 }
 
-.unsubscribe-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1.5rem;
+.unsubscribe-icon,
+.success-icon {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: scaleIn 0.5s ease-out;
-}
-
-@keyframes scaleIn {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+  font-size: 1.5rem;
 }
 
 .success-icon {
-  background: linear-gradient(135deg, #48c774 0%, #3ec46d 100%);
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .error-icon {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .warning-icon {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: var(--warning-soft);
+  color: var(--warning);
 }
 
-.unsubscribe-icon svg {
-  width: 50px;
-  height: 50px;
-  color: white;
-}
-
-.unsubscribe-card h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #1f2937;
-}
-
-.unsubscribe-message {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #6b7280;
-  margin-bottom: 2rem;
+.unsubscribe-message,
+.success-message,
+.unsubscribe-info,
+.redirect-info,
+.feedback-text,
+.resubscribe-text,
+.error-help {
+  color: var(--text-muted);
 }
 
 .error-message {
-  color: #ef4444;
-  font-weight: 500;
+  color: var(--danger);
 }
 
 .email-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: #fef2f2;
-  border-left: 4px solid #ef4444;
-  border-radius: 6px;
-  margin-bottom: 2rem;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text);
 }
 
-.email-info svg {
-  width: 20px;
-  height: 20px;
-  color: #ef4444;
-  flex-shrink: 0;
-}
-
-.email-info span {
-  font-size: 0.95rem;
-  color: #991b1b;
-  font-weight: 500;
-}
-
-.unsubscribe-info,
-.error-help {
-  text-align: left;
-  background: #f9fafb;
-  padding: 1.5rem;
-  border-radius: 8px;
-  margin-bottom: 2rem;
-}
-
-.unsubscribe-info h3,
-.error-help h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.unsubscribe-info ul,
-.error-help ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.unsubscribe-info li,
-.error-help li {
-  padding: 0.75rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-  color: #4b5563;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.unsubscribe-info li::before,
-.error-help li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #48c774;
-  font-weight: bold;
-  font-size: 1.1rem;
-}
-
-.error-help li::before {
-  content: '→';
-  color: #ef4444;
-}
-
-.feedback-section {
-  background: #f0f9ff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  margin-bottom: 2rem;
-  border: 1px solid #bfdbfe;
-}
-
-.feedback-text {
-  font-size: 0.95rem;
-  color: #1e40af;
-  margin: 0;
-  line-height: 1.6;
-}
-
+.feedback-section,
 .resubscribe-section {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e5e7eb;
-}
-
-.resubscribe-text {
-  font-size: 0.95rem;
-  color: #6b7280;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
 .button-group {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
-.loading-spinner {
-  width: 48px;
-  height: 48px;
-  border: 4px solid #e5e7eb;
-  border-top-color: #667eea;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto 1rem;
+.button-group a,
+.button-group button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Responsive Design */
-@media (max-width: 640px) {
-  .unsubscribe-container {
-    padding: 0.5rem;
-  }
-
-  .unsubscribe-card {
-    padding: 2rem 1.5rem;
-  }
-
-  .unsubscribe-card h1 {
-    font-size: 1.5rem;
-  }
-
-  .unsubscribe-icon {
-    width: 64px;
-    height: 64px;
-  }
-
-  .unsubscribe-icon svg {
-    width: 40px;
-    height: 40px;
-  }
-
-  .unsubscribe-message {
-    font-size: 0.9rem;
-  }
-}
-
-/* Theme variants */
-.unsubscribe-card.success .unsubscribe-container {
-  background: linear-gradient(135deg, #48c774 0%, #3ec46d 100%);
-}
-
-.unsubscribe-card.error .unsubscribe-container {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-}
-
-.unsubscribe-card.invalid .unsubscribe-container {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+.button-group a:first-child,
+.button-group button:first-child {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
 }

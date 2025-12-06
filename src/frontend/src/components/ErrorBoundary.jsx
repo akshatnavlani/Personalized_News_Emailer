@@ -75,7 +75,7 @@ class ErrorBoundary extends Component {
       return (
         <div className="error-boundary-container">
           <div className="error-boundary-card">
-            <div className="error-boundary-icon">⚠️</div>
+            <div className="error-boundary-icon" aria-hidden="true">!</div>
             <h1 className="error-boundary-title">Oops! Something went wrong</h1>
             <p className="error-boundary-message">We're sorry, but something unexpected happened.</p>
 

@@ -6,9 +6,7 @@ import { ToastProvider } from './contexts/ToastContext';
 import { NewsProvider } from './contexts/NewsContext';
 import { useAuth } from './hooks/useAuth';
 import { useAdminAuth } from './hooks/useAdminAuth';
-import { usePerformanceMonitor } from './hooks/usePerformanceMonitor';
 import LoadingSpinner from './components/ui/LoadingSpinner';
-import Navigation from './components/navigation/Navigation';
 import './App.css';
 
 // Lazy load route components
@@ -19,9 +17,11 @@ const VerificationSuccess = lazy(() => import('./pages/VerificationSuccess'));
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Preferences = lazy(() => import('./pages/Preferences'));
-const EmailVerificationChecker = lazy(() => import('./components/auth/EmailVerificationChecker'));
 const NewsFeed = lazy(() => import('./components/news/NewsFeed'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const Home = lazy(() => import('./pages/Home'));
+const Landing = lazy(() => import('./pages/Landing'));
+const DigestPreview = lazy(() => import('./pages/DigestPreview'));
 
 // Protected Route wrapper
 function ProtectedRoute({ children }) {
@@ -65,42 +65,15 @@ function PublicRoute({ children }) {
   return !isAuthenticated ? children : <Navigate to="/" replace />;
 }
 
-// Home/Dashboard component (placeholder)
-// SM-20 Checkpoint 3: Integrated performance monitoring
-function Home() {
-  const { currentUser, isEmailVerified } = useAuth();
-  
-  // SM-20: Monitor home page performance
-  usePerformanceMonitor({
-    enabled: true,
-    reportToBackend: true,
-    onMetric: (name, value) => {
-      console.debug(`[Home] Performance metric - ${name}: ${value}ms`);
-    }
-  });
-  
-  return (
-    <>
-      <Navigation />
-      <div className="home-container">
-        <div className="home-content">
-          <h1>Welcome to Personalized News Emailer</h1>
-          <p>Hello, {currentUser?.displayName || currentUser?.email}!</p>
-          
-          {!isEmailVerified && (
-            <EmailVerificationChecker user={currentUser} />
-          )}
-          
-          <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p style={{ fontSize: '1.1rem', color: '#4a5568', textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
-              Get personalized news delivered directly to your inbox. Browse the latest articles, 
-              customize your preferences, and never miss important updates.
-            </p>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+// "/" shows the dashboard when signed in and the public landing page otherwise
+function RootRoute() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div className="loading-container"><LoadingSpinner /></div>;
+  }
+
+  return isAuthenticated ? <Home /> : <Landing />;
 }
 
 function App() {
@@ -174,13 +147,14 @@ function App() {
                   }
                 />
                 <Route
-                  path="/"
+                  path="/digest"
                   element={
                     <ProtectedRoute>
-                      <Home />
+                      <DigestPreview />
                     </ProtectedRoute>
                   }
                 />
+                <Route path="/" element={<RootRoute />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { auth } from '../../config/firebase';
+import Icon from '../ui/Icon';
+import ThemeToggle from '../ui/ThemeToggle';
 import './Navigation.css';
 
 /**
@@ -54,151 +56,94 @@ const Navigation = () => {
     setIsMobileMenuOpen(false);
   };
 
-  // Hamburger icon component
-  const HamburgerIcon = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      width="24"
-      height="24"
-      aria-hidden="true"
-    >
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  );
-
-  // Close icon component
-  const CloseIcon = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      width="24"
-      height="24"
-      aria-hidden="true"
-    >
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
-  );
+  const links = [
+    { to: '/', label: 'Home', icon: 'home', auth: true },
+    { to: '/news', label: 'News', icon: 'newspaper', auth: false },
+    { to: '/digest', label: 'Digest', icon: 'mail', auth: true },
+    { to: '/preferences', label: 'Preferences', icon: 'sliders', auth: true },
+    { to: '/profile', label: 'Profile', icon: 'user', auth: true },
+    { to: '/admin', label: 'Admin', icon: 'shield', auth: true, admin: true }
+  ].filter((l) => (!l.auth || currentUser) && (!l.admin || isAdmin));
 
   return (
     <nav className="navigation" role="navigation" aria-label="Main navigation">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="nav-container">
         <div className="nav-brand">
-          <Link to="/" onClick={closeMobileMenu}>
-            <span className="brand-icon" aria-hidden="true">📧</span>
-            <span className="brand-text">News Emailer</span>
+          <Link to="/" onClick={closeMobileMenu} aria-label="Daily Brief home">
+            <span className="brand-mark" aria-hidden="true">B</span>
+            <span className="brand-text">Daily Brief</span>
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          className="nav-mobile-toggle"
-          onClick={toggleMobileMenu}
-          aria-expanded={isMobileMenuOpen}
-          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-controls="mobile-menu"
-        >
-          {isMobileMenuOpen ? <CloseIcon /> : <HamburgerIcon />}
-        </button>
-
-        {/* Navigation Links - Desktop and Mobile */}
         <div
           id="mobile-menu"
           className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}
         >
-          {currentUser && (
-            <Link 
-              to="/" 
-              className={`nav-link ${isActive('/') ? 'active' : ''}`}
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className={`nav-link ${isActive(l.to) ? 'active' : ''}`}
+              aria-current={isActive(l.to) ? 'page' : undefined}
               onClick={closeMobileMenu}
             >
-              <span className="nav-icon" aria-hidden="true">🏠</span>
-              Home
+              <Icon name={l.icon} className="nav-icon" />
+              {l.label}
             </Link>
-          )}
-          <Link 
-            to="/news" 
-            className={`nav-link ${isActive('/news') ? 'active' : ''}`}
-            onClick={closeMobileMenu}
-          >
-            <span className="nav-icon" aria-hidden="true">📰</span>
-            News
-          </Link>
-          {currentUser && (
-            <>
-              <Link 
-                to="/preferences" 
-                className={`nav-link ${isActive('/preferences') ? 'active' : ''}`}
-                onClick={closeMobileMenu}
-              >
-                <span className="nav-icon" aria-hidden="true">⚙️</span>
-                Preferences
-              </Link>
-              <Link 
-                to="/profile" 
-                className={`nav-link ${isActive('/profile') ? 'active' : ''}`}
-                onClick={closeMobileMenu}
-              >
-                <span className="nav-icon" aria-hidden="true">👤</span>
-                Profile
-              </Link>
-              {isAdmin && (
-                <Link 
-                  to="/admin" 
-                  className={`nav-link ${isActive('/admin') ? 'active' : ''}`}
-                  onClick={closeMobileMenu}
-                >
-                  <span className="nav-icon" aria-hidden="true">🔐</span>
-                  Admin
-                </Link>
-              )}
-            </>
-          )}
+          ))}
 
           {/* Mobile-only user section */}
           <div className="nav-user-mobile">
             {currentUser ? (
               <>
                 <span className="user-email-mobile">{currentUser?.email}</span>
-                <button onClick={handleLogout} className="logout-btn-mobile">
-                  Logout
+                <button onClick={handleLogout} className="logout-btn-mobile btn btn--ghost">
+                  <Icon name="logout" /> Logout
                 </button>
               </>
             ) : (
-              <Link to="/login" className="login-link-mobile" onClick={closeMobileMenu}>
+              <Link to="/login" className="login-link-mobile btn btn--ink" onClick={closeMobileMenu}>
                 Login
               </Link>
             )}
           </div>
         </div>
 
-        {/* Desktop User Section */}
-        <div className="nav-user nav-user-desktop">
-          {currentUser ? (
-            <>
-              <span className="user-email">{currentUser?.email}</span>
-              <button onClick={handleLogout} className="logout-btn">
-                Logout
-              </button>
-            </>
-          ) : (
-            <Link to="/login" className="login-link">
-              Login
-            </Link>
-          )}
+        <div className="nav-actions">
+          <ThemeToggle />
+
+          {/* Desktop User Section */}
+          <div className="nav-user nav-user-desktop">
+            {currentUser ? (
+              <>
+                <span className="user-email" title={currentUser?.email}>{currentUser?.email}</span>
+                <button onClick={handleLogout} className="logout-btn btn btn--ghost">
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="login-link btn btn--ghost">
+                  Login
+                </Link>
+                <Link to="/register" className="btn btn--ink">
+                  Get started
+                </Link>
+              </>
+            )}
+          </div>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            className="nav-mobile-toggle"
+            onClick={toggleMobileMenu}
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-controls="mobile-menu"
+          >
+            <Icon name={isMobileMenuOpen ? 'x' : 'menu'} size={22} />
+          </button>
         </div>
       </div>
 

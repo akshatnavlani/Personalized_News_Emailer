@@ -247,7 +247,7 @@ const Profile = () => {
   return (
     <>
       <Navigation />
-      <div className="profile-container">
+      <main id="main-content" className="profile-container page page--narrow">
       <div className="profile-card">
         <div className="profile-header">
           <div className="profile-avatar">
@@ -268,7 +268,7 @@ const Profile = () => {
         {!user.emailVerified && !message.text && (
           <Alert
             type="warning"
-            message="⚠️ Your email is not verified. Some features may be limited. Please verify your email to unlock full access."
+            message="Your email is not verified. Some features may be limited. Please verify your email to unlock full access."
           />
         )}
 
@@ -315,29 +315,26 @@ const Profile = () => {
           ) : (
             <div className="profile-info">
               <div className="profile-field">
-                <span className="profile-label">Display Name:</span>
+                <span className="profile-label">Display name</span>
                 <span className="profile-value">{profile.displayName || 'Not set'}</span>
               </div>
 
               <div className="profile-field">
-                <span className="profile-label">Email:</span>
+                <span className="profile-label">Email</span>
                 <span className="profile-value">{user.email}</span>
               </div>
 
               <div className="profile-field">
-                <span className="profile-label">Email Verified:</span>
+                <span className="profile-label">Email status</span>
                 <div className="profile-value-group">
                   <span className={`profile-value ${user.emailVerified ? 'verified' : 'unverified'}`}>
-                    {user.emailVerified ? '✓ Verified' : '✗ Not Verified'}
-                  </span>
-                  <span className="profile-value" style={{ fontSize: '0.75rem', color: '#888', marginLeft: '0.5rem' }}>
-                    (Raw: {String(user.emailVerified)})
+                    {user.emailVerified ? 'Verified' : 'Not verified'}
                   </span>
                   {!user.emailVerified && (
                     <div className="verification-buttons">
                       <Button
                         variant="outline"
-                        size="small"
+                        size="sm"
                         onClick={handleSendVerificationEmail}
                         disabled={loading}
                         className="verify-email-btn"
@@ -346,12 +343,12 @@ const Profile = () => {
                       </Button>
                       <Button
                         variant="outline"
-                        size="small"
+                        size="sm"
                         onClick={handleRefreshVerificationStatus}
                         disabled={loading}
                         className="verify-email-btn"
                       >
-                        🔄 Check Status
+                        Check Status
                       </Button>
                     </div>
                   )}
@@ -359,17 +356,17 @@ const Profile = () => {
               </div>
 
               <div className="profile-field">
-                <span className="profile-label">Member Since:</span>
+                <span className="profile-label">Member since</span>
                 <span className="profile-value">{formatDate(profile.createdAt)}</span>
               </div>
 
               <div className="profile-field">
-                <span className="profile-label">Last Login:</span>
+                <span className="profile-label">Last login</span>
                 <span className="profile-value">{formatDate(profile.lastLogin)}</span>
               </div>
 
               <div className="profile-field">
-                <span className="profile-label">User ID:</span>
+                <span className="profile-label">User ID</span>
                 <span className="profile-value profile-uid">{user.uid}</span>
               </div>
 
@@ -399,13 +396,13 @@ const Profile = () => {
                 <strong>Preferences Tab:</strong> Customize your news feed by selecting categories, sources, delivery schedule, and keywords.
               </p>
               <p className="info-text">
-                Need help? Visit our <a href="/docs" className="info-link">documentation</a> or <a href="/support" className="info-link">contact support</a>.
+                Want to change what lands in your inbox? <a href="/preferences" className="info-link">Open your preferences</a>.
               </p>
             </div>
           </div>
         )}
       </div>
-      </div>
+      </main>
     </>
   );
 };

@@ -8,7 +8,7 @@ import Card from '../ui/Card';
 import Container from '../ui/Container';
 import Alert from '../ui/Alert';
 import PasswordStrengthIndicator from './PasswordStrengthIndicator';
-import './RegisterForm.css';
+import './auth.css';
 
 /**
  * Registration Form Component
@@ -147,6 +147,10 @@ const RegisterForm = () => {
   return (
     <div className="register-form-container">
       <Container size="sm" className="register-form-wrapper">
+        <a href="/" className="auth-brand">
+          <span className="brand-mark" aria-hidden="true">B</span>
+          Daily Brief
+        </a>
         <Card variant="elevated" padding="lg" className="register-form-card">
           <div className="register-form-header">
             <h1 className="register-form-title">Create Account</h1>
@@ -211,6 +215,7 @@ const RegisterForm = () => {
               autoComplete="new-password"
               rightIcon={<EyeIcon isOpen={showPassword} />}
               onRightIconClick={() => setShowPassword(!showPassword)}
+              rightIconLabel={showPassword ? 'Hide password' : 'Show password'}
             />
 
             {formData.password && (
@@ -232,6 +237,7 @@ const RegisterForm = () => {
               autoComplete="new-password"
               rightIcon={<EyeIcon isOpen={showConfirmPassword} />}
               onRightIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              rightIconLabel={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
             />
 
             <Button

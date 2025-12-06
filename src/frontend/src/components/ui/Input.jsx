@@ -16,6 +16,8 @@ const Input = memo(forwardRef(({
   size = 'base',
   id,
   className = '',
+  leftIconLabel,
+  rightIconLabel,
   required = false,
   disabled = false,
   leftIcon,
@@ -58,18 +60,21 @@ const Input = memo(forwardRef(({
         </label>
       )}
       <div className="input-container">
-        {leftIcon && (
+        {leftIcon && (onLeftIconClick ? (
           <button
             type="button"
             className="input-icon input-icon-left"
             onClick={onLeftIconClick}
-            disabled={disabled || !onLeftIconClick}
-            aria-label="Left icon"
-            tabIndex={onLeftIconClick ? 0 : -1}
+            disabled={disabled}
+            aria-label={leftIconLabel || 'Left icon'}
           >
             {leftIcon}
           </button>
-        )}
+        ) : (
+          <span className="input-icon input-icon-left" aria-hidden="true">
+            {leftIcon}
+          </span>
+        ))}
         <input
           ref={ref}
           id={inputId}
@@ -81,18 +86,21 @@ const Input = memo(forwardRef(({
           aria-required={required}
           {...props}
         />
-        {rightIcon && (
+        {rightIcon && (onRightIconClick ? (
           <button
             type="button"
             className="input-icon input-icon-right"
             onClick={onRightIconClick}
-            disabled={disabled || !onRightIconClick}
-            aria-label="Right icon"
-            tabIndex={onRightIconClick ? 0 : -1}
+            disabled={disabled}
+            aria-label={rightIconLabel || 'Right icon'}
           >
             {rightIcon}
           </button>
-        )}
+        ) : (
+          <span className="input-icon input-icon-right" aria-hidden="true">
+            {rightIcon}
+          </span>
+        ))}
       </div>
       {hasError && error && (
         <p id={`${inputId}-error`} className="input-error-text" role="alert">
@@ -127,6 +135,8 @@ Input.propTypes = {
   size: PropTypes.oneOf(['sm', 'base', 'lg']),
   id: PropTypes.string,
   className: PropTypes.string,
+  leftIconLabel: PropTypes.string,
+  rightIconLabel: PropTypes.string,
   required: PropTypes.bool,
   disabled: PropTypes.bool,
   leftIcon: PropTypes.node,

@@ -6,7 +6,7 @@ import Button from '../ui/Button';
 import Card from '../ui/Card';
 import Container from '../ui/Container';
 import Alert from '../ui/Alert';
-import './ForgotPasswordForm.css';
+import './auth.css';
 
 /**
  * Forgot Password Form Component
@@ -98,6 +98,10 @@ const ForgotPasswordForm = () => {
   return (
     <div className="forgot-password-container">
       <Container size="sm" className="forgot-password-wrapper">
+        <a href="/" className="auth-brand">
+          <span className="brand-mark" aria-hidden="true">B</span>
+          Daily Brief
+        </a>
         <Card variant="elevated" padding="lg" className="forgot-password-card">
           <div className="forgot-password-header">
             <h1 className="forgot-password-title">Reset Password</h1>

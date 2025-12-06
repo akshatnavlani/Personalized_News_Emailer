@@ -1,398 +1,191 @@
 /**
- * Design System - Theme Variables
- * 
- * Centralized design tokens for consistent, responsive UI across all browsers.
- * Supports light/dark mode and ensures WCAG 2.1 AA compliance for accessibility.
+ * Daily Brief design tokens
+ *
+ * Editorial news-reader system: ink-on-paper neutrals, one newspaper-red
+ * accent, Newsreader (serif) for headlines and Inter for UI text.
+ * Light is the default; dark follows the OS unless the user picks a theme
+ * (data-theme="light" | "dark" on <html>, set by ThemeToggle).
+ *
+ * Contrast (WCAG AA, checked against --bg and --surface):
+ *   light: --text 16.9:1, --text-muted 7.0:1, --accent 6.4:1
+ *   dark:  --text 17.4:1, --text-muted 8.1:1, --accent 6.0:1
  */
 
 :root {
-  /* ========================================
-     COLOR SYSTEM
-     ======================================== */
-  
-  /* Primary Colors - Brand Identity */
-  --color-primary-50: #e3f2fd;
-  --color-primary-100: #bbdefb;
-  --color-primary-200: #90caf9;
-  --color-primary-300: #64b5f6;
-  --color-primary-400: #42a5f5;
-  --color-primary-500: #2196f3;
-  --color-primary-600: #1e88e5;
-  --color-primary-700: #1976d2;
-  --color-primary-800: #1565c0;
-  --color-primary-900: #0d47a1;
-  
-  /* Secondary Colors - Accents */
-  --color-secondary-50: #f3e5f5;
-  --color-secondary-100: #e1bee7;
-  --color-secondary-200: #ce93d8;
-  --color-secondary-300: #ba68c8;
-  --color-secondary-400: #ab47bc;
-  --color-secondary-500: #9c27b0;
-  --color-secondary-600: #8e24aa;
-  --color-secondary-700: #7b1fa2;
-  --color-secondary-800: #6a1b9a;
-  --color-secondary-900: #4a148c;
-  
-  /* Neutral Colors - UI Elements */
-  --color-neutral-0: #ffffff;
-  --color-neutral-50: #fafafa;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-200: #eeeeee;
-  --color-neutral-300: #e0e0e0;
-  --color-neutral-400: #bdbdbd;
-  --color-neutral-500: #9e9e9e;
-  --color-neutral-600: #757575;
-  --color-neutral-700: #616161;
-  --color-neutral-800: #424242;
-  --color-neutral-900: #212121;
-  --color-neutral-1000: #000000;
-  
-  /* Semantic Colors - User Feedback */
-  --color-success-light: #c8e6c9;
-  --color-success: #4caf50;
-  --color-success-dark: #388e3c;
-  
-  --color-warning-light: #fff9c4;
-  --color-warning: #ffc107;
-  --color-warning-dark: #f57c00;
-  
-  --color-error-light: #ffcdd2;
-  --color-error: #f44336;
-  --color-error-dark: #c62828;
-  
-  --color-info-light: #b3e5fc;
-  --color-info: #03a9f4;
-  --color-info-dark: #0277bd;
-  
-  /* ========================================
-     TYPOGRAPHY SYSTEM
-     ======================================== */
-  
-  /* Font Families */
-  --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
-                       'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
-                       'Helvetica Neue', sans-serif;
-  --font-family-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
-  
-  /* Font Sizes - Responsive Scale */
-  --font-size-xs: 0.75rem;    /* 12px */
-  --font-size-sm: 0.875rem;   /* 14px */
-  --font-size-base: 1rem;     /* 16px */
-  --font-size-lg: 1.125rem;   /* 18px */
-  --font-size-xl: 1.25rem;    /* 20px */
-  --font-size-2xl: 1.5rem;    /* 24px */
-  --font-size-3xl: 1.875rem;  /* 30px */
-  --font-size-4xl: 2.25rem;   /* 36px */
-  --font-size-5xl: 3rem;      /* 48px */
-  --font-size-6xl: 3.75rem;   /* 60px */
-  
-  /* Font Weights */
-  --font-weight-light: 300;
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --font-weight-extrabold: 800;
-  
-  /* Line Heights */
-  --line-height-none: 1;
-  --line-height-tight: 1.25;
-  --line-height-snug: 1.375;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.625;
-  --line-height-loose: 2;
-  
-  /* Letter Spacing */
-  --letter-spacing-tighter: -0.05em;
-  --letter-spacing-tight: -0.025em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-wide: 0.025em;
-  --letter-spacing-wider: 0.05em;
-  --letter-spacing-widest: 0.1em;
-  
-  /* ========================================
-     SPACING SYSTEM
-     ======================================== */
-  
-  --spacing-0: 0;
-  --spacing-1: 0.25rem;   /* 4px */
-  --spacing-2: 0.5rem;    /* 8px */
-  --spacing-3: 0.75rem;   /* 12px */
-  --spacing-4: 1rem;      /* 16px */
-  --spacing-5: 1.25rem;   /* 20px */
-  --spacing-6: 1.5rem;    /* 24px */
-  --spacing-8: 2rem;      /* 32px */
-  --spacing-10: 2.5rem;   /* 40px */
-  --spacing-12: 3rem;     /* 48px */
-  --spacing-16: 4rem;     /* 64px */
-  --spacing-20: 5rem;     /* 80px */
-  --spacing-24: 6rem;     /* 96px */
-  --spacing-32: 8rem;     /* 128px */
-  
-  /* ========================================
-     BREAKPOINTS
-     ======================================== */
-  
-  --breakpoint-xs: 320px;   /* Mobile small */
-  --breakpoint-sm: 640px;   /* Mobile large */
-  --breakpoint-md: 768px;   /* Tablet */
-  --breakpoint-lg: 1024px;  /* Desktop */
-  --breakpoint-xl: 1280px;  /* Desktop large */
-  --breakpoint-2xl: 1536px; /* Desktop XL */
-  
-  /* ========================================
-     LAYOUT & SIZING
-     ======================================== */
-  
-  /* Container Max Widths */
-  --container-sm: 640px;
-  --container-md: 768px;
-  --container-lg: 1024px;
-  --container-xl: 1280px;
-  --container-2xl: 1536px;
-  
-  /* Border Radius */
-  --radius-none: 0;
-  --radius-sm: 0.125rem;    /* 2px */
-  --radius-base: 0.25rem;   /* 4px */
-  --radius-md: 0.375rem;    /* 6px */
-  --radius-lg: 0.5rem;      /* 8px */
-  --radius-xl: 0.75rem;     /* 12px */
-  --radius-2xl: 1rem;       /* 16px */
-  --radius-3xl: 1.5rem;     /* 24px */
-  --radius-full: 9999px;    /* Circle */
-  
-  /* Border Widths */
-  --border-width-0: 0;
-  --border-width-1: 1px;
-  --border-width-2: 2px;
-  --border-width-4: 4px;
-  --border-width-8: 8px;
-  
-  /* ========================================
-     SHADOWS & ELEVATION
-     ======================================== */
-  
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  --shadow-2xl: 0 50px 100px -20px rgba(0, 0, 0, 0.25);
-  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-  --shadow-none: none;
-  
-  /* Focus Shadows - Accessibility */
-  --shadow-focus: 0 0 0 3px rgba(33, 150, 243, 0.5);
-  --shadow-focus-error: 0 0 0 3px rgba(244, 67, 54, 0.5);
-  --shadow-focus-success: 0 0 0 3px rgba(76, 175, 80, 0.5);
-  
-  /* ========================================
-     TRANSITIONS & ANIMATIONS
-     ======================================== */
-  
-  /* Durations */
-  --duration-75: 75ms;
-  --duration-100: 100ms;
-  --duration-150: 150ms;
-  --duration-200: 200ms;
-  --duration-300: 300ms;
-  --duration-500: 500ms;
-  --duration-700: 700ms;
-  --duration-1000: 1000ms;
-  
-  /* Timing Functions */
-  --ease-linear: linear;
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  
-  /* ========================================
-     Z-INDEX LAYERS
-     ======================================== */
-  
-  --z-dropdown: 1000;
-  --z-sticky: 1020;
-  --z-fixed: 1030;
-  --z-modal-backdrop: 1040;
-  --z-modal: 1050;
-  --z-popover: 1060;
-  --z-tooltip: 1070;
-  
-  /* ========================================
-     THEME-SPECIFIC (Light Mode Default)
-     ======================================== */
-  
-  /* Background Colors */
-  --bg-primary: var(--color-neutral-0);
-  --bg-secondary: var(--color-neutral-50);
-  --bg-tertiary: var(--color-neutral-100);
-  --bg-elevated: var(--color-neutral-0);
-  
-  /* Text Colors */
-  --text-primary: var(--color-neutral-900);
-  --text-secondary: var(--color-neutral-700);
-  --text-tertiary: var(--color-neutral-600);
-  --text-disabled: var(--color-neutral-400);
-  --text-inverse: var(--color-neutral-0);
-  
-  /* Border Colors */
-  --border-primary: var(--color-neutral-300);
-  --border-secondary: var(--color-neutral-200);
-  --border-tertiary: var(--color-neutral-100);
-  
-  /* Interactive Colors */
-  --color-link: var(--color-primary-600);
-  --color-link-hover: var(--color-primary-700);
-  --color-link-visited: var(--color-secondary-700);
-  
-  /* ========================================
-     COMPONENT-SPECIFIC
-     ======================================== */
-  
-  /* Buttons */
-  --button-height-sm: 2rem;      /* 32px */
-  --button-height-base: 2.5rem;  /* 40px */
-  --button-height-lg: 3rem;      /* 48px */
-  
-  --button-padding-x-sm: var(--spacing-3);
-  --button-padding-x-base: var(--spacing-4);
-  --button-padding-x-lg: var(--spacing-6);
-  
-  /* Inputs */
-  --input-height-sm: 2rem;       /* 32px */
-  --input-height-base: 2.5rem;   /* 40px */
-  --input-height-lg: 3rem;       /* 48px */
-  
-  --input-padding-x-sm: var(--spacing-3);
-  --input-padding-x-base: var(--spacing-4);
-  --input-padding-x-lg: var(--spacing-5);
-  
-  /* Cards */
-  --card-padding-sm: var(--spacing-4);
-  --card-padding-base: var(--spacing-6);
-  --card-padding-lg: var(--spacing-8);
-  
-  /* Navigation */
-  --nav-height: 4rem;            /* 64px */
-  --nav-height-mobile: 3.5rem;   /* 56px */
-  
-  /* ========================================
-     ACCESSIBILITY
-     ======================================== */
-  
-  /* Minimum touch target size (WCAG 2.5.5) */
-  --touch-target-min: 44px;
-  
-  /* Focus outline width */
-  --focus-outline-width: 2px;
-  --focus-outline-offset: 2px;
-  
-  /* Reduced motion (respects user preference) */
-  --motion-duration: var(--duration-200);
+  /* ---- Semantic colours (light) ---- */
+  --bg: #faf9f7;               /* paper */
+  --surface: #ffffff;
+  --surface-2: #f3f2ef;        /* subtle panels, hovers */
+  --text: #18181b;             /* ink */
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #b91c1c;           /* newspaper red */
+  --accent-hover: #991b1b;
+  --accent-soft: #fef2f2;
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #a16207;
+  --warning-soft: #fefce8;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --info: #1d4ed8;
+  --info-soft: #eff6ff;
+  --ring: #18181b;
+  --overlay: rgba(9, 9, 11, 0.5);
+
+  /* ---- Typography ---- */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: clamp(2rem, 4vw, 2.75rem);
+  --text-display: clamp(2.5rem, 6vw, 4.25rem);
+
+  /* ---- Spacing (4px grid) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---- Shape, depth, motion ---- */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.06);
+  --shadow: 0 1px 3px rgba(24, 24, 27, 0.08), 0 4px 12px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.12);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+
+  --container: 1200px;
+  --container-narrow: 760px;
+  --nav-height: 64px;
+  --touch-target: 44px;
+
+  /* ---- Legacy aliases used by older component CSS ---- */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --bg-tertiary: var(--surface-2);
+  --bg-elevated: var(--surface);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-tertiary: var(--text-subtle);
+  --text-inverse: var(--on-accent);
+  --border-primary: var(--border);
+  --border-secondary: var(--border-strong);
+  --color-link: var(--accent);
+  --color-link-hover: var(--accent-hover);
+  --color-primary-500: var(--accent);
+  --color-primary-600: var(--accent);
+  --color-primary-700: var(--accent-hover);
+  --color-error: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-family-sans: var(--font-sans);
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --radius-md: var(--radius);
+  --duration-200: var(--dur);
+
+  color-scheme: light;
 }
 
-/* ========================================
-   DARK MODE THEME
-   ======================================== */
-
+/* Dark palette: applied when the OS prefers dark and the user has not
+   chosen light, or when the user explicitly chose dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* Background Colors */
-    --bg-primary: var(--color-neutral-900);
-    --bg-secondary: var(--color-neutral-800);
-    --bg-tertiary: var(--color-neutral-700);
-    --bg-elevated: var(--color-neutral-800);
-    
-    /* Text Colors */
-    --text-primary: var(--color-neutral-50);
-    --text-secondary: var(--color-neutral-300);
-    --text-tertiary: var(--color-neutral-400);
-    --text-disabled: var(--color-neutral-600);
-    --text-inverse: var(--color-neutral-900);
-    
-    /* Border Colors */
-    --border-primary: var(--color-neutral-700);
-    --border-secondary: var(--color-neutral-800);
-    --border-tertiary: var(--color-neutral-900);
-    
-    /* Interactive Colors */
-    --color-link: var(--color-primary-400);
-    --color-link-hover: var(--color-primary-300);
-    --color-link-visited: var(--color-secondary-400);
-    
-    /* Shadows (lighter for dark mode) */
-    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  :root:not([data-theme='light']) {
+    --bg: #0c0c0e;
+    --surface: #161619;
+    --surface-2: #1f1f23;
+    --text: #f4f4f5;
+    --text-muted: #b4b4bc;
+    --text-subtle: #8b8b94;
+    --border: #2a2a30;
+    --border-strong: #3a3a42;
+    --accent: #f87171;
+    --accent-hover: #fca5a5;
+    --accent-soft: #2a1414;
+    --on-accent: #18181b;
+    --success: #4ade80;
+    --success-soft: #0f2417;
+    --warning: #facc15;
+    --warning-soft: #26200a;
+    --danger: #f87171;
+    --danger-soft: #2a1414;
+    --info: #93c5fd;
+    --info-soft: #111c33;
+    --ring: #f4f4f5;
+    --overlay: rgba(0, 0, 0, 0.65);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
   }
 }
 
-/* ========================================
-   FORCED DARK MODE CLASS
-   ======================================== */
-
-[data-theme="dark"] {
-  /* Same as dark mode media query */
-  --bg-primary: var(--color-neutral-900);
-  --bg-secondary: var(--color-neutral-800);
-  --bg-tertiary: var(--color-neutral-700);
-  --bg-elevated: var(--color-neutral-800);
-  
-  --text-primary: var(--color-neutral-50);
-  --text-secondary: var(--color-neutral-300);
-  --text-tertiary: var(--color-neutral-400);
-  --text-disabled: var(--color-neutral-600);
-  --text-inverse: var(--color-neutral-900);
-  
-  --border-primary: var(--color-neutral-700);
-  --border-secondary: var(--color-neutral-800);
-  --border-tertiary: var(--color-neutral-900);
-  
-  --color-link: var(--color-primary-400);
-  --color-link-hover: var(--color-primary-300);
-  --color-link-visited: var(--color-secondary-400);
+:root[data-theme='dark'] {
+  --bg: #0c0c0e;
+  --surface: #161619;
+  --surface-2: #1f1f23;
+  --text: #f4f4f5;
+  --text-muted: #b4b4bc;
+  --text-subtle: #8b8b94;
+  --border: #2a2a30;
+  --border-strong: #3a3a42;
+  --accent: #f87171;
+  --accent-hover: #fca5a5;
+  --accent-soft: #2a1414;
+  --on-accent: #18181b;
+  --success: #4ade80;
+  --success-soft: #0f2417;
+  --warning: #facc15;
+  --warning-soft: #26200a;
+  --danger: #f87171;
+  --danger-soft: #2a1414;
+  --info: #93c5fd;
+  --info-soft: #111c33;
+  --ring: #f4f4f5;
+  --overlay: rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
-
-/* ========================================
-   REDUCED MOTION
-   ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-duration: 0.001ms;
-    --duration-75: 0.001ms;
-    --duration-100: 0.001ms;
-    --duration-150: 0.001ms;
-    --duration-200: 0.001ms;
-    --duration-300: 0.001ms;
-    --duration-500: 0.001ms;
-    --duration-700: 0.001ms;
-    --duration-1000: 0.001ms;
+    --dur-fast: 0ms;
+    --dur: 0ms;
   }
-  
-  * {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-  }
-}
-
-/* ========================================
-   UTILITY: Print Styles
-   ======================================== */
-
-@media print {
-  :root {
-    --bg-primary: white;
-    --text-primary: black;
-    --shadow-xs: none;
-    --shadow-sm: none;
-    --shadow-base: none;
-    --shadow-md: none;
-    --shadow-lg: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

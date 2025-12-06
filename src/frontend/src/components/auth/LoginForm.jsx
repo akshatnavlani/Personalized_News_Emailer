@@ -7,7 +7,7 @@ import Button from '../ui/Button';
 import Card from '../ui/Card';
 import Container from '../ui/Container';
 import Alert from '../ui/Alert';
-import './LoginForm.css';
+import './auth.css';
 
 /**
  * Login Form Component
@@ -111,6 +111,10 @@ const LoginForm = () => {
   return (
     <div className="login-form-container">
       <Container size="sm" className="login-form-wrapper">
+        <a href="/" className="auth-brand">
+          <span className="brand-mark" aria-hidden="true">B</span>
+          Daily Brief
+        </a>
         <Card variant="elevated" padding="lg" className="login-form-card">
           <div className="login-form-header">
             <h1 className="login-form-title">Welcome Back</h1>
@@ -152,6 +156,7 @@ const LoginForm = () => {
               autoComplete="current-password"
               rightIcon={<EyeIcon isOpen={showPassword} />}
               onRightIconClick={togglePasswordVisibility}
+              rightIconLabel={showPassword ? 'Hide password' : 'Show password'}
             />
 
             <div className="login-form-options">

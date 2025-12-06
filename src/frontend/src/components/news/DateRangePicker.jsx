@@ -73,7 +73,7 @@ const DateRangePicker = ({ onDateRangeChange, onRecentChange, loading = false })
           onClick={() => handleModeChange('range')}
           disabled={loading}
         >
-          📅 Date Range
+          Date Range
         </button>
       </div>
 

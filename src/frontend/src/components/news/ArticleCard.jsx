@@ -33,31 +33,37 @@ const ArticleCard = memo(({ article, showSource = true }) => {
     <article className="article-card" onClick={handleClick}>
       {image && (
         <div className="article-image">
-          <img src={image} alt={title} loading="lazy" />
+          <img src={image} alt="" loading="lazy" decoding="async" />
         </div>
       )}
-      
+
       <div className="article-content">
         <div className="article-header">
           {category && (
             <span className="article-category">{category}</span>
           )}
+          {showSource && sourceProvider !== 'unknown' && (
+            <span className="article-source-info source-badge" title={source}>
+              <span className="source-name">{formatSourceProvider(sourceProvider)}</span>
+            </span>
+          )}
         </div>
-        
-        {showSource && sourceProvider !== 'unknown' && (
-          <div className="article-source-info">
-            <div className="source-logo">
-              {getSourceLogo(sourceProvider)}
-            </div>
-            <div className="source-text">
-              <span className="source-name">{source}</span>
-              <span className="source-provider">{formatSourceProvider(sourceProvider)}</span>
-            </div>
-          </div>
-        )}
 
-        <h3 className="article-title">{title}</h3>
-        
+        <h3 className="article-title">
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+
         {description && (
           <p className="article-description">{description}</p>
         )}
@@ -67,7 +73,7 @@ const ArticleCard = memo(({ article, showSource = true }) => {
             {pubDate ? formatArticleDate(pubDate) : 'Unknown date'}
           </span>
           {creator && (
-            <span className="article-creator">By {creator}</span>
+            <span className="article-creator">{creator}</span>
           )}
         </div>
       </div>
@@ -76,18 +82,6 @@ const ArticleCard = memo(({ article, showSource = true }) => {
 });
 
 ArticleCard.displayName = 'ArticleCard';
-
-/**
- * Get source logo/icon
- */
-const getSourceLogo = (sourceProvider) => {
-  const logos = {
-    hindustan_times: '📰',
-    indian_express: '📄',
-    the_hindu: '📋',
-  };
-  return logos[sourceProvider] || '📑';
-};
 
 /**
  * Format source provider name

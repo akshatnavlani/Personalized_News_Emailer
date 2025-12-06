@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import Container from '../ui/Container';
 import Card from '../ui/Card';
-import './AuthLayout.css';
+import './auth.css';
 
 /**
  * AuthLayout Component

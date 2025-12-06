@@ -1,0 +1,105 @@
+.digest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.digest-toolbar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.segmented button {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.digest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.digest-meta strong {
+  color: var(--text);
+}
+
+.digest-hint {
+  color: var(--warning);
+}
+
+.digest-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* The email itself is always shown on white, like a mail client */
+.digest-frame-wrap {
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: max-width var(--dur) var(--ease);
+}
+
+.digest-frame-wrap--desktop {
+  max-width: 860px;
+}
+
+.digest-frame-wrap--mobile {
+  max-width: 390px;
+}
+
+.digest-frame {
+  display: block;
+  width: 100%;
+  height: 78vh;
+  min-height: 560px;
+  border: 0;
+}
+
+.digest-loading {
+  display: grid;
+  place-items: center;
+  gap: var(--space-3);
+  min-height: 420px;
+  color: #52525b;
+}
+
+.digest-loading p {
+  color: #52525b;
+}
