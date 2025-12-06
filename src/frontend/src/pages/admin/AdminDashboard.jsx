@@ -282,20 +282,20 @@ const AdminDashboard = () => {
   const [loadingSources, setLoadingSources] = useState(false);
 
   const sections = [
-    { id: 'overview', name: 'Overview', icon: '📊' },
-    { id: 'users', name: 'User Management', icon: '👥' },
-    { id: 'sources', name: 'News Sources', icon: '📰' },
-    { id: 'audit', name: 'Audit Logs', icon: '📋' }
+    { id: 'overview', name: 'Overview' },
+    { id: 'users', name: 'User Management' },
+    { id: 'sources', name: 'News Sources' },
+    { id: 'audit', name: 'Audit Logs' }
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="admin-ui min-h-screen bg-gray-50">
       {/* Header matching other pages */}
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">🔐 Admin Dashboard</h1>
+              <h1 className="text-3xl font-bold text-gray-900" style={{ fontFamily: 'var(--font-serif)' }}>Admin Dashboard</h1>
               <p className="text-sm text-gray-600 mt-1">
                 Welcome back, <span className="font-medium">{adminProfile?.displayName || adminProfile?.email}</span>
               </p>
@@ -307,16 +307,16 @@ const AdminDashboard = () => {
                 onClick={() => navigate('/')}
                 className="hidden sm:flex"
               >
-                ← Back to App
+                Back to App
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={fetchStatistics}
                 disabled={loading}
-                title="⚠️ Warning: Refreshing uses Firestore quota. Statistics are cached for 5 minutes."
+                title="Warning: Refreshing uses Firestore quota. Statistics are cached for 5 minutes."
               >
-                {loading ? '↻' : '⟳'} Refresh Stats
+                {loading ? 'Refreshing…' : 'Refresh Stats'}
               </Button>
               <Button
                 variant="danger"
@@ -344,7 +344,6 @@ const AdminDashboard = () => {
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 }`}
               >
-                <span className="mr-2">{section.icon}</span>
                 {section.name}
               </button>
             ))}
@@ -424,7 +423,7 @@ const AdminDashboard = () => {
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">📈 System Health</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">System Health</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -500,7 +499,7 @@ const AdminDashboard = () => {
                         <div className="flex items-center gap-2">
                           {user.isAdmin && (
                             <span className="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800">
-                              🔐 Admin
+                              Admin
                             </span>
                           )}
                           {user.emailVerified ? (
@@ -529,7 +528,7 @@ const AdminDashboard = () => {
             <div className="px-6 py-4 border-b border-gray-200">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900">👥 User Management</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">User Management</h3>
                   <p className="text-sm text-gray-600 mt-1">
                     {filteredUsers.length} {filteredUsers.length === 1 ? 'user' : 'users'} found
                   </p>
@@ -603,12 +602,12 @@ const AdminDashboard = () => {
                               )}
                               {user.disabled && (
                                 <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
-                                  🚫 Disabled
+                                  Disabled
                                 </span>
                               )}
                               {user.isSubscribed && (
                                 <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                                  📧 Subscribed
+                                  Subscribed
                                 </span>
                               )}
                             </div>
@@ -616,11 +615,11 @@ const AdminDashboard = () => {
                           <td className="px-6 py-4 whitespace-nowrap">
                             {user.isAdmin || user.role === 'admin' ? (
                               <span className="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800">
-                                🔐 Admin
+                                Admin
                               </span>
                             ) : (
                               <span className="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
-                                👤 User
+                                User
                               </span>
                             )}
                           </td>
@@ -662,7 +661,7 @@ const AdminDashboard = () => {
                                 className="px-2 py-1 text-xs font-medium rounded text-red-700 hover:text-red-900 hover:bg-red-50"
                                 title="Delete User"
                               >
-                                🗑 Delete
+                                Delete
                               </button>
                             </div>
                           </td>
@@ -690,7 +689,7 @@ const AdminDashboard = () => {
             <div className="px-6 py-4 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900">📰 News Sources</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">News Sources</h3>
                   <p className="text-sm text-gray-600 mt-1">
                     Manage RSS feed sources ({newsSources.length} total)
                   </p>
@@ -766,7 +765,7 @@ const AdminDashboard = () => {
             <div className="px-6 py-4 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900">📋 Audit Logs</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">Audit Logs</h3>
                   <p className="text-sm text-gray-600 mt-1">
                     Track admin actions and system events
                   </p>

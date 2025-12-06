@@ -1,0 +1,79 @@
+/*
+ * Tailwind v4 utilities for the admin screens (they were written with
+ * Tailwind classes). Preflight is not imported, so these utilities do not
+ * reset the rest of the app. Tailwind's gray/blue/red/... scales are pointed
+ * at the design tokens, so admin pages follow light/dark mode too.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-white: var(--surface);
+  --color-gray-50: var(--bg);
+  --color-gray-100: var(--surface-2);
+  --color-gray-200: var(--border);
+  --color-gray-300: var(--border-strong);
+  --color-gray-400: var(--text-subtle);
+  --color-gray-500: var(--text-subtle);
+  --color-gray-600: var(--text-muted);
+  --color-gray-700: var(--text-muted);
+  --color-gray-800: var(--text);
+  --color-gray-900: var(--text);
+
+  --color-blue-50: var(--accent-soft);
+  --color-blue-100: var(--accent-soft);
+  --color-blue-500: var(--accent);
+  --color-blue-600: var(--accent);
+  --color-blue-700: var(--accent-hover);
+  --color-blue-800: var(--accent-hover);
+
+  --color-red-50: var(--danger-soft);
+  --color-red-100: var(--danger-soft);
+  --color-red-200: var(--danger-soft);
+  --color-red-400: var(--danger);
+  --color-red-500: var(--danger);
+  --color-red-600: var(--danger);
+  --color-red-700: var(--danger);
+  --color-red-800: var(--danger);
+  --color-red-900: var(--danger);
+
+  --color-green-100: var(--success-soft);
+  --color-green-500: var(--success);
+  --color-green-600: var(--success);
+  --color-green-800: var(--success);
+
+  --color-yellow-50: var(--warning-soft);
+  --color-yellow-100: var(--warning-soft);
+  --color-yellow-400: var(--warning);
+  --color-yellow-700: var(--warning);
+  --color-yellow-800: var(--warning);
+}
+
+/* Minimal preflight for admin markup only (base layer, so utilities win) */
+@layer base {
+  .admin-ui *,
+  .admin-ui *::before,
+  .admin-ui *::after {
+    border: 0 solid var(--border);
+  }
+
+  .admin-ui button,
+  .admin-ui select,
+  .admin-ui input {
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .admin-ui table {
+    border-collapse: collapse;
+  }
+
+  .admin-ui h1,
+  .admin-ui h2,
+  .admin-ui h3 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
