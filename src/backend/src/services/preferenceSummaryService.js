@@ -20,6 +20,21 @@ function formatCategoryName(category) {
 }
 
 /**
+ * Escape user-supplied text before it goes into HTML. The digest template
+ * renders the summary with {{{triple-stash}}}, so Handlebars won't escape it.
+ * @param {string} value
+ * @returns {string}
+ */
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
  * Generate preference summary for email footer
  * @param {Object} preferences - User preferences
  * @returns {string} HTML-formatted preference summary
@@ -34,14 +49,14 @@ function generatePreferenceSummary(preferences) {
   // Categories summary
   if (preferences.categories && preferences.categories.length > 0) {
     const formattedCategories = preferences.categories
-      .map(cat => formatCategoryName(cat))
+      .map(cat => escapeHtml(formatCategoryName(cat)))
       .join(', ');
     parts.push(`<strong>Categories:</strong> ${formattedCategories}`);
   }
 
   // Keywords summary
   if (preferences.keywords && Array.isArray(preferences.keywords) && preferences.keywords.length > 0) {
-    const keywordList = preferences.keywords.slice(0, 5).join(', ');
+    const keywordList = preferences.keywords.slice(0, 5).map(escapeHtml).join(', ');
     const more = preferences.keywords.length > 5 ? ` (+${preferences.keywords.length - 5} more)` : '';
     parts.push(`<strong>Keywords:</strong> ${keywordList}${more}`);
   }
@@ -220,6 +235,7 @@ function validatePreferencesForEmail(preferences) {
 }
 
 module.exports = {
+  escapeHtml,
   formatCategoryName,
   generatePreferenceSummary,
   generatePlainTextSummary,
