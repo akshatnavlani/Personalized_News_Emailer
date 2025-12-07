@@ -42,9 +42,10 @@ describe('Performance Optimizations - React.memo', () => {
     });
 
     it('should implement lazy loading for images', () => {
-      render(<ArticleCard article={mockArticle} />);
-      
-      const img = screen.getByAltText('Test Article');
+      const { container } = render(<ArticleCard article={mockArticle} />);
+
+      // Image is decorative (alt="") because the headline link sits next to it
+      const img = container.querySelector('img');
       expect(img).toHaveAttribute('loading', 'lazy');
     });
 
@@ -209,9 +210,9 @@ describe('Performance Optimizations - Code Splitting', () => {
       image: 'https://example.com/image.jpg'
     };
     
-    render(<ArticleCard article={mockArticle} />);
-    
-    const img = screen.getByAltText('Test');
+    const { container } = render(<ArticleCard article={mockArticle} />);
+
+    const img = container.querySelector('img');
     expect(img).toHaveAttribute('loading', 'lazy');
   });
 });

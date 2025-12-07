@@ -33,7 +33,7 @@ test.describe('News Feed', () => {
     test('should display header with title', async ({ page }) => {
       const header = page.locator('.news-feed-header h1');
       await expect(header).toBeVisible();
-      await expect(header).toContainText('News Feed');
+      await expect(header).toContainText("Today's News");
     });
 
     test('should display refresh button', async ({ page }) => {
@@ -151,13 +151,11 @@ test.describe('News Feed', () => {
         await categoryButtons.first().click();
         await page.waitForTimeout(1500);
         
-        // Wait for "All News" button to become enabled and click it
+        // Buttons are disabled while the category loads (slow on a cold
+        // cache), so wait until "All News" is enabled instead of forcing it
         const allNewsBtn = page.locator('.category-btn:has-text("All News")');
-        await allNewsBtn.waitFor({ state: 'visible', timeout: 5000 });
-        // Wait for button to not be disabled
-        await page.waitForTimeout(1000);
-        await allNewsBtn.click({ force: true });
-        await page.waitForTimeout(1000);
+        await expect(allNewsBtn).toBeEnabled({ timeout: 20000 });
+        await allNewsBtn.click();
         
         // Check that "All News" is now active
         await expect(allNewsBtn).toHaveClass(/active/, { timeout: 8000 });

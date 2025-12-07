@@ -78,8 +78,8 @@ describe('Preferences Component', () => {
     it('should render the preferences form with all sections', () => {
       renderComponent();
 
-      expect(screen.getByText('📧 Email Preferences')).toBeInTheDocument();
-      expect(screen.getByText('Categories')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: 'Email Preferences' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /^Categories/ })).toBeInTheDocument();
       expect(screen.getByText('Delivery Schedule')).toBeInTheDocument();
       expect(screen.getByText('Keywords (Optional)')).toBeInTheDocument();
       expect(screen.getByText('Subscription Status')).toBeInTheDocument();

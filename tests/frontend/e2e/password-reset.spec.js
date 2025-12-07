@@ -57,10 +57,17 @@ test.describe('Password Reset Flow', () => {
     const emailInput = page.locator('input[type="email"]');
     const submitButton = page.getByRole('button', { name: /send|reset|submit/i });
     
+    // The Auth emulator answers instantly, so hold the reset request for a
+    // moment to make the in-flight state observable.
+    await page.route('**/accounts:sendOobCode*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
+
     await emailInput.fill('test@example.com');
     await submitButton.click();
     
-    // Button should be disabled or show loading state
+    // Button should be disabled while the request is in flight
     await expect(submitButton).toBeDisabled();
   });
 
