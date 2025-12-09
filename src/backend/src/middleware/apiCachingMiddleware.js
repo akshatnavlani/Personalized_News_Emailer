@@ -183,12 +183,22 @@ function createCachingMiddleware(options = {}) {
   const {
     onlyMethods = ['GET'],
     excludePaths = ['/api/performance/page-load', '/api/performance/api-call'],
+    // Per-user data: never cache, whatever the request looks like
+    privatePaths = ['/api/admin', '/api/user', '/api/filter'],
     useETag = true
   } = options;
 
   return (req, res, next) => {
     // Only cache specified methods
     if (!onlyMethods.includes(req.method)) {
+      return next();
+    }
+
+    // This middleware runs before route-level auth and the cache key does
+    // not include the caller, so a cached authenticated response would be
+    // served to anyone requesting the same URL. Only cache public requests.
+    if (req.get('Authorization') || privatePaths.some(path => req.path.startsWith(path))) {
+      res.set('Cache-Control', 'private, no-store');
       return next();
     }
 

@@ -53,6 +53,37 @@ describe('API Caching Middleware - Unit Tests', () => {
     cacheInstance.destroy();
   });
 
+  describe('private responses are never cached', () => {
+    // The middleware runs before route auth and the key ignores the caller,
+    // so caching an authenticated response would serve it to anyone.
+    const runTwice = (request) => {
+      const middleware = createCachingMiddleware();
+      middleware(request, res, next);
+      res.json({ secret: 'per-user data' });
+      middleware(request, res, next);
+    };
+
+    test('skips requests that carry an Authorization header', () => {
+      req.get = jest.fn((h) => (h === 'Authorization' ? 'Bearer token' : null));
+      runTwice(req);
+      expect(next).toHaveBeenCalledTimes(2);
+      expect(res.set).toHaveBeenCalledWith('Cache-Control', 'private, no-store');
+      expect(res.set).not.toHaveBeenCalledWith('X-Cache', 'HIT');
+      expect(getCacheStats().size).toBe(0);
+    });
+
+    test.each(['/api/admin/users', '/api/user/preferences/abc', '/api/filter/articles'])(
+      'skips private path %s even without a token',
+      (path) => {
+        req.path = path;
+        req.originalUrl = path;
+        runTwice(req);
+        expect(next).toHaveBeenCalledTimes(2);
+        expect(getCacheStats().size).toBe(0);
+      }
+    );
+  });
+
   describe('createCachingMiddleware', () => {
     test('should create middleware function', () => {
       const middleware = createCachingMiddleware();
