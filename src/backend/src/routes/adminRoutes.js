@@ -16,6 +16,20 @@ const userManagementService = new UserManagementService();
 router.use(verifyAdmin);
 
 /**
+ * Run a full category sync and flatten the service's result
+ * ({ sync: { added, removed }, currentState }) for logging and responses.
+ */
+async function runCategorySync(notifyUsers) {
+  const result = await categorySyncService.performFullSync(notifyUsers);
+  return {
+    added: result.sync?.added || [],
+    removed: result.sync?.removed || [],
+    current: result.currentState?.categories || [],
+    total: result.currentState?.totalCategories || 0
+  };
+}
+
+/**
  * GET /api/admin/sources
  * Get all news sources with optional filtering
  * 
@@ -175,7 +189,7 @@ router.post('/sources', async (req, res) => {
 
     // Trigger category synchronization after adding new source
     try {
-      const syncResult = await categorySyncService.performFullSync(true);
+      const syncResult = await runCategorySync(true);
       console.log(`📊 Category sync completed: ${syncResult.added.length} added, ${syncResult.removed.length} removed`);
     } catch (syncError) {
       console.error('⚠️ Category sync failed after source creation:', syncError);
@@ -249,7 +263,7 @@ router.put('/sources/:id', async (req, res) => {
     // Trigger category sync if category was changed
     if (updates.category && updates.category !== existingSource.category) {
       try {
-        const syncResult = await categorySyncService.performFullSync(true);
+        const syncResult = await runCategorySync(true);
         console.log(`📊 Category sync after update: ${syncResult.added.length} added, ${syncResult.removed.length} removed`);
       } catch (syncError) {
         console.error('⚠️ Category sync failed after source update:', syncError);
@@ -302,7 +316,7 @@ router.delete('/sources/:id', async (req, res) => {
 
     // Trigger category sync after deletion to check if category should be removed
     try {
-      const syncResult = await categorySyncService.performFullSync(true);
+      const syncResult = await runCategorySync(true);
       console.log(`📊 Category sync after deletion: ${syncResult.removed.length} removed`);
     } catch (syncError) {
       console.error('⚠️ Category sync failed after source deletion:', syncError);
@@ -385,7 +399,7 @@ router.post('/sources/seed', async (req, res) => {
 
     // Trigger full category sync after seeding (important for bulk operations)
     try {
-      const syncResult = await categorySyncService.performFullSync(true);
+      const syncResult = await runCategorySync(true);
       console.log(`📊 Category sync after seed: ${syncResult.added.length} added, ${syncResult.removed.length} removed, ${syncResult.total} total`);
     } catch (syncError) {
       console.error('⚠️ Category sync failed after seeding:', syncError);
@@ -488,7 +502,7 @@ router.post('/sync/categories', async (req, res) => {
   try {
     const { notifyUsers = true } = req.body;
 
-    const syncResult = await categorySyncService.performFullSync(notifyUsers);
+    const syncResult = await runCategorySync(notifyUsers);
 
     console.log(`✅ Admin ${req.user.uid} triggered manual category sync`);
     console.log(`📊 Sync results: ${syncResult.added.length} added, ${syncResult.removed.length} removed, ${syncResult.total} total`);

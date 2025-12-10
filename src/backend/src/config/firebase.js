@@ -3,20 +3,9 @@
  * Initializes Firebase Admin for Firestore access
  */
 
-// In test environment, don't import real firebase-admin
-let admin;
-if (process.env.NODE_ENV === 'test') {
-  // Export a mock admin object for tests
-  admin = {
-    auth: () => ({}),
-    firestore: () => ({}),
-    apps: [],
-    app: () => ({}),
-    credential: { cert: () => ({}) }
-  };
-} else {
-  admin = require('firebase-admin');
-}
+// Unit/integration tests mock firebase-admin globally (tests/backend/jest.setup.js);
+// emulator tests use the real SDK against the local emulators.
+const admin = require('firebase-admin');
 
 /**
  * True when a Firestore backend is reachable in principle: real service-account

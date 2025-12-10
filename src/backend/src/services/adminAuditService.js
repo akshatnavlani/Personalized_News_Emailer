@@ -63,12 +63,14 @@ class AdminAuditService {
         errorMessage,
         
         // Context
+        // Spread first so missing values (undefined, which Firestore rejects)
+        // fall back to the defaults instead of overwriting them
         metadata: {
+          ...metadata,
           timestamp: admin.firestore.FieldValue.serverTimestamp(),
           userAgent: metadata.userAgent || 'Unknown',
           ipAddress: metadata.ipAddress || 'Unknown',
-          requestId: metadata.requestId || null,
-          ...metadata
+          requestId: metadata.requestId || null
         }
       };
 

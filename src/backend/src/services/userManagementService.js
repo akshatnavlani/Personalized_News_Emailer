@@ -375,7 +375,7 @@ class UserManagementService {
   async updateUserStatus(uid, disabled) {
     try {
       // Update in Firebase Auth
-      await admin.auth().updateUser(uid, { disabled });
+      const userRecord = await admin.auth().updateUser(uid, { disabled });
 
       // Log the action
       const db = this.getDb();
@@ -388,7 +388,9 @@ class UserManagementService {
         success: true,
         message: `User ${disabled ? 'disabled' : 'enabled'} successfully`,
         uid,
-        disabled
+        disabled,
+        // adminRoutes reads result.user.email for the audit log
+        user: { uid, email: userRecord.email, disabled }
       };
     } catch (error) {
       console.error(`Error updating user status for ${uid}:`, error);
@@ -413,7 +415,7 @@ class UserManagementService {
       });
 
       // Disable in Auth
-      await admin.auth().updateUser(uid, { disabled: true });
+      const userRecord = await admin.auth().updateUser(uid, { disabled: true });
 
       // Note: Actual deletion should be done by a scheduled cleanup job
       // This prevents accidental immediate deletion
@@ -421,7 +423,8 @@ class UserManagementService {
       return {
         success: true,
         message: 'User marked for deletion. Account will be permanently deleted in 30 days.',
-        uid
+        uid,
+        user: { uid, email: userRecord.email }
       };
     } catch (error) {
       console.error(`Error deleting user ${uid}:`, error);
