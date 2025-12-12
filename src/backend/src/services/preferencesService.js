@@ -129,9 +129,16 @@ class PreferencesService {
   async saveUserPreferences(uid, preferences) {
     await this.initialize();
     
+    // Validate outside the try below so the caller sees the real message
+    // (the route maps validation errors to 400)
     try {
-      // Validate preferences
       this.validatePreferences(preferences);
+    } catch (validationError) {
+      validationError.statusCode = 400;
+      throw validationError;
+    }
+
+    try {
       
       // Invalidate cache for this user
       this.preferencesCache.delete(uid);
@@ -229,6 +236,7 @@ class PreferencesService {
       };
       
       await docRef.update(updateData);
+      this.preferencesCache.delete(uid);
       
       const updatedDoc = await docRef.get();
       return {
@@ -237,6 +245,8 @@ class PreferencesService {
       };
     } catch (error) {
       console.error('Error updating user preferences:', error);
+      // Let the route turn "not found" into a 404
+      if (error.message === 'User preferences not found') throw error;
       throw new Error('Failed to update user preferences');
     }
   }
@@ -347,6 +357,7 @@ class PreferencesService {
     try {
       const docRef = this.db.collection('users').doc(uid).collection('preferences').doc('settings');
       await docRef.delete();
+      this.preferencesCache.delete(uid);
     } catch (error) {
       console.error('Error deleting user preferences:', error);
       throw new Error('Failed to delete user preferences');

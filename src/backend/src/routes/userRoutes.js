@@ -100,7 +100,7 @@ router.put('/preferences/:uid', requireOwner, async (req, res) => {
     console.error('Error in PUT /api/user/preferences/:uid:', error);
     
     // Return 400 for validation errors
-    if (error.message.includes('must be')) {
+    if (error.statusCode === 400) {
       return res.status(400).json({
         success: false,
         error: error.message
@@ -118,7 +118,7 @@ router.put('/preferences/:uid', requireOwner, async (req, res) => {
  * PATCH /api/user/preferences/:uid
  * Partially update user email preferences
  */
-router.patch('/preferences/:uid', async (req, res) => {
+router.patch('/preferences/:uid', requireOwner, async (req, res) => {
   try {
     const { uid } = req.params;
     const updates = req.body;
