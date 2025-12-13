@@ -250,21 +250,23 @@ test.describe('News Feed', () => {
       const count = await articles.count();
       
       if (count > 0) {
-        const firstArticle = articles.first();
-        
-        // Listen for new page
+        // The headline is the article's link and opens in a new tab
+        const link = articles.first().locator('.article-title a');
+        const href = await link.getAttribute('href');
+        await expect(link).toHaveAttribute('target', '_blank');
+        expect(await link.getAttribute('rel')).toContain('noopener');
+
+        // Don't load the real news site; answer the request locally
+        await context.route(`${new URL(href).origin}/**`, (route) =>
+          route.fulfill({ status: 200, contentType: 'text/html', body: 'article' })
+        );
+
         const pagePromise = context.waitForEvent('page');
-        await firstArticle.click();
-        
-        // Wait for new page to open (might timeout if article has no link)
-        try {
-          const newPage = await pagePromise;
-          expect(newPage).toBeDefined();
-          await newPage.close();
-        } catch (error) {
-          // Article might not have a link, which is okay
-          expect(error).toBeDefined();
-        }
+        await link.click();
+        const newPage = await pagePromise;
+        await newPage.waitForLoadState();
+        expect(newPage.url()).toBe(href);
+        await newPage.close();
       }
     });
   });

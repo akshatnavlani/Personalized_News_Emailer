@@ -7,6 +7,7 @@ import { NewsProvider } from './contexts/NewsContext';
 import { useAuth } from './hooks/useAuth';
 import { useAdminAuth } from './hooks/useAdminAuth';
 import LoadingSpinner from './components/ui/LoadingSpinner';
+import ScrollToTop from './components/navigation/ScrollToTop';
 import './App.css';
 
 // Lazy load route components
@@ -79,6 +80,7 @@ function RootRoute() {
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <ToastProvider>
         <AuthProvider>
           <NewsProvider>

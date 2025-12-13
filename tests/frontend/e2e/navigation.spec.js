@@ -71,25 +71,17 @@ test.describe('Navigation and Routing', () => {
     }
   });
 
-  test('should maintain scroll position on navigation', async ({ page }) => {
-    try {
-      page.setDefaultTimeout(5000);
-      await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 5000 }).catch(() => {});
-      
-      // Scroll down if page has content
-      await page.evaluate(() => window.scrollTo(0, 100)).catch(() => {});
-      
-      await page.goto('/login', { waitUntil: 'domcontentloaded', timeout: 5000 }).catch(() => {});
-      await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 5000 }).catch(() => {});
-      
-      // Should be at top after navigation
-      const scrollY = await page.evaluate(() => window.scrollY);
-      expect(scrollY).toBe(0);
-    } catch (e) {
-      // If navigation fails, just verify we're on a valid page
-      const url = page.url();
-      expect(url).toBeTruthy();
-    }
+  test('should open each page at the top after client-side navigation', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1').first()).toBeVisible();
+
+    // Scroll down the landing page, then navigate in-app (no reload)
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+    await expect(page).toHaveURL(/\/login/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 });
 
