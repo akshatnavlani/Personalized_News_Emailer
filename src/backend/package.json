@@ -16,7 +16,8 @@
     "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e",
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
-    "test:emulator": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --config=jest.emulator.config.js --runInBand"
+    "test:emulator": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --config=jest.emulator.config.js --runInBand",
+    "test:coverage:all": "cross-env NODE_ENV=test node ../../tests/node_modules/jest/bin/jest.js --config=jest.coverage.config.js --coverage"
   },
   "keywords": [],
   "author": "",
