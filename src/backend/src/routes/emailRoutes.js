@@ -2,8 +2,13 @@ const express = require('express');
 const router = express.Router();
 const emailService = require('../services/emailService');
 const NewsAggregatorService = require('../services/newsAggregatorService');
+const { verifyAdmin } = require('../middleware/adminAuth');
 
 const aggregatorService = new NewsAggregatorService();
+
+// These endpoints send mail to any address in the request body, so only
+// admins may call them (scheduled digests call emailService directly).
+router.use(verifyAdmin);
 
 /**
  * POST /api/email/test

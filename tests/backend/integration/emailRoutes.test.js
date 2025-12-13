@@ -8,6 +8,10 @@ const NewsAggregatorService = require('../../../src/backend/src/services/newsAgg
 jest.mock('../../../src/backend/src/services/emailService');
 jest.mock('../../../src/backend/src/services/newsAggregatorService');
 
+const admin = require('firebase-admin');
+
+const ADMIN = { Authorization: 'Bearer admin-token' };
+
 describe('Email Routes - Integration Tests', () => {
   let app;
 
@@ -19,6 +23,32 @@ describe('Email Routes - Integration Tests', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    admin.auth().verifyIdToken.mockImplementation(async (token) => {
+      if (token === 'admin-token') return { uid: 'admin-1', isAdmin: true };
+      if (token === 'user-token') return { uid: 'user-1' };
+      throw new Error('invalid token');
+    });
+    // verifyAdmin falls back to the Firestore user doc for non-claim users
+    admin.firestore().collection.mockReturnValue({
+      doc: jest.fn(() => ({ get: jest.fn().mockResolvedValue({ exists: false }) }))
+    });
+  });
+
+  describe('admin only', () => {
+    test('401 without a token', async () => {
+      const res = await request(app).post('/api/email/test').send({ to: 'a@example.com' });
+      expect(res.status).toBe(401);
+      expect(emailService.sendTestEmail).not.toHaveBeenCalled();
+    });
+
+    test('403 for a signed-in non-admin', async () => {
+      const res = await request(app)
+        .post('/api/email/digest')
+        .set({ Authorization: 'Bearer user-token' })
+        .send({ email: 'a@example.com' });
+      expect(res.status).toBe(403);
+      expect(emailService.sendNewsDigest).not.toHaveBeenCalled();
+    });
   });
 
   describe('POST /api/email/test', () => {
@@ -29,7 +59,7 @@ describe('Email Routes - Integration Tests', () => {
       });
 
       const response = await request(app)
-        .post('/api/email/test')
+        .post('/api/email/test').set(ADMIN)
         .send({ email: 'test@example.com' })
         .expect(200);
 
@@ -40,7 +70,7 @@ describe('Email Routes - Integration Tests', () => {
 
     test('should return 400 for missing email', async () => {
       const response = await request(app)
-        .post('/api/email/test')
+        .post('/api/email/test').set(ADMIN)
         .send({})
         .expect(400);
 
@@ -50,7 +80,7 @@ describe('Email Routes - Integration Tests', () => {
 
     test('should return 400 for invalid email format', async () => {
       const response = await request(app)
-        .post('/api/email/test')
+        .post('/api/email/test').set(ADMIN)
         .send({ email: 'invalid-email' })
         .expect(400);
 
@@ -62,7 +92,7 @@ describe('Email Routes - Integration Tests', () => {
       emailService.sendTestEmail.mockRejectedValue(new Error('Service error'));
 
       const response = await request(app)
-        .post('/api/email/test')
+        .post('/api/email/test').set(ADMIN)
         .send({ email: 'test@example.com' })
         .expect(500);
 
@@ -77,7 +107,7 @@ describe('Email Routes - Integration Tests', () => {
       process.env.EMAIL_PASSWORD = 'password';
 
       const response = await request(app)
-        .get('/api/email/verify')
+        .get('/api/email/verify').set(ADMIN)
         .expect(200);
 
       expect(response.body.success).toBe(true);
@@ -92,7 +122,7 @@ describe('Email Routes - Integration Tests', () => {
       emailService.verifyConnection.mockResolvedValue(false);
 
       const response = await request(app)
-        .get('/api/email/verify')
+        .get('/api/email/verify').set(ADMIN)
         .expect(500);
 
       expect(response.body.success).toBe(false);
@@ -112,7 +142,7 @@ describe('Email Routes - Integration Tests', () => {
       });
 
       const response = await request(app)
-        .post('/api/email/welcome')
+        .post('/api/email/welcome').set(ADMIN)
         .send({ user })
         .expect(200);
 
@@ -122,7 +152,7 @@ describe('Email Routes - Integration Tests', () => {
 
     test('should return 400 for missing user', async () => {
       const response = await request(app)
-        .post('/api/email/welcome')
+        .post('/api/email/welcome').set(ADMIN)
         .send({})
         .expect(400);
 
@@ -137,7 +167,7 @@ describe('Email Routes - Integration Tests', () => {
 
     test('should return 400 for missing email', async () => {
       const response = await request(app)
-        .post('/api/email/digest')
+        .post('/api/email/digest').set(ADMIN)
         .send({
           preferences: { categories: ['tech'] }
         })
@@ -149,7 +179,7 @@ describe('Email Routes - Integration Tests', () => {
 
     test('should return 400 for missing categories', async () => {
       const response = await request(app)
-        .post('/api/email/digest')
+        .post('/api/email/digest').set(ADMIN)
         .send({
           email: 'user@example.com',
           preferences: { categories: [] }
