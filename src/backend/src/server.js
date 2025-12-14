@@ -32,6 +32,12 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 const app = express();
+
+// Behind a hosting proxy (Railway, Render, ...) req.ip is the proxy's address
+// unless Express trusts X-Forwarded-For; rate limiting is keyed on req.ip.
+if (process.env.TRUST_PROXY) {
+  app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+}
 const PORT = process.env.PORT || 3000;
 const HTTPS_PORT = process.env.HTTPS_PORT || 3443;
 const USE_HTTPS = process.env.USE_HTTPS === 'true';

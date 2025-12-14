@@ -76,94 +76,64 @@ This repository contains the source code and documentation for the Personalized 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm (v9 or higher)
-- Git
-- Firebase account (for backend services)
-- Modern web browser (Chrome, Firefox, Safari, or Edge)
+- Node.js 20+ and npm
+- Java 11+ (only for the local Firebase emulators)
+- No Firebase account is needed for local development
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/pestechnology/PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain.git
-   cd PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain
-   ```
-
-2. **Install Frontend Dependencies**
-   ```bash
-   cd src/frontend
-   npm install
-   ```
-
-3. **Install Backend Dependencies** (if applicable)
-   ```bash
-   cd ../backend
-   npm install
-   cd ../..
-   ```
-
-4. **Configure Firebase**
-   - Create a new Firebase project at [firebase.google.com](https://firebase.google.com)
-   - Enable Authentication (Email/Password)
-   - Enable Firestore Database
-   - Copy your Firebase config from Project Settings
-   
-   Create `src/frontend/.env` file:
-   ```env
-   VITE_FIREBASE_API_KEY=your_api_key
-   VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
-   VITE_FIREBASE_PROJECT_ID=your_project_id
-   VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-   VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-   VITE_FIREBASE_APP_ID=your_app_id
-   ```
-
-5. **Deploy Firebase Security Rules**
-   ```bash
-   firebase deploy --only firestore:rules
-   ```
-
-### Running the Application
-
-#### Development Mode
+### Install
 ```bash
-# Frontend
-cd src/frontend
-npm run dev
-# Access at http://localhost:5173
-
-# Backend (if applicable)
-cd src/backend
-npm run dev
+cd src/backend  && npm install
+cd ../frontend  && npm install
+cd ../../tests  && npm install   # test tooling, incl. firebase-tools for the emulators
 ```
 
-#### Production Build
-```bash
-# Build frontend
-cd src/frontend
-npm run build
+### Run locally (no real Firebase keys)
 
-# Preview production build
-npm run preview
-```
+The app runs against the Firebase **Auth + Firestore emulators** with a `demo-*`
+project id, so nothing touches a real Firebase project.
+
+1. Copy the env templates (the emulator values in them are ready to use; uncomment
+   the "option A" lines in the backend file):
+   ```bash
+   cp src/backend/.env.example  src/backend/.env
+   cp src/frontend/.env.example src/frontend/.env
+   ```
+2. Start the emulators (terminal 1):
+   ```bash
+   cd tests && npm run emulators        # Auth :9099, Firestore :8080
+   ```
+3. Start the API (terminal 2) and the web app (terminal 3):
+   ```bash
+   cd src/backend  && npm run dev       # http://localhost:3000
+   cd src/frontend && npm run dev       # http://localhost:5173
+   ```
+4. Register an account in the web app, then make it an admin if you want the
+   admin dashboard:
+   ```bash
+   cd src/backend && node src/scripts/makeAdmin.js <the-email-you-registered>
+   ```
+   Emulator data is in memory, so accounts are gone when the emulators stop.
+
+Without any Firebase settings the backend still starts in **RSS-only mode**: the
+news API works from the built-in feed list in `src/backend/src/config/rssFeeds.js`
+(12 categories, Hindustan Times + The Hindu); user and admin features need Firestore.
+
+### Using a real Firebase project
+Fill in "option B" in `src/backend/.env.example` (service-account
+`FIREBASE_PROJECT_ID`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_CLIENT_EMAIL`) and the
+`VITE_FIREBASE_*` web config in `src/frontend/.env`, set
+`VITE_USE_FIREBASE_EMULATOR=false`, and deploy the rules with
+`firebase deploy --only firestore:rules`.
 
 ### Running Tests
 
-```bash
-# Unit & Integration Tests
-cd src/frontend
-npm test
-
-# E2E Tests
-npm run test:e2e
-
-# E2E Tests with UI
-npm run test:e2e:ui
-
-# Test Coverage
-npm run test:coverage
-```
+| Suite | Command | Needs |
+|---|---|---|
+| Backend unit + integration (Jest, firebase-admin mocked) | `cd src/backend && npm run test:unit` / `npm run test:integration` | nothing |
+| Backend against Firebase emulators (Jest, real SDK) | `cd src/backend && npm run test:emulator` | emulators running |
+| Whole-backend coverage over every file in `src/` | `cd src/backend && npm run test:coverage:all` | emulators running |
+| Frontend unit (Vitest + Testing Library) | `cd src/frontend && npm test` | nothing |
+| Frontend E2E (Playwright, 5 browser profiles) | `cd tests && npm run test:frontend:e2e` | emulators + backend running |
 
 ## 📁 Project Structure
 
@@ -245,69 +215,57 @@ Follow conventional commit format:
 
 ## 🚀 Deployment
 
-### Firebase Hosting
+Frontend on **Vercel**, backend API on **Railway**, data and auth on **Firebase**.
 
-1. **Install Firebase CLI**
-   ```bash
-   npm install -g firebase-tools
-   firebase login
+### 1. Firebase (production project)
+1. Create a Firebase project; enable Authentication → Email/Password and Firestore.
+2. Deploy the security rules: `firebase deploy --only firestore:rules`.
+3. Project settings → Service accounts → generate a private key (for the backend).
+4. Project settings → General → add a Web app and copy its config (for the frontend).
+5. Authentication → Settings → Authorized domains → add your Vercel domain.
+
+### 2. Backend on Railway (`src/backend/Dockerfile`, `src/backend/railway.json`)
+1. New project → Deploy from GitHub repo → set the service's **root directory** to `src/backend`.
+   Railway picks up `railway.json`, builds the Dockerfile and health-checks `GET /health`.
+2. Variables:
    ```
-
-2. **Initialize Firebase**
-   ```bash
-   firebase init
-   # Select Hosting, Firestore
-   # Choose your Firebase project
-   # Set public directory to: src/frontend/dist
-   # Configure as single-page app: Yes
+   NODE_ENV=production
+   TRUST_PROXY=1                      # so rate limiting sees real client IPs
+   FIREBASE_PROJECT_ID=...
+   FIREBASE_CLIENT_EMAIL=...
+   FIREBASE_PRIVATE_KEY=...           # paste with \n escapes; the server unescapes them
+   ALLOWED_ORIGINS=https://<your-app>.vercel.app
+   FRONTEND_URL=https://<your-app>.vercel.app
+   BACKEND_URL=https://<your-service>.up.railway.app
+   EMAIL_SERVICE=gmail                # plus EMAIL_USER / EMAIL_PASSWORD (an app password)
+   FROM_EMAIL=... FROM_NAME=...
    ```
+   `PORT` is injected by Railway. The email scheduler starts with the server.
 
-3. **Build and Deploy**
-   ```bash
-   cd src/frontend
-   npm run build
-   firebase deploy
+### 3. Frontend on Vercel (`src/frontend/vercel.json`)
+1. Import the repo → **Root Directory** `src/frontend` (framework: Vite; build `npm run build`, output `dist`).
+   `vercel.json` adds the SPA rewrite to `index.html` and security headers.
+2. Environment variables:
    ```
+   VITE_FIREBASE_API_KEY=... VITE_FIREBASE_AUTH_DOMAIN=... VITE_FIREBASE_PROJECT_ID=...
+   VITE_FIREBASE_STORAGE_BUCKET=... VITE_FIREBASE_MESSAGING_SENDER_ID=... VITE_FIREBASE_APP_ID=...
+   VITE_USE_FIREBASE_EMULATOR=false
+   VITE_API_BASE_URL=https://<your-service>.up.railway.app/api/news
+   VITE_PREFERENCES_API_BASE_URL=https://<your-service>.up.railway.app
+   ```
+3. Redeploy the backend if the Vercel URL changed (it must be in `ALLOWED_ORIGINS`).
 
-### Environment Variables
-Create `.env.production` for production builds:
-```env
-VITE_FIREBASE_API_KEY=prod_api_key
-VITE_FIREBASE_AUTH_DOMAIN=prod_auth_domain
-VITE_FIREBASE_PROJECT_ID=prod_project_id
-VITE_FIREBASE_STORAGE_BUCKET=prod_storage_bucket
-VITE_FIREBASE_MESSAGING_SENDER_ID=prod_sender_id
-VITE_FIREBASE_APP_ID=prod_app_id
-```
+### Pre-deployment checklist
+- [ ] `npm run lint` and `npm run build` pass in both `src/frontend` and `src/backend`
+- [ ] Backend and frontend unit tests pass; emulator suite passes
+- [ ] Firestore rules deployed; Vercel domain added to Firebase authorized domains
+- [ ] `GET https://<backend>/health` returns 200 after deploy
 
-### Pre-Deployment Checklist
-- [ ] Run all tests (`npm test && npm run test:e2e`)
-- [ ] Check test coverage (`npm run test:coverage`)
-- [ ] Build production bundle (`npm run build`)
-- [ ] Review security audit findings
-- [ ] Deploy Firestore security rules
-- [ ] Configure Firebase authentication methods
-- [ ] Set up error monitoring (Sentry)
-- [ ] Configure security headers in Firebase hosting
-- [ ] Test production build locally (`npm run preview`)
+## 🐛 Known Issues
 
-## 🐛 Known Issues & Roadmap
-
-### Known Issues
-- 17 E2E tests failing (8% of total tests) - mostly edge cases
-- Some tests expect UI elements not yet implemented (e.g., Google sign-in)
-
-### Roadmap
-- [ ] Implement news preference selection
-- [ ] Add news sources integration
-- [ ] Build email digest generation
-- [ ] Implement email scheduling
-- [ ] Add Google Sign-In
-- [ ] Implement 2FA/MFA
-- [ ] Add password history
-- [ ] Implement rate limiting
-- [ ] Set up monitoring dashboard
-- [ ] Add analytics integration
+- Unsubscribe links use the raw uid (`/api/user/unsubscribe/:uid`); a signed, expiring token would stop people unsubscribing others.
+- E2E tests in CI are non-blocking and need the emulators + backend to be started first.
+- Four old unit suites (category sync, role management, admin audit, user management) were written against an earlier API and stay skipped; the same code is covered by the emulator suite instead.
 
 ## 🧪 Testing
 
