@@ -38,6 +38,14 @@ service cloud.firestore {
       return email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
     }
     
+    // Fields only the backend (Admin SDK) may set. verifyAdmin trusts
+    // users/{uid}.isAdmin, so letting clients write it would let any user
+    // make themselves an admin.
+    function serverOnlyUserFields() {
+      return ['isAdmin', 'role', 'roleChangedAt', 'roleChangedBy',
+              'disabled', 'markedForDeletion', 'deletionRequestedAt'];
+    }
+
     function isValidURL(url) {
       return url.matches('^https?://.*');
     }
@@ -68,12 +76,15 @@ service cloud.firestore {
                       isOwner(userId) &&
                       hasRequiredFields(request.resource.data, ['email', 'createdAt']) &&
                       isValidEmail(request.resource.data.email) &&
+                      !request.resource.data.keys().hasAny(serverOnlyUserFields()) &&
                       isWithinSizeLimit(request.resource.data, 10000); // 10KB limit
       
       // Allow users to update their own profile with validation
       allow update: if isOwner(userId) && 
                       // Prevent changing critical fields
                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'email', 'createdAt']) &&
+                      // ...and roles/account state, which only the backend may set
+                      !request.resource.data.diff(resource.data).affectedKeys().hasAny(serverOnlyUserFields()) &&
                       // Validate data size
                       isWithinSizeLimit(request.resource.data, 10000) &&
                       // Ensure displayName is safe if present
