@@ -269,10 +269,11 @@ Frontend on **Vercel**, backend API on **Railway**, data and auth on **Firebase*
 
 ## 🧪 Testing
 
-### Test Suite Overview
-- **Unit Tests:** 114+ tests for individual components
-- **Integration Tests:** API and feature integration tests
-- **E2E Tests:** 220 tests across 5 browsers/devices (90% pass rate)
+### Test Suite Overview (measured 16 Dec 2025)
+- **Backend Jest:** 1,234 unit + integration tests (firebase-admin mocked) and 52 tests against the Firebase emulators (admin API, preference flow, Firestore rules)
+- **Frontend Vitest:** 604 unit + 98 integration tests
+- **Playwright E2E:** 83 scenarios × 5 browser profiles = 415 runs (411 passed in the last full run; the 4 failures were WebKit timeouts under parallel load). Start the backend with `E2E_TEST=true` so the rate limiter allows the test traffic.
+- **Backend coverage** over every file in `src/` (`npm run test:coverage:all`): 75.0% statements, 75.1% lines, 71.2% branches, 84.7% functions
 
 ### Running Tests
 
@@ -297,12 +298,6 @@ npm run test:e2e
 # Run E2E tests with Playwright UI
 npm run test:e2e:ui
 ```
-
-### Test Coverage
-- Lines: 75%+
-- Functions: 75%+
-- Branches: 75%+
-- Statements: 75%+
 
 ### Browser Testing
 E2E tests run on:
