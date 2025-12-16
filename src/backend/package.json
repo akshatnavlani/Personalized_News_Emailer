@@ -72,12 +72,7 @@
       "<rootDir>/tests/backend/**/*.test.js"
     ],
     "collectCoverageFrom": [
-      "<rootDir>/src/backend/src/services/rssService.js",
-      "<rootDir>/src/backend/src/services/newsAggregatorService.js",
-      "<rootDir>/src/backend/src/services/articleCache.js",
-      "<rootDir>/src/backend/src/services/emailService.js",
-      "<rootDir>/src/backend/src/services/emailScheduler.js",
-      "<rootDir>/src/backend/src/services/preferenceSummaryService.js"
+      "<rootDir>/src/backend/src/**/*.js"
     ],
     "coveragePathIgnorePatterns": [
       "/node_modules/",
