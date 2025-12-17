@@ -13,7 +13,7 @@ env:
 jobs:
   # STAGE 1: Build (Rubric 4.1)
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +61,7 @@ jobs:
   # STAGE 2: Test (Rubric 4.1 - Unit + Integration)
   test:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -130,7 +130,7 @@ jobs:
   # (real firebase-admin SDK, demo-* project id, nothing leaves the runner)
   emulator-tests:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -166,7 +166,7 @@ jobs:
   # STAGE 3: Coverage (Rubric 4.1 + 3.2 - ≥75% threshold)
   coverage:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -239,7 +239,7 @@ jobs:
   # STAGE 4: Lint (Rubric 4.1 - Score ≥7.5)
   lint:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -291,7 +291,7 @@ jobs:
   # STAGE 5: Security (Rubric 4.1)
   security:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -350,7 +350,7 @@ jobs:
   # E2E Tests (System Tests - Rubric 3.1)
   e2e-tests:
     needs: [build, test]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
     timeout-minutes: 20
     
@@ -462,7 +462,7 @@ jobs:
   # DEPLOYMENT ARTIFACT (Rubric 4.2 - 5 marks)
   deploy-artifact:
     needs: [build, test, coverage, lint, security]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/main'
     
     steps:
