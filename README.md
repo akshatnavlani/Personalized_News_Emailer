@@ -1,348 +1,282 @@
-# Personalized News Emailer
+# Personalized News Emailer ("Daily Brief")
 
-**Project ID:** P56  
-**Course:** UE23CS341A  
-**Academic Year:** 2025  
-**Semester:** 5th Sem  
-**Campus:** EC  
-**Branch:** AIML  
-**Section:** A  
-**Team:** Tanisha Jain
+A full-stack news platform: users pick categories and keywords, read a live feed
+on the web, and receive a personalized email digest at the time they choose.
+Articles come from 12 RSS categories, are deduplicated and cached, filtered per
+user, rendered into an HTML email with Handlebars and sent by a scheduler.
 
-## 📋 Project Description
+Built as a team project for PES University's UE23CS341A course (Project P56, 2025),
+then extended with security fixes, Firebase emulator tests and deploy configs.
 
-A subscription service where users select topics and receive a daily digest email (mocked) compiled from selected news sources. The project uses topic-preference storage, digest-generation jobs, and email-templating stubs.
+## Contents
 
-This repository contains the source code and documentation for the Personalized News Emailer project, developed as part of the UE23CS341A course at PES University.
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Setup guide](#setup-guide)
+- [Run guide](#run-guide)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Project structure](#project-structure)
+- [Known issues](#known-issues)
+- [Team](#team)
 
-## ✨ Features
+## Features
 
-### User Authentication
-- ✅ Email/Password registration and login
-- ✅ Password strength indicator
-- ✅ Email verification
-- ✅ Forgot password functionality
-- ✅ Remember Me option
-- ✅ Session persistence
-- ✅ Protected routes
+**For readers**
+- Sign up / sign in with email and password or Google (Firebase Auth), email
+  verification, password reset, "remember me".
+- Live news feed, browsable by category.
+- Digest preferences: categories, sources, keywords, daily or weekly delivery,
+  delivery time, number of articles, pause / resume / unsubscribe.
+- **Digest preview**: the exact email the scheduler would send, rendered live in a
+  sandboxed iframe, with a desktop / mobile toggle.
+- Light and dark theme, responsive down to 375 px wide.
 
-### User Profile Management
-- ✅ View and edit profile information
-- ✅ Change password
-- ✅ Update display name
-- ✅ Profile picture support (ready for implementation)
+**For admins**
+- Dashboard for users (disable, delete, promote / demote admins), news sources,
+  category sync and an audit log of every admin action.
 
-### UI/UX Features
-- ✅ Responsive design (mobile & desktop)
-- ✅ Loading states and skeletons
-- ✅ Toast notifications
-- ✅ Error boundary for graceful error handling
-- ✅ Form validation
-- ✅ Password visibility toggle
-- ✅ Smooth animations
-- ✅ Accessible design (keyboard navigation, ARIA labels)
+**Under the hood**
+- RSS ingest from 12 categories (Hindustan Times, The Hindu), deduplication by
+  normalized title, 15-minute in-memory article cache.
+- Email scheduler (`node-cron`, every minute) sending Handlebars-templated digests
+  through Nodemailer, with one-click `List-Unsubscribe` headers.
+- Security middleware: Helmet, CSP with per-request nonces, CORS allow-list,
+  input sanitization against XSS, per-route rate limits, Firebase ID-token checks
+  with owner / admin guards, and Firestore security rules.
 
-### Technical Features
-- ✅ React 19 with modern hooks
-- ✅ React Router for navigation
-- ✅ Firebase Authentication
-- ✅ Firestore for data storage
-- ✅ Context API for state management
-- ✅ Custom hooks (useAuth, useToast)
-- ✅ Code splitting and lazy loading
-- ✅ Optimized production builds
-- ✅ Comprehensive test coverage (90%+ E2E pass rate)
+## Architecture
 
-## 🧑‍💻 Development Team (Tanisha Jain)
-
-- [@akshatnavlani](https://github.com/akshatnavlani) - Scrum Master
-- [@tanisha0804](https://github.com/tanisha0804) - Developer Team
-- [@eesha21](https://github.com/eesha21) - Developer Team
-- [@himank14](https://github.com/himank14) - Developer Team
-
-## 👨‍🏫 Teaching Assistant
-
-- [@ApekshaMathapati](https://github.com/ApekshaMathapati)
-- [@swathanthrashree](https://github.com/swathanthrashree)
-- [@Neha20704](https://github.com/Neha20704)
-- [@atulpatra28](https://github.com/atulpatra28)
-- [@arpitguptaitis](https://github.com/arpitguptaitis)
-
-## 👨‍⚖️ Faculty Supervisor
-
-- *No valid faculty GitHub username found*
-
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 20+ and npm
-- Java 11+ (only for the local Firebase emulators)
-- No Firebase account is needed for local development
-
-### Install
-```bash
-cd src/backend  && npm install
-cd ../frontend  && npm install
-cd ../../tests  && npm install   # test tooling, incl. firebase-tools for the emulators
+```
+ React SPA (Vite) ──fetch + Firebase ID token──▶ Express API ──▶ Firestore
+      │                                           │  ├─ RSS service ─▶ 12 RSS feeds
+      └─ Firebase Auth (sign-in, tokens)          │  │   └─ dedup + 15-min cache
+                                                  │  ├─ preferences / admin routes
+                                                  │  └─ scheduler (node-cron)
+                                                  │        └─ Handlebars + Nodemailer ─▶ SMTP
 ```
 
-### Run locally (no real Firebase keys)
+Digest flow: scheduler finds users due now → fetch their categories in parallel →
+keyword filter → dedup → newest first → top N → render template → send → record
+`lastEmailSent`.
 
-The app runs against the Firebase **Auth + Firestore emulators** with a `demo-*`
-project id, so nothing touches a real Firebase project.
+## Tech stack
 
-1. Copy the env templates (the emulator values in them are ready to use; uncomment
-   the "option A" lines in the backend file):
-   ```bash
-   cp src/backend/.env.example  src/backend/.env
-   cp src/frontend/.env.example src/frontend/.env
-   ```
-2. Start the emulators (terminal 1):
-   ```bash
-   cd tests && npm run emulators        # Auth :9099, Firestore :8080
-   ```
-3. Start the API (terminal 2) and the web app (terminal 3):
-   ```bash
-   cd src/backend  && npm run dev       # http://localhost:3000
-   cd src/frontend && npm run dev       # http://localhost:5173
-   ```
-4. Register an account in the web app, then make it an admin if you want the
-   admin dashboard:
-   ```bash
-   cd src/backend && node src/scripts/makeAdmin.js <the-email-you-registered>
-   ```
-   Emulator data is in memory, so accounts are gone when the emulators stop.
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, Vite 7, React Router, plain CSS + Tailwind v4 (admin screens), Firebase JS SDK |
+| Backend | Node.js 20, Express 5, firebase-admin, rss-parser, node-cron, Nodemailer, Handlebars, date-fns |
+| Security | Helmet, CSP nonces, sanitize-html, express-rate-limit, CORS |
+| Data & auth | Firebase Authentication, Cloud Firestore (+ security rules) |
+| Testing | Jest 30 + Supertest, Vitest 4 + Testing Library, Playwright 1.56, Firebase Emulator Suite |
+| CI / deploy | GitHub Actions, Docker, Railway (API), Vercel (web) |
 
-Without any Firebase settings the backend still starts in **RSS-only mode**: the
-news API works from the built-in feed list in `src/backend/src/config/rssFeeds.js`
-(12 categories, Hindustan Times + The Hindu); user and admin features need Firestore.
+## Setup guide
 
-### Using a real Firebase project
-Fill in "option B" in `src/backend/.env.example` (service-account
-`FIREBASE_PROJECT_ID`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_CLIENT_EMAIL`) and the
+### Prerequisites
+
+- **Node.js 20+** and npm
+- **Java 11+**, only for the local Firebase emulators
+- No Firebase account is needed to run locally
+
+### 1. Install dependencies
+
+```bash
+git clone https://github.com/akshatnavlani/Personalized_News_Emailer.git
+cd Personalized_News_Emailer
+cd src/backend  && npm install
+cd ../frontend  && npm install
+cd ../../tests  && npm install    # test tooling, including firebase-tools for the emulators
+```
+
+### 2. Create the env files
+
+```bash
+cp src/backend/.env.example  src/backend/.env
+cp src/frontend/.env.example src/frontend/.env
+```
+
+The emulator values in both files work as they are. In `src/backend/.env`,
+uncomment the "option A" (emulator) lines.
+
+### 3. (Optional) Use a real Firebase project instead
+
+Fill in "option B" in `src/backend/.env` (`FIREBASE_PROJECT_ID`,
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` from a service account), the
 `VITE_FIREBASE_*` web config in `src/frontend/.env`, set
 `VITE_USE_FIREBASE_EMULATOR=false`, and deploy the rules with
 `firebase deploy --only firestore:rules`.
 
-### Running Tests
+To send real emails, also set `EMAIL_SERVICE`, `EMAIL_USER` and `EMAIL_PASSWORD`
+(for Gmail, an app password) in `src/backend/.env`.
 
-| Suite | Command | Needs |
-|---|---|---|
-| Backend unit + integration (Jest, firebase-admin mocked) | `cd src/backend && npm run test:unit` / `npm run test:integration` | nothing |
-| Backend against Firebase emulators (Jest, real SDK) | `cd src/backend && npm run test:emulator` | emulators running |
-| Whole-backend coverage over every file in `src/` | `cd src/backend && npm run test:coverage:all` | emulators running |
-| Frontend unit (Vitest + Testing Library) | `cd src/frontend && npm test` | nothing |
-| Frontend E2E (Playwright, 5 browser profiles) | `cd tests && npm run test:frontend:e2e` | emulators + backend running |
+## Run guide
 
-## 📁 Project Structure
-
-```
-PESU_EC_AIML_A_P56_Personalized_News_Emailer_Tanisha-Jain/
-├── src/
-│   ├── frontend/              # React frontend application
-│   │   ├── src/
-│   │   │   ├── components/    # Reusable React components
-│   │   │   │   ├── auth/      # Authentication components
-│   │   │   │   └── ui/        # UI components (Button, Input, etc.)
-│   │   │   ├── contexts/      # React Context providers
-│   │   │   ├── hooks/         # Custom React hooks
-│   │   │   ├── pages/         # Page components
-│   │   │   ├── config/        # Configuration files
-│   │   │   ├── App.jsx        # Main App component
-│   │   │   └── main.jsx       # Entry point
-│   │   ├── public/            # Static assets
-│   │   ├── package.json       # Frontend dependencies
-│   │   ├── vite.config.js     # Vite configuration
-│   │   └── playwright.config.cjs # E2E test configuration
-│   │
-│   └── backend/               # Node.js backend (if applicable)
-│       ├── src/
-│       │   └── server.js
-│       └── package.json
-│
-├── tests/
-│   ├── frontend/
-│   │   ├── unit/              # Unit tests
-│   │   ├── integration/       # Integration tests
-│   │   └── e2e/               # End-to-end tests (Playwright)
-│   └── backend/
-│       ├── unit/
-│       └── integration/
-│
-├── docs/                      # Documentation
-│   ├── SECURITY_AUDIT.md      # Security audit report
-│   ├── CHECKPOINT_4.md        # Checkpoint 4 documentation
-│   └── ...
-│
-├── coverage/                  # Test coverage reports
-├── firestore.rules            # Firebase Security Rules
-├── firebase.json              # Firebase configuration
-├── README.md                  # This file
-└── .github/                   # GitHub workflows and templates
-```
-
-## 🛠️ Development Guidelines
-
-### Branching Strategy
-- `main`: Production-ready code
-- `develop`: Development branch
-- `feature/*`: Feature branches
-- `bugfix/*`: Bug fix branches
-
-### Commit Messages
-Follow conventional commit format:
-- `feat:` New features
-- `fix:` Bug fixes
-- `docs:` Documentation changes
-- `style:` Code style changes
-- `refactor:` Code refactoring
-- `test:` Test-related changes
-
-### Code Review Process
-1. Create feature branch from `develop`
-2. Make changes and commit
-3. Create Pull Request to `develop`
-4. Request review from team members
-5. Merge after approval
-
-## 📚 Documentation
-
-- [Security Audit Report](docs/SECURITY_AUDIT.md)
-- [Checkpoint 4 Documentation](docs/CHECKPOINT_4.md)
-- User Guide (Coming soon)
-- API Documentation (Coming soon)
-
-## 🚀 Deployment
-
-Frontend on **Vercel**, backend API on **Railway**, data and auth on **Firebase**.
-
-### 1. Firebase (production project)
-1. Create a Firebase project; enable Authentication → Email/Password and Firestore.
-2. Deploy the security rules: `firebase deploy --only firestore:rules`.
-3. Project settings → Service accounts → generate a private key (for the backend).
-4. Project settings → General → add a Web app and copy its config (for the frontend).
-5. Authentication → Settings → Authorized domains → add your Vercel domain.
-
-### 2. Backend on Railway (`src/backend/Dockerfile`, `src/backend/railway.json`)
-1. New project → Deploy from GitHub repo → set the service's **root directory** to `src/backend`.
-   Railway picks up `railway.json`, builds the Dockerfile and health-checks `GET /health`.
-2. Variables:
-   ```
-   NODE_ENV=production
-   TRUST_PROXY=1                      # so rate limiting sees real client IPs
-   FIREBASE_PROJECT_ID=...
-   FIREBASE_CLIENT_EMAIL=...
-   FIREBASE_PRIVATE_KEY=...           # paste with \n escapes; the server unescapes them
-   ALLOWED_ORIGINS=https://<your-app>.vercel.app
-   FRONTEND_URL=https://<your-app>.vercel.app
-   BACKEND_URL=https://<your-service>.up.railway.app
-   EMAIL_SERVICE=gmail                # plus EMAIL_USER / EMAIL_PASSWORD (an app password)
-   FROM_EMAIL=... FROM_NAME=...
-   ```
-   `PORT` is injected by Railway. The email scheduler starts with the server.
-
-### 3. Frontend on Vercel (`src/frontend/vercel.json`)
-1. Import the repo → **Root Directory** `src/frontend` (framework: Vite; build `npm run build`, output `dist`).
-   `vercel.json` adds the SPA rewrite to `index.html` and security headers.
-2. Environment variables:
-   ```
-   VITE_FIREBASE_API_KEY=... VITE_FIREBASE_AUTH_DOMAIN=... VITE_FIREBASE_PROJECT_ID=...
-   VITE_FIREBASE_STORAGE_BUCKET=... VITE_FIREBASE_MESSAGING_SENDER_ID=... VITE_FIREBASE_APP_ID=...
-   VITE_USE_FIREBASE_EMULATOR=false
-   VITE_API_BASE_URL=https://<your-service>.up.railway.app/api/news
-   VITE_PREFERENCES_API_BASE_URL=https://<your-service>.up.railway.app
-   ```
-3. Redeploy the backend if the Vercel URL changed (it must be in `ALLOWED_ORIGINS`).
-
-### Pre-deployment checklist
-- [ ] `npm run lint` and `npm run build` pass in both `src/frontend` and `src/backend`
-- [ ] Backend and frontend unit tests pass; emulator suite passes
-- [ ] Firestore rules deployed; Vercel domain added to Firebase authorized domains
-- [ ] `GET https://<backend>/health` returns 200 after deploy
-
-## 🐛 Known Issues
-
-- Unsubscribe links use the raw uid (`/api/user/unsubscribe/:uid`); a signed, expiring token would stop people unsubscribing others.
-- E2E tests in CI are non-blocking and need the emulators + backend to be started first.
-- Four old unit suites (category sync, role management, admin audit, user management) were written against an earlier API and stay skipped; the same code is covered by the emulator suite instead.
-
-## 🧪 Testing
-
-### Test Suite Overview (measured 16 Dec 2025)
-- **Backend Jest:** 1,234 unit + integration tests (firebase-admin mocked) and 52 tests against the Firebase emulators (admin API, preference flow, Firestore rules)
-- **Frontend Vitest:** 604 unit + 98 integration tests
-- **Playwright E2E:** 83 scenarios × 5 browser profiles = 415 runs (411 passed in the last full run; the 4 failures were WebKit timeouts under parallel load). Start the backend with `E2E_TEST=true` so the rate limiter allows the test traffic.
-- **Backend coverage** over every file in `src/` (`npm run test:coverage:all`): 75.0% statements, 75.1% lines, 71.2% branches, 84.7% functions
-
-### Running Tests
+Use three terminals, started in this order:
 
 ```bash
-cd src/frontend
+# 1. Firebase Auth (:9099) + Firestore (:8080) emulators
+cd tests && npm run emulators
 
-# Run all unit and integration tests
-npm test
+# 2. API on http://localhost:3000
+cd src/backend && npm run dev
 
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with UI
-npm run test:ui
-
-# Generate coverage report
-npm run test:coverage
-
-# Run E2E tests
-npm run test:e2e
-
-# Run E2E tests with Playwright UI
-npm run test:e2e:ui
+# 3. Web app on http://localhost:5173
+cd src/frontend && npm run dev
 ```
 
-### Browser Testing
-E2E tests run on:
-- Desktop: Chrome, Firefox, Safari
-- Mobile: Chrome (Pixel 5), Safari (iPhone 12)
+Then open http://localhost:5173 and register any made-up account. The
+emulator prints email-verification links in terminal 1 instead of sending them.
+Emulator data lives in memory, so accounts disappear when the emulators stop.
 
-## 🔒 Security
+To use the admin dashboard, promote your account, then sign out and back in:
 
-### Security Features
-- Firebase Authentication (Email/Password)
-- Password strength validation
-- Email verification required
-- Protected routes with auth guards
-- XSS protection (React auto-escaping)
-- Firestore Security Rules implemented
-- HTTPS enforced in production
-- Console.log removal in production builds
+```bash
+cd src/backend && node src/scripts/makeAdmin.js <the-email-you-registered>
+```
 
-### Security Audit
-See [SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md) for detailed security assessment.
+Without any Firebase settings the API still starts in **RSS-only mode**: the news
+feed works from `src/backend/src/config/rssFeeds.js`, but accounts and
+preferences need Firestore.
 
-**Security Score:** 7.5/10 (GOOD)
+**Stopping on Windows:** Ctrl+C in each terminal. If a port stays busy afterwards:
 
-## ⚡ Performance
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort 3000,5173,8080,9099 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
 
-### Optimizations Implemented
-- Code splitting with React.lazy()
-- Route-based lazy loading
-- Manual chunk splitting (React/Firebase vendors)
-- Minification and tree-shaking
-- Console.log removal in production
-- Optimized bundle sizes
+## Testing
 
-### Performance Metrics
-- Initial load time: <3 seconds
-- Lighthouse score target: 90+
-- Bundle size optimized with Vite
+| Suite | Command | Needs running |
+|---|---|---|
+| Backend unit (Jest, firebase-admin mocked) | `cd src/backend && npm run test:unit` | nothing |
+| Backend integration (Supertest) | `cd src/backend && npm run test:integration` | nothing |
+| Backend against the emulators (real SDK, rules enforced) | `cd src/backend && npm run test:emulator` | emulators |
+| Whole-backend coverage | `cd src/backend && npm run test:coverage:all` | emulators |
+| Frontend unit (Vitest) | `cd tests && npm run test:frontend:unit` | nothing |
+| Frontend integration (Vitest) | `cd tests && npm run test:frontend:integration` | nothing |
+| Frontend E2E (Playwright, 5 browser profiles) | `cd tests && npm run test:frontend:e2e` | emulators + API started with `E2E_TEST=true` |
+| Backend API E2E (Playwright) | `cd tests && npm run test:backend:e2e` | emulators + API |
 
-## 📄 License
+Last measured results:
 
-This project is developed for educational purposes as part of the PES University UE23CS341A curriculum.
+- **Backend:** 1,234 unit + integration tests and 52 emulator tests passing.
+- **Frontend:** 604 unit + 98 integration tests passing.
+- **E2E:** 83 scenarios × 5 profiles (Chromium, Firefox, WebKit, Pixel 5,
+  iPhone 12) = 415 runs; 411 passed in the last full run, the 4 failures were
+  WebKit timeouts under parallel load.
+- **Coverage** over every backend file: 75.0% statements, 75.1% lines,
+  71.2% branches, 84.7% functions.
 
----
+`E2E_TEST=true` raises the API rate limits so the E2E traffic is not rejected
+with 429s.
 
-**Course:** UE23CS341A  
-**Institution:** PES University  
-**Academic Year:** 2025  
-**Semester:** 5th Sem
+## Deployment
+
+Frontend on **Vercel**, API on **Railway**, auth and data on **Firebase**.
+
+### Firebase
+
+1. Create a project; enable Authentication (Email/Password, Google) and Firestore.
+2. Deploy the rules: `firebase deploy --only firestore:rules`.
+3. Service accounts → generate a private key (for the API).
+4. Add a Web app and copy its config (for the frontend).
+5. Authentication → Settings → Authorized domains → add the Vercel domain.
+
+### API on Railway (`src/backend/Dockerfile`, `src/backend/railway.json`)
+
+Deploy from GitHub with the service root directory set to `src/backend`. Railway
+builds the Dockerfile and health-checks `GET /health`. Variables:
+
+```
+NODE_ENV=production
+TRUST_PROXY=1
+FIREBASE_PROJECT_ID=...  FIREBASE_CLIENT_EMAIL=...  FIREBASE_PRIVATE_KEY=...
+ALLOWED_ORIGINS=https://<your-app>.vercel.app
+FRONTEND_URL=https://<your-app>.vercel.app
+BACKEND_URL=https://<your-service>.up.railway.app
+EMAIL_SERVICE=gmail  EMAIL_USER=...  EMAIL_PASSWORD=...  FROM_EMAIL=...  FROM_NAME=...
+```
+
+`PORT` is injected by Railway. The scheduler starts with the server, which is why
+the API runs on a long-lived container rather than serverless functions.
+
+### Web app on Vercel (`src/frontend/vercel.json`)
+
+Import the repo with root directory `src/frontend` (Vite, `npm run build`,
+output `dist`). `vercel.json` adds the SPA rewrite and security headers. Variables:
+
+```
+VITE_FIREBASE_API_KEY=...  VITE_FIREBASE_AUTH_DOMAIN=...  VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...  VITE_FIREBASE_MESSAGING_SENDER_ID=...  VITE_FIREBASE_APP_ID=...
+VITE_USE_FIREBASE_EMULATOR=false
+VITE_API_BASE_URL=https://<your-service>.up.railway.app/api/news
+VITE_PREFERENCES_API_BASE_URL=https://<your-service>.up.railway.app
+```
+
+### CI
+
+`.github/workflows/ci-cd.yml` builds both apps, then runs unit + integration
+tests, the emulator suite, ESLint, `npm audit` and Playwright (Chromium) in
+parallel, and packages a build artifact on `main`.
+
+## Project structure
+
+```
+├── src/
+│   ├── backend/
+│   │   ├── src/
+│   │   │   ├── config/        RSS feed list, Firebase init, env validation
+│   │   │   ├── middleware/    auth, CSP, XSS, rate limits, caching
+│   │   │   ├── routes/        news, user, admin, email, scheduler, ...
+│   │   │   ├── services/      RSS, aggregation, preferences, email, scheduler, ...
+│   │   │   ├── templates/     Handlebars email templates
+│   │   │   ├── scripts/       makeAdmin.js and other CLI helpers
+│   │   │   └── server.js
+│   │   ├── Dockerfile, railway.json
+│   │   └── package.json
+│   └── frontend/
+│       ├── src/               pages, components, contexts, hooks, services
+│       ├── vercel.json
+│       └── package.json
+├── tests/
+│   ├── backend/               unit, integration, emulator, e2e
+│   ├── frontend/              unit, integration, e2e (Playwright)
+│   ├── load/                  k6 scripts
+│   └── package.json           Jest, Vitest, Playwright, firebase-tools
+├── docs/                      security audit, playbook, checkpoints
+├── firestore.rules, firebase.json
+└── .github/workflows/ci-cd.yml
+```
+
+## Known issues
+
+- Unsubscribe links use the raw uid; a signed, expiring token would be safer.
+- `POST /api/news/cache/clear` and the `/api/scheduler/*` start/stop endpoints are
+  not behind admin auth.
+- The scheduler compares server-local time, ignores each user's timezone, and reads
+  every user once a minute; at scale it should query only users who are due.
+- E2E tests in CI are non-blocking and do not start the emulators or the API.
+- Four old unit suites were written against an earlier API and stay skipped; the
+  emulator suite covers that code instead.
+
+## Team
+
+Course: UE23CS341A, PES University (EC campus, AIML, section A, 5th semester, 2025).
+
+- [@akshatnavlani](https://github.com/akshatnavlani): Scrum Master
+- [@tanisha0804](https://github.com/tanisha0804): Developer
+- [@eesha21](https://github.com/eesha21): Developer
+- [@himank14](https://github.com/himank14): Developer
+
+Teaching assistants: [@ApekshaMathapati](https://github.com/ApekshaMathapati),
+[@swathanthrashree](https://github.com/swathanthrashree),
+[@Neha20704](https://github.com/Neha20704),
+[@atulpatra28](https://github.com/atulpatra28),
+[@arpitguptaitis](https://github.com/arpitguptaitis).
+
+## License
+
+Developed for educational purposes as part of the PES University UE23CS341A
+curriculum.
